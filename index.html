@@ -142,13 +142,21 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
         <label class="form-label" data-i18n="s1_contact_label" data-required>Связь для диспетчера (Telegram / ВК / MAX) <span style="color:var(--primary)">*</span></label>
         <div style="display:flex;gap:8px">
           <select class="form-control" id="contactType" style="width:42%;min-width:125px;padding-right:8px" onchange="handleContactTypeChange()">
+            <!-- ИЗМЕНЕНИЕ: MAX ТЕПЕРЬ ПЕРВЫЙ ПО УМОЛЧАНИЮ -->
+            <option value="MAX">MAX</option>
             <option value="Telegram">Telegram</option>
             <option value="ВКонтакте">ВКонтакте</option>
-            <option value="MAX">MAX</option>
           </select>
-          <input type="text" class="form-control" id="inputExtraContact" placeholder="@username" style="width:58%">
+          <input type="text" class="form-control" id="inputExtraContact" placeholder="Номер или контакт в MAX" style="width:58%">
         </div>
       </div>
+      
+      <!-- ПОЛЕ РЕФЕРАЛА -->
+      <div class="form-group">
+        <label class="form-label" data-i18n="s1_referral">Кто порекомендовал вам парк? (Укажите ФИО друга для бонуса 500₽)</label>
+        <input type="text" class="form-control" id="inputReferral" placeholder="Иванов Иван или номер телефона">
+      </div>
+
       <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree1">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('policy')">Политика обработки персональных данных</a></span></label>
       <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree2">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('consent')">Согласие на обработку персональных данных</a></span></label>
       <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree3">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('edo')">Соглашение об использовании простой электронной подписи</a></span></label>
@@ -342,7 +350,7 @@ var RVP = ['Азербайджан', 'Таджикистан', 'Узбекист
 var thumbs = {}; // маленькие превью фото (только для показа, не отправляются)
 
 var formData = {
-  phone: '', email: '', extraContact: '', regOption: '', city: '',
+  phone: '', email: '', extraContact: '', referral: '', regOption: '', city: '',
   specialization: '', carInfo: '', driverLicenseNum: '', citizenship: '',
   passportNumber: '', fio: '', cardNumber: '', files: []
 };
@@ -631,6 +639,7 @@ function restoreStateFromStorage() {
         document.getElementById('inputExtraContact').value = formData.extraContact.substring(idx + 2);
       }
     }
+    setVal('inputReferral', formData.referral);
     setVal('selectRegOption', formData.regOption);
     setVal('selectCity', formData.city);
     setVal('selectCitizenship', formData.citizenship);
@@ -654,6 +663,7 @@ var translations = {
     s1_desc: "Введите ваши контакты для регистрации водителя/курьера.",
     s1_phone: "Номер телефона", s1_email_label: "Электронная почта",
     s1_contact_label: "Связь для диспетчера (Telegram / ВК / MAX)",
+    s1_referral: "Кто порекомендовал вам парк? (Укажите ФИО друга для бонуса 500₽)",
     s1_agree1: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('policy')\">Политика обработки персональных данных</a>",
     s1_agree2: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('consent')\">Согласие на обработку персональных данных</a>",
     s1_agree3: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Соглашение об использовании простой электронной подписи</a>",
@@ -684,6 +694,7 @@ var translations = {
     s1_desc: "Enter your contact details to register as a courier.",
     s1_phone: "Phone number", s1_email_label: "Email address",
     s1_contact_label: "Dispatcher Contact (Telegram / VK / MAX)",
+    s1_referral: "Who recommended our park? (Friend's name for 500₽ bonus)",
     s1_agree1: "I agree with <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('policy')\">Personal Data Processing Policy</a>",
     s1_agree2: "I agree to <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('consent')\">Personal Data Processing Consent</a>",
     s1_agree3: "I agree with <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Electronic Signature Agreement</a>",
@@ -1002,6 +1013,10 @@ function nextStep() {
 
     formData.email = emailVal;
     formData.extraContact = document.getElementById('contactType').value + ': ' + contactVal;
+    
+    // Сбор реферала
+    formData.referral = document.getElementById('inputReferral').value.trim();
+    
     formData.phone = '7 (' + sub.substring(0, 3) + ') ' + sub.substring(3, 6) + '-' + sub.substring(6, 8) + '-' + sub.substring(8, 10);
   }
   else if (currentStep === 2) {
