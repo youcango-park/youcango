@@ -40,6 +40,12 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 10% 2
 .form-control.input-error{border-color:var(--error)!important;background:#FFF5F5!important}
 select.form-control{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 
+.office-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.office-card-title{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.office-card-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:16px;line-height:1.4}
+.office-row{display:flex;gap:10px}
+.office-row .form-group{flex:1;margin-bottom:0}
+
 .checkbox-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:.88rem;line-height:1.4;color:#475467}
 .checkbox-item input{width:22px;height:22px;margin-top:1px;accent-color:var(--primary);flex-shrink:0}
 .doc-link{color:var(--primary);text-decoration:underline;font-weight:600}
@@ -103,7 +109,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   .header{border-radius:28px 28px 0 0}
   .footer{border-radius:0 0 28px 28px}
 }
-@media (max-width:360px){.step-title{font-size:1.5rem}.content-area{padding-left:16px;padding-right:16px}}
+@media (max-width:360px){.step-title{font-size:1.5rem}.content-area{padding-left:16px;padding-right:16px}.office-row{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -142,7 +148,6 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
         <label class="form-label" data-i18n="s1_contact_label" data-required>Связь для диспетчера (Telegram / ВК / MAX) <span style="color:var(--primary)">*</span></label>
         <div style="display:flex;gap:8px">
           <select class="form-control" id="contactType" style="width:42%;min-width:125px;padding-right:8px" onchange="handleContactTypeChange()">
-            <!-- ИЗМЕНЕНИЕ: MAX ТЕПЕРЬ ПЕРВЫЙ ПО УМОЛЧАНИЮ -->
             <option value="MAX">MAX</option>
             <option value="Telegram">Telegram</option>
             <option value="ВКонтакте">ВКонтакте</option>
@@ -150,8 +155,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
           <input type="text" class="form-control" id="inputExtraContact" placeholder="Номер или контакт в MAX" style="width:58%">
         </div>
       </div>
-      
-      <!-- ПОЛЕ РЕФЕРАЛА -->
+
       <div class="form-group">
         <label class="form-label" data-i18n="s1_referral">Кто порекомендовал вам парк? (Укажите ФИО друга для бонуса 500₽)</label>
         <input type="text" class="form-control" id="inputReferral" placeholder="Иванов Иван или номер телефона">
@@ -186,7 +190,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <p class="step-desc" data-i18n="s3_desc">Выберите город, в котором планируете доставлять заказы.</p>
       <div class="form-group">
         <label class="form-label" data-i18n="s3_label">Регион работы (ОБЯЗАТЕЛЬНО)</label>
-        <select class="form-control" id="selectCity">
+        <select class="form-control" id="selectCity" onchange="handleCityChange()">
           <option value="" data-i18n="s3_opt_default">Выбрать регион</option>
           <option value="Екатеринбург">Екатеринбург</option>
           <option value="Краснодар">Краснодар</option>
@@ -200,6 +204,52 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
           <option value="Другой город">Города нет в списке</option>
         </select>
       </div>
+
+      <!-- БЛОК ЗАПИСИ В ОФИС (только для Екатеринбурга, Краснодара и Москвы и МО) -->
+      <div class="office-card" id="officeBookingBlock" style="display:none">
+        <div class="office-card-title" data-i18n="off_title">Выберите удобное время для посещения офиса</div>
+        <div class="office-card-sub" data-i18n="off_sub">Необязательно — можно записаться сразу или согласовать время с диспетчером позже.</div>
+
+        <div class="form-group">
+          <label class="form-label" data-i18n="off_select_label">Выбор офиса</label>
+          <select class="form-control" id="selectOffice">
+            <option value="">Не записываться сейчас</option>
+            <option value="Екатеринбург, ул. Челюскинцев 60">📍 Екатеринбург, ул. Челюскинцев 60</option>
+            <option value="Краснодар, ул. Ставропольская 107/5">📍 Краснодар, ул. Ставропольская 107/5</option>
+            <option value="Москва, Огородный проезд 10">📍 Москва, Огородный проезд 10</option>
+          </select>
+        </div>
+
+        <div class="office-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="off_date_label">Дата</label>
+            <input type="date" class="form-control" id="inputOfficeDate" onchange="clearOfficeFieldError()">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="off_time_label">Время</label>
+            <select class="form-control" id="selectOfficeTime" onchange="clearOfficeFieldError()">
+              <option value="">Выбрать время</option>
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="14:00">14:00</option>
+              <option value="14:30">14:30</option>
+              <option value="15:00">15:00</option>
+              <option value="15:30">15:30</option>
+              <option value="16:00">16:00</option>
+              <option value="16:30">16:30</option>
+              <option value="17:00">17:00</option>
+              <option value="17:30">17:30</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ШАГ 4 -->
@@ -212,7 +262,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <div class="choice-card" data-value="Велокурьер" onclick="selectSingleSpecialization(this,'Велокурьер')"><span data-i18n="s4_bike">🚲 Велокурьер</span><div class="choice-circle"></div></div>
       <div class="choice-card" data-value="Мотокурьер" onclick="selectSingleSpecialization(this,'Мотокурьер')"><span data-i18n="s4_moto">🛵 Мотокурьер</span><div class="choice-circle"></div></div>
 
-      <div id="autoFieldsContainer" style="display:none;margin-top:20px;border-top:1px dashed var(--border);padding-top:20px">
+      <div id="autoFieldsContainer" style="display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:20px">
         <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px;color:#0F172A" data-i18n="auto_title">Данные автомобиля и прав</h3>
         <div class="form-group">
           <label class="form-label" data-i18n="auto_car">Марка, модель и госномер авто (Обязательно)</label>
@@ -347,10 +397,17 @@ var totalSteps = 7;
 var EAES = ['Россия', 'Беларусь', 'Казахстан', 'Кыргызстан', 'Армения'];
 var RVP = ['Азербайджан', 'Таджикистан', 'Узбекистан', 'Молдавия', 'Абхазия', 'Южная Осетия'];
 
-var thumbs = {}; // маленькие превью фото (только для показа, не отправляются)
+var OFFICE_BY_CITY = {
+  'Екатеринбург': 'Екатеринбург, ул. Челюскинцев 60',
+  'Краснодар': 'Краснодар, ул. Ставропольская 107/5',
+  'Москва и МО': 'Москва, Огородный проезд 10'
+};
+
+var thumbs = {};
 
 var formData = {
-  phone: '', email: '', extraContact: '', referral: '', regOption: '', city: '',
+  phone: '', email: '', extraContact: '', referral: '', regOption: '',
+  city: '', office: '', officeDate: '', officeTime: '',
   specialization: '', carInfo: '', driverLicenseNum: '', citizenship: '',
   passportNumber: '', fio: '', cardNumber: '', files: []
 };
@@ -376,7 +433,7 @@ var LEGAL_DOCS = {
 '2.9. Персональные данные, разрешенные субъектом персональных данных для распространения, — персональные данные, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных путем дачи согласия на обработку персональных данных, разрешенных субъектом персональных данных для распространения в порядке, предусмотренном Законом о персональных данных (далее — персональные данные, разрешенные для распространения).\n' +
 '2.10. Пользователь — любой посетитель веб-сайта https://youcango-park.github.io/youcango/\n' +
 '2.11. Предоставление персональных данных — действия, направленные на раскрытие персональных данных определенному лицу или определенному кругу лиц.\n' +
-'2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределенному кругу лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц, в том числе обнародование персональных данных в средствах массовой информации, размещение в информационно-телекоммуникационных сетях или предоставление доступа к персональным данным каким-либо иным способом.\n' +
+'2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределенному кругу лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц, в том числе обнародование персональных данных в средствах массовой информации, размещение в информационно-телекоммуникационных сетях или предоставление доступа к персональных данных каким-либо иным способом.\n' +
 '2.13. Трансграничная передача персональных данных — передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или иностранному юридическому лицу.\n' +
 '2.14. Уничтожение персональных данных — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и/или уничтожаются материальные носители персональных данных.\n' +
 '3. Основные права и обязанности Оператора\n' +
@@ -462,7 +519,7 @@ var LEGAL_DOCS = {
 '9.7. Осуществляется обработка персональных данных, подлежащих опубликованию или обязательному раскрытию в соответствии с федеральным законом.\n' +
 '10. Порядок сбора, хранения, передачи и других видов обработки персональных данных\n' +
 '10.1. Безопасность персональных данных, которые обрабатываются Оператором, обеспечивается путем реализации правовых, организационных и технических мер, необходимых для выполнения в полном объеме требований действующего законодательства в области защиты персональных данных.\n' +
-'10.2. Оператор обеспечивает сохранность персональных данных и принимает все возможные меры, исключающие доступ к персональным данным неуполномоченных лиц.\n' +
+'10.2. Оператор обеспечивает сохранность персональных данных и принимает все возможные меры, исключающие доступ к персональных данным неуполномоченных лиц.\n' +
 '10.3. Персональные данные Пользователя никогда, ни при каких условиях не будут переданы третьим лицам, за исключением случаев, связанных с исполнением действующего законодательства либо в случае, если субъектом персональных данных дано согласие Оператору на передачу данных третьему лицу для исполнения обязательств по гражданско-правовому договору.\n' +
 '10.4. В случае выявления неточностей в персональных данных, Пользователь может актуализировать их самостоятельно, путем направления Оператору уведомление на адрес электронной почты Оператора  ycg.xab@yandex.ru с пометкой «Актуализация персональных данных».\n' +
 '10.5. Срок обработки персональных данных определяется достижением целей, для которых были собраны персональные данные, если иной срок не предусмотрен договором или действующим законодательством.\n' +
@@ -526,7 +583,7 @@ var LEGAL_DOCS = {
 '1.6. Аккаунт в мессенджере — учётная запись Исполнителя в мессенджере Telegram или Макс, привязанная к Номеру мобильного телефона Исполнителя и используемая им для получения Кодов подтверждения.\n' +
 '1.7. Профиль Исполнителя — совокупность персональных данных (ФИО, паспортные данные, ИНН, Номер мобильного телефона и иные сведения), которые Исполнитель самостоятельно указал при регистрации на Платформе ЭДО и которые используются для его идентификации в рамках настоящего Соглашения.\n' +
 '2. ПРЕДМЕТ СОГЛАШЕНИЯ И ЮРИДИЧЕСКАЯ СИЛА ПЭП\n' +
-'2.1. Стороны признают юридическую силу простой электронной подписи (ПЭП), формируемой с использованием Кодов подтверждения, направляемых через Платформу ЭДО по выбранному Исполнителем Каналу связи.\n' +
+'2.1. Стороны признают юридическую силу простой электронной подписи (ПЭП), формируемой с использованием Кодов подтверждения, направляемых через Платформой ЭДО по выбранному Исполнителем Каналу связи.\n' +
 '2.2. Стороны договорились, что документы, подписанные ПЭП Исполнителя (Договор, Акты сдачи-приёмки услуг, дополнительные соглашения, уведомления о расторжении, акты о нарушениях и иные документы), имеют полную юридическую силу, равную собственноручной подписи Исполнителя на бумажном носителе (в соответствии с ч. 2 ст. 6 Федерального закона № 63-ФЗ, ст. 160, 434 ГК РФ).\n' +
 '2.3. Электронные документы, подписанные ПЭП, признаются Сторонами надлежащими доказательствами факта оказания услуг, их объёма, стоимости, а также факта волеизъявления Исполнителя (в том числе при расторжении Договора или согласии с изменениями условий).\n' +
 '2.4. Исполнитель настоящим подтверждает, что наличие его ПЭП в Платформе ЭДО является исключительным и достаточным доказательством того, что Исполнитель лично ознакомился с документом, согласен с его содержанием и полностью одобряет его.\n' +
@@ -535,7 +592,7 @@ var LEGAL_DOCS = {
 '3.2. Исполнитель вправе в любой момент изменить выбранный Канал связи в настройках своего Личного кабинета на Платформе ЭДО. Изменение Канала связи вступает в силу с момента сохранения соответствующих настроек в системе.\n' +
 '3.3. Для подписания электронного документа Исполнитель авторизуется в Платформе ЭДО, выбирает требуемый документ и инициирует процедуру подписания.\n' +
 '3.4. Платформа ЭДО направляет на выбранный Исполнителем Канал связи Код подтверждения. В сообщении указывается идентификатор документа и/или краткое описание операции.\n' +
-'3.5. Ввод Исполнителем Кода подтверждения в соответствующее поле в Платформе ЭДО означает выражение воли Исполнитетеля на подписание конкретного электронного документа.\n' +
+'3.5. Ввод Исполнителем Кода подтверждения в соответствующее поле в Платформе ЭДО означает выражение воли Исполнителя на подписание конкретного электронного документа.\n' +
 '3.6. Документ считается подписанным Исполнителем с момента успешного ввода Кода подтверждения и фиксации этого факта в логах Платформы ЭДО.\n' +
 '3.7. Платформа ЭДО автоматически фиксирует в логах следующие сведения о каждом подписании: дата и время, ID документа, Канал связи, по которому был направлен Код подтверждения, IP-адрес и идентификатор устройства Исполнителя.\n' +
 '4. ГАРАНТИИ И ОТВЕТСТВЕННОСТЬ СТОРОН\n' +
@@ -602,7 +659,7 @@ function regOptionFor(country) {
   return 'ВИЗА (Очное обучение)';
 }
 
-/* ---------- Сообщения об ошибках на странице (вместо alert) ---------- */
+/* ---------- Сообщения об ошибках ---------- */
 function showError(msg) {
   var box = document.getElementById('formError');
   box.textContent = msg;
@@ -611,6 +668,42 @@ function showError(msg) {
 }
 function clearError() {
   document.getElementById('formError').style.display = 'none';
+}
+
+/* ---------- Логика записи в офис (Шаг 3) ---------- */
+function getTodayISO() {
+  var d = new Date();
+  var yyyy = d.getFullYear();
+  var mm = String(d.getMonth() + 1).padStart(2, '0');
+  var dd = String(d.getDate()).padStart(2, '0');
+  return yyyy + '-' + mm + '-' + dd;
+}
+
+function clearOfficeFieldError() {
+  document.getElementById('selectOffice').classList.remove('input-error');
+  document.getElementById('inputOfficeDate').classList.remove('input-error');
+  document.getElementById('selectOfficeTime').classList.remove('input-error');
+}
+
+function handleCityChange() {
+  var city = document.getElementById('selectCity').value;
+  var block = document.getElementById('officeBookingBlock');
+  var officeSel = document.getElementById('selectOffice');
+  var dateEl = document.getElementById('inputOfficeDate');
+  var timeSel = document.getElementById('selectOfficeTime');
+
+  clearOfficeFieldError();
+
+  if (OFFICE_BY_CITY[city]) {
+    block.style.display = 'block';
+    dateEl.min = getTodayISO();
+    officeSel.value = OFFICE_BY_CITY[city];
+  } else {
+    block.style.display = 'none';
+    officeSel.value = '';
+    dateEl.value = '';
+    timeSel.value = '';
+  }
 }
 
 /* ---------- Хранилище: без пароля, карты и фото ---------- */
@@ -642,6 +735,10 @@ function restoreStateFromStorage() {
     setVal('inputReferral', formData.referral);
     setVal('selectRegOption', formData.regOption);
     setVal('selectCity', formData.city);
+    handleCityChange();
+    if (formData.office) setVal('selectOffice', formData.office);
+    setVal('inputOfficeDate', formData.officeDate);
+    setVal('selectOfficeTime', formData.officeTime);
     setVal('selectCitizenship', formData.citizenship);
     setVal('passportNum', formData.passportNumber);
     setVal('carInfo', formData.carInfo);
@@ -672,6 +769,11 @@ var translations = {
     s2_label: "Формат сотрудничества", s2_opt_default: "Выбрать вариант",
     s3_tag: "2. Регион работы", s3_title: "Где вы работаете", s3_desc: "Выберите город, в котором планируете доставлять заказы.",
     s3_label: "Регион работы (ОБЯЗАТЕЛЬНО)", s3_opt_default: "Выбрать регион",
+    off_title: "Выберите удобное время для посещения офиса",
+    off_sub: "Необязательно — можно записаться сразу или согласовать время с диспетчером позже.",
+    off_select_label: "Выбор офиса",
+    off_date_label: "Дата",
+    off_time_label: "Время",
     s4_tag: "3. Специализация", s4_title: "Кем вы работаете", s4_desc: "Выберите основной способ доставки.",
     s4_auto: "🚗 Автокурьер", s4_foot: "🚶‍♂️ Пеший курьер", s4_bike: "🚲 Велокурьер", s4_moto: "🛵 Мотокурьер",
     auto_title: "Данные автомобиля и прав", auto_car: "Марка, модель и госномер авто (Обязательно)",
@@ -703,6 +805,11 @@ var translations = {
     s2_label: "Employment type", s2_opt_default: "Select option",
     s3_tag: "2. Working region", s3_title: "Where do you deliver", s3_desc: "Choose the city where you will work.",
     s3_label: "Region (REQUIRED)", s3_opt_default: "Select region",
+    off_title: "Choose a convenient time to visit the office",
+    off_sub: "Optional — you can book now or schedule with a dispatcher later.",
+    off_select_label: "Select office",
+    off_date_label: "Date",
+    off_time_label: "Time",
     s4_tag: "3. Role", s4_title: "Delivery Type", s4_desc: "Choose your primary delivery method.",
     s4_auto: "🚗 Car Courier", s4_foot: "🚶‍♂️ Walking Courier", s4_bike: "🚲 Bicycle Courier", s4_moto: "🛵 Moto Courier",
     auto_title: "Vehicle & License details", auto_car: "Car model, brand & license plate (Required)",
@@ -771,10 +878,6 @@ function toggleLanguage() {
     if (t[key]) {
       el.innerHTML = t[key] + (el.hasAttribute('data-required') ? ' <span style="color:var(--primary)">*</span>' : '');
     }
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
-    var key = el.getAttribute('data-i18n-ph');
-    if (t[key]) el.placeholder = t[key];
   });
   handleContactTypeChange();
   updateUI();
@@ -883,7 +986,6 @@ function renderDocumentSlots() {
   });
 }
 
-/* Нажатие на превью — открыть фото крупно */
 document.getElementById('dynamicDocsList').addEventListener('click', function (e) {
   var t = e.target;
   if (!t || t.className.indexOf('doc-thumb') === -1) return;
@@ -905,7 +1007,6 @@ function closeLightbox() {
   document.getElementById('lightboxImg').removeAttribute('src');
 }
 
-/* Один обработчик на весь список (без inline-атрибутов) */
 document.getElementById('dynamicDocsList').addEventListener('change', function (e) {
   var input = e.target;
   if (!input || input.type !== 'file') return;
@@ -988,6 +1089,12 @@ function fail(el, msg) {
   showError(msg);
 }
 
+function formatDateRu(iso) {
+  if (!iso) return '';
+  var p = iso.split('-');
+  return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : iso;
+}
+
 function nextStep() {
   clearError();
 
@@ -1013,10 +1120,7 @@ function nextStep() {
 
     formData.email = emailVal;
     formData.extraContact = document.getElementById('contactType').value + ': ' + contactVal;
-    
-    // Сбор реферала
     formData.referral = document.getElementById('inputReferral').value.trim();
-    
     formData.phone = '7 (' + sub.substring(0, 3) + ') ' + sub.substring(3, 6) + '-' + sub.substring(6, 8) + '-' + sub.substring(8, 10);
   }
   else if (currentStep === 2) {
@@ -1028,6 +1132,31 @@ function nextStep() {
     var city = document.getElementById('selectCity').value;
     if (!city) return fail(null, 'Выберите регион работы.');
     formData.city = city;
+
+    if (OFFICE_BY_CITY[city]) {
+      var offVal = document.getElementById('selectOffice').value;
+      var dateVal = document.getElementById('inputOfficeDate').value;
+      var timeVal = document.getElementById('selectOfficeTime').value;
+
+      if (dateVal || timeVal) {
+        if (!offVal) return fail(document.getElementById('selectOffice'), 'Выберите офис для посещения или очистите дату и время.');
+        if (!dateVal) return fail(document.getElementById('inputOfficeDate'), 'Выберите дату посещения офиса.');
+        if (dateVal < getTodayISO()) return fail(document.getElementById('inputOfficeDate'), 'Нельзя выбрать прошедшую дату.');
+        if (!timeVal) return fail(document.getElementById('selectOfficeTime'), 'Выберите удобное время посещения офиса.');
+
+        formData.office = offVal;
+        formData.officeDate = formatDateRu(dateVal);
+        formData.officeTime = timeVal;
+      } else {
+        formData.office = '';
+        formData.officeDate = '';
+        formData.officeTime = '';
+      }
+    } else {
+      formData.office = '';
+      formData.officeDate = '';
+      formData.officeTime = '';
+    }
   }
   else if (currentStep === 4) {
     if (!formData.specialization) return fail(null, 'Выберите, кем вы работаете.');
@@ -1100,7 +1229,6 @@ function showSuccess() {
 }
 
 function submitForm() {
-  // Согласия не сохраняются между перезагрузками — проверяем перед отправкой
   var checks = document.querySelectorAll('.req-check'), consentsOk = true;
   for (var i = 0; i < checks.length; i++) { if (!checks[i].checked) { consentsOk = false; break; } }
   if (!consentsOk) {
@@ -1110,7 +1238,6 @@ function submitForm() {
     return;
   }
 
-  // Убираем фото, которые больше не нужны (сменили гражданство или специализацию)
   var validIds = getRequiredDocsList().map(function (d) { return d.id; });
   formData.files = formData.files.filter(function (f) { return validIds.indexOf(f.slotId) !== -1; });
 
