@@ -41,12 +41,29 @@ body.dark-theme{
   --shadow-app:0 28px 70px rgba(0,0,0,.7)
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 15%,rgba(255,43,43,.14) 0%,transparent 42%),radial-gradient(circle at 85% 85%,rgba(255,43,43,.08) 0%,transparent 45%);color:var(--text);display:flex;justify-content:center;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 15%,rgba(255,43,43,.15) 0%,transparent 42%),
+    radial-gradient(circle at 85% 85%,rgba(255,43,43,.09) 0%,transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M52 14L28 52h17l-4 30 27-38H51l1-30z' fill='%23FF2B2B' fill-opacity='0.045'/%3E%3C/svg%3E");
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s,color .25s
+}
 .app-container{width:100%;max-width:480px;background:var(--surface);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;transition:background-color .25s}
 
 .header{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;letter-spacing:-.02em;color:var(--ink)}
-.brand-icon{background:linear-gradient(135deg,#FF2B2B 0%,#B91C1C 100%);color:#fff;border-radius:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px var(--primary-glow)}
+.brand-logo-wrap{width:38px;height:38px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#FF2B2B 0%,#B91C1C 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--primary-glow);flex-shrink:0}
+.brand-logo-img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-fallback-icon{color:#fff;font-size:18px;display:none}
+.brand-text-col{display:flex;flex-direction:column;line-height:1.1}
+.brand-sub{font-size:.66rem;font-weight:700;color:var(--text-muted);letter-spacing:.02em}
 .header-actions{display:flex;gap:6px;align-items:center}
 .btn-pill{min-height:36px;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .12s,background-color .2s}
 .btn-pill:active{transform:scale(.96)}
@@ -222,7 +239,16 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 1
 <body>
 <div class="app-container">
   <header class="header">
-    <div class="brand"><div class="brand-icon">⚡️</div><span>You can go</span></div>
+    <div class="brand">
+      <div class="brand-logo-wrap">
+        <img src="logo.png" alt="You can go" class="brand-logo-img" onerror="this.style.display='none';document.getElementById('brandFallbackIcon').style.display='block'">
+        <span class="brand-fallback-icon" id="brandFallbackIcon">⚡️</span>
+      </div>
+      <div class="brand-text-col">
+        <span>You can go</span>
+        <span class="brand-sub">Курьерский парк</span>
+      </div>
+    </div>
     <div class="header-actions">
       <button class="btn-pill" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Тема">🌙</button>
       <button class="btn-pill" id="langToggle" type="button" onclick="toggleLanguage()">RU ▾</button>
@@ -253,13 +279,13 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 1
       <div class="bento-grid">
         <div class="bento-hero">
           <div>
-            <div class="bento-hero-tag" data-i18n="bento_tag">Яндекс Доставка • Парк You can go</div>
-            <div class="bento-hero-title" data-i18n="bento_title">Подключение к заказам за 15 минут</div>
-            <div class="bento-hero-sub" data-i18n="bento_sub">Без лишней бюрократии и с поддержкой диспетчера на линии</div>
+            <div class="bento-hero-tag" data-i18n="bento_tag">Партнёр Яндекс Доставки</div>
+            <div class="bento-hero-title" data-i18n="bento_title">You can go — курьерский парк Яндекс Доставки</div>
+            <div class="bento-hero-sub" data-i18n="bento_sub">Быстрый старт без бюрократии. Выходите на линию в любое удобное время.</div>
           </div>
           <div style="font-size:1.8rem">⚡️</div>
         </div>
-        <div class="bento-tile"><b data-i18n="bento_t1_b">Свободный график</b><span data-i18n="bento_t1_s">Выходите в любое удобное время</span></div>
+        <div class="bento-tile"><b data-i18n="bento_t1_b">Свободный выход</b><span data-i18n="bento_t1_s">В любое удобное для вас время</span></div>
         <div class="bento-tile"><b data-i18n="bento_t2_b">Бонус +500₽</b><span data-i18n="bento_t2_s">За каждого приведённого друга</span></div>
       </div>
 
@@ -475,7 +501,7 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 1
     <div class="success-screen" id="successScreen">
       <div class="success-icon">✓</div>
       <h2 style="font-weight:800;font-size:1.58rem;color:var(--ink);margin-bottom:8px" data-i18n="succ_title">Анкета отправлена!</h2>
-      <p style="color:var(--text-muted);font-size:.92rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для подключения к заказам.</p>
+      <p style="color:var(--text-muted);font-size:.92rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для подключения к Яндекс Доставке.</p>
 
       <div class="pass-card">
         <div class="pass-row"><span class="pass-k" data-i18n="pass_name">Кандидат</span><span class="pass-v" id="passFio">—</span></div>
