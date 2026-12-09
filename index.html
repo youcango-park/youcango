@@ -5,111 +5,185 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Регистрация курьера — You can go</title>
 <style>
-:root{--primary:#FF2B2B;--primary-dark:#D91D1D;--primary-light:#FFF0F0;--ink:#15171C;--text:#1E293B;--text-muted:#667085;--line:#E4E7EC;--surface:#F4F5F7;--error:#E5484D;--ok:#12A150;--gray-btn:#E4E7EC;--gray-btn-text:#98A2B3;--bg:#111318}
+:root{
+  --primary:#FF2B2B;
+  --primary-dark:#D91D1D;
+  --primary-light:#FFF0F0;
+  --ink:#15171C;
+  --text:#1E293B;
+  --text-muted:#667085;
+  --line:#E4E7EC;
+  --surface:#F4F5F7;
+  --card:#FFFFFF;
+  --error:#E5484D;
+  --error-bg:#FFF5F5;
+  --ok:#12A150;
+  --ok-bg:#ECFDF3;
+  --gray-btn:#E4E7EC;
+  --gray-btn-text:#98A2B3;
+  --bg:#111318;
+  --shadow-card:0 4px 14px rgba(15,23,42,.04);
+  --shadow-app:0 20px 50px rgba(0,0,0,.4)
+}
+body.dark-theme{
+  --primary-light:rgba(255,43,43,.15);
+  --ink:#F8FAFC;
+  --text:#E2E8F0;
+  --text-muted:#94A3B8;
+  --line:#272B36;
+  --surface:#12151C;
+  --card:#1A1E28;
+  --error-bg:rgba(229,72,77,.14);
+  --ok-bg:rgba(18,161,80,.14);
+  --gray-btn:#262B38;
+  --gray-btn-text:#64748B;
+  --bg:#0B0D11;
+  --shadow-card:0 4px 16px rgba(0,0,0,.28);
+  --shadow-app:0 24px 60px rgba(0,0,0,.65)
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background-color:var(--bg);background-image:radial-gradient(circle at 10% 20%,rgba(255,43,43,.10) 0%,transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,43,43,.06) 0%,transparent 40%);color:var(--text);display:flex;justify-content:center;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
-.app-container{width:100%;max-width:480px;background:var(--surface);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 10% 20%,rgba(255,43,43,.12) 0%,transparent 42%),radial-gradient(circle at 90% 80%,rgba(255,43,43,.07) 0%,transparent 42%);color:var(--text);display:flex;justify-content:center;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+.app-container{width:100%;max-width:480px;background:var(--surface);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;transition:background-color .25s}
 
-.header{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:50}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink)}
-.brand-icon{background:var(--ink);color:var(--primary);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:16px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.btn-lang,.btn-support{min-height:36px;padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
-.btn-lang{border:1px solid var(--line);background:#fff;color:var(--ink)}
-.btn-support{border:none;background:var(--primary-light);color:var(--primary-dark)}
+.header{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;transition:background-color .25s,border-color .25s}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink)}
+.brand-icon{background:linear-gradient(135deg,#FF2B2B 0%,#B91C1C 100%);color:#fff;border-radius:11px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(255,43,43,.28)}
+.header-actions{display:flex;gap:6px;align-items:center}
+.btn-lang,.btn-support,.btn-theme{min-height:36px;padding:7px 11px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:transform .12s,background-color .2s}
+.btn-lang,.btn-theme{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn-theme{padding:7px 10px;font-size:.92rem}
+.btn-support{border:none;background:var(--primary-light);color:var(--primary)}
+.btn-lang:active,.btn-support:active,.btn-theme:active{transform:scale(.96)}
 
-.progress-bar-container{padding:4px 20px 18px;background:#fff;border-bottom:1px solid var(--line)}
-.step-counter{font-size:.82rem;font-weight:700;color:var(--text-muted);margin-bottom:12px}
+.progress-bar-container{padding:8px 20px 18px;background:var(--card);border-bottom:1px solid var(--line);transition:background-color .25s,border-color .25s}
+.step-top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.step-counter{font-size:.82rem;font-weight:700;color:var(--text-muted)}
+.step-percent{font-size:.78rem;font-weight:800;color:var(--primary)}
 .progress-track{width:100%;height:6px;background:var(--line);border-radius:6px;position:relative}
-.progress-fill{height:100%;background:var(--primary);width:14%;border-radius:6px;position:relative;transition:width .4s ease}
-.progress-fill::after{content:'';position:absolute;right:-2px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.progress-fill{height:100%;background:var(--primary);width:14%;border-radius:6px;position:relative;transition:width .35s ease}
+.progress-fill::after{content:'';position:absolute;right:-2px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--card);border:4px solid var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 
-.content-area{flex:1;padding:26px 20px 32px}
-.form-error{display:none;background:#FFF5F5;border:1.5px solid var(--error);color:#B42318;border-radius:14px;padding:12px 14px;font-size:.9rem;font-weight:600;line-height:1.4;margin-bottom:18px}
+.content-area{flex:1;padding:22px 20px 32px}
+.form-error{display:none;background:var(--error-bg);border:1.5px solid var(--error);color:var(--error);border-radius:14px;padding:12px 14px;font-size:.88rem;font-weight:600;line-height:1.4;margin-bottom:18px}
 .step-section{display:none}
-.step-section.active{display:block}
-.step-tag{display:none}
-.step-title{font-size:1.75rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}
-.step-desc{font-size:.95rem;color:var(--text-muted);line-height:1.45;margin-bottom:24px}
+.step-section.active{display:block;animation:fadeStep .22s ease}
+@keyframes fadeStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-.form-group{margin-bottom:18px}
+.step-tag{display:none}
+.step-title{font-size:1.72rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}
+.step-desc{font-size:.94rem;color:var(--text-muted);line-height:1.45;margin-bottom:20px}
+
+.perks-banner{background:linear-gradient(135deg,#181B22 0%,#262A36 100%);color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:20px;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-card)}
+.perks-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#FF6B6B;margin-bottom:8px}
+.perks-list{display:flex;flex-wrap:wrap;gap:8px}
+.perk-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600;color:#F8FAFC}
+
+.form-group{margin-bottom:16px}
 .form-label{display:block;font-size:.88rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
-.form-control{width:100%;min-height:52px;padding:14px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:500;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
-.form-control::placeholder{color:#98A2B3}
-.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,43,43,.12)}
-.form-control.input-error{border-color:var(--error)!important;background:#FFF5F5!important}
+.form-control{width:100%;min-height:52px;padding:14px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:500;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s,background-color .2s;-webkit-appearance:none;appearance:none}
+.form-control::placeholder{color:var(--text-muted);opacity:.75}
+.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,43,43,.14)}
+.form-control.input-error{border-color:var(--error)!important;background:var(--error-bg)!important}
 select.form-control{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 
-.office-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mini-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s,transform .12s;box-shadow:var(--shadow-card)}
+.mini-card:active{transform:scale(.98)}
+.mini-card.selected{border-color:var(--primary);background:var(--primary-light)}
+.mini-card-icon{font-size:1.25rem;margin-bottom:6px;display:block}
+.mini-card-title{font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.25}
+.mini-card-sub{font-size:.75rem;color:var(--text-muted);margin-top:4px;line-height:1.3}
+
+.office-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:var(--shadow-card)}
 .office-card-title{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:4px}
-.office-card-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:16px;line-height:1.4}
+.office-card-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:14px;line-height:1.4}
 .office-row{display:flex;gap:10px}
 .office-row .form-group{flex:1;margin-bottom:0}
+.office-summary{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ok);font-size:.82rem;font-weight:700;line-height:1.45}
 
-.checkbox-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:.88rem;line-height:1.4;color:#475467}
+.checkbox-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:.87rem;line-height:1.4;color:var(--text-muted)}
 .checkbox-item input{width:22px;height:22px;margin-top:1px;accent-color:var(--primary);flex-shrink:0}
 .doc-link{color:var(--primary);text-decoration:underline;font-weight:600}
-.doc-link:hover{color:var(--primary-dark)}
 
-.choice-card{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:1.02rem;font-weight:700;color:var(--ink);transition:border-color .15s,background .15s}
+.choice-card{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:16px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:1rem;font-weight:700;color:var(--ink);transition:border-color .15s,background-color .15s;box-shadow:var(--shadow-card)}
 .choice-card.selected{border-color:var(--primary);background:var(--primary-light)}
-.choice-circle{width:24px;height:24px;border-radius:50%;border:2px solid #CBD5E1;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.choice-circle{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .choice-card.selected .choice-circle{border-color:var(--primary);background:var(--primary)}
 .choice-card.selected .choice-circle::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%}
 
-.doc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin-bottom:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px}
-.doc-item.doc-missing{border-color:var(--error)!important;background:#FFF5F5!important}
-.doc-item.uploaded{border-color:var(--ok)!important;background:#F0FBF4!important}
+.photo-tip-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:.8rem;color:var(--text-muted)}
+.btn-photo-guide{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+
+.doc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin-bottom:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card)}
+.doc-item.doc-missing{border-color:var(--error)!important;background:var(--error-bg)!important}
+.doc-item.uploaded{border-color:var(--ok)!important;background:var(--ok-bg)!important}
 .doc-main{display:flex;align-items:center;gap:12px;flex:1 1 150px;min-width:0}
 .doc-info{flex:1;min-width:0}
-.doc-thumb{display:none;width:64px;height:64px;flex-shrink:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.doc-thumb{display:none;width:64px;height:64px;flex-shrink:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:zoom-in}
 .doc-item.has-thumb .doc-thumb{display:block}
-.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(21,23,28,.9);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
+.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,17,22,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
-.lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;color:var(--ink);font-size:1.2rem;font-weight:700;cursor:pointer}
+.lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;color:#15171C;font-size:1.2rem;font-weight:700;cursor:pointer}
 .doc-name{font-weight:700;font-size:.92rem;color:var(--ink);line-height:1.3}
 .doc-sub{font-size:.78rem;color:var(--text-muted);margin-top:3px}
 .uploaded-badge{display:none;font-size:.78rem;font-weight:700;color:var(--ok);margin-top:3px}
 .doc-item.uploaded .uploaded-badge{display:block}
 .doc-actions{display:flex;gap:8px}
 .btn-file-upload{position:relative;overflow:hidden;min-height:40px;padding:10px 14px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
-.btn-file-upload.btn-secondary{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-file-upload.btn-secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .btn-file-upload input[type=file]{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;cursor:pointer}
 
-.footer{display:flex;gap:10px;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:50}
+.sending-overlay{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow-card)}
+.sending-text{font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sending-bar-bg{width:100%;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
+.sending-bar-fill{width:35%;height:100%;background:linear-gradient(90deg,var(--primary),#FF7A7A);border-radius:999px;animation:sendSlide 1.4s infinite ease-in-out}
+@keyframes sendSlide{0%{transform:translateX(-60%)}50%{transform:translateX(140%)}100%{transform:translateX(-60%)}}
+
+.footer{display:flex;gap:10px;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:50;transition:background-color .25s,border-color .25s}
 .btn-back,.btn-chat{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.btn-back{border:1.5px solid var(--line);background:#fff;font-size:1.3rem;color:var(--ink)}
-.btn-chat{border:none;background:var(--ink);color:#fff;font-size:1.1rem}
-.btn-next{flex:1;height:52px;border:none;border-radius:14px;background:var(--primary);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,43,43,.28);transition:background .15s,transform .1s}
+.btn-back{border:1.5px solid var(--line);background:var(--card);font-size:1.3rem;color:var(--ink)}
+.btn-chat{border:none;background:#15171C;color:#fff;font-size:1.1rem}
+.btn-next{flex:1;height:52px;border:none;border-radius:14px;background:var(--primary);color:#fff;font-size:1.02rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,43,43,.28);transition:background .15s,transform .1s}
 .btn-next:hover{background:var(--primary-dark)}
 .btn-next:active{transform:scale(.98)}
 .btn-next:disabled{background:var(--gray-btn);color:var(--gray-btn-text);box-shadow:none;cursor:not-allowed}
 button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outline-offset:2px}
 
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(21,23,28,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
-.modal-card{background:#fff;border-radius:24px;max-width:360px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,17,22,.68);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:360px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .modal-title{font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
 .modal-desc{font-size:.9rem;color:var(--text-muted);line-height:1.4;margin-bottom:20px}
 .support-link-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:14px;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:10px;color:#fff}
 .btn-tg{background:#229ED9}.btn-phone{background:var(--ok)}
-.btn-close-modal{background:var(--surface);color:var(--ink);border:none;width:100%;min-height:48px;padding:12px;border-radius:14px;font-weight:600;margin-top:4px;cursor:pointer}
+.btn-close-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);width:100%;min-height:48px;padding:12px;border-radius:14px;font-weight:600;margin-top:4px;cursor:pointer}
 
-.doc-modal-card{background:#fff;border-radius:24px;max-width:460px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:20px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.doc-modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:460px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:20px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .doc-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .doc-modal-title{font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.3}
-.doc-modal-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.doc-modal-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .doc-modal-body{flex:1;overflow-y:auto;padding:14px 4px;font-size:.84rem;line-height:1.55;color:var(--text);white-space:pre-wrap;word-wrap:break-word}
 
-.success-screen{text-align:center;padding:48px 8px;display:none}
-.success-icon{width:80px;height:80px;background:var(--primary-light);color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 22px}
+.guide-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
+.guide-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.84rem;color:var(--ink);line-height:1.4}
+
+.success-screen{text-align:center;padding:24px 4px 16px;display:none}
+.success-icon{width:74px;height:74px;background:var(--ok-bg);color:var(--ok);border:2px solid rgba(18,161,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 18px}
+.pass-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;text-align:left;margin-top:18px;box-shadow:var(--shadow-card)}
+.pass-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.pass-row:last-child{border-bottom:none}
+.pass-k{color:var(--text-muted);font-weight:600}
+.pass-v{color:var(--ink);font-weight:700;text-align:right}
+.pass-visit-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ink);font-size:.84rem;line-height:1.45}
+.pass-checklist{margin-top:14px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-muted);line-height:1.5}
+.pass-checklist strong{color:var(--ink);display:block;margin-bottom:4px}
 
 @media (min-width:520px){
   body{padding:24px 0;align-items:flex-start}
-  .app-container{min-height:calc(100vh - 48px);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .app-container{min-height:calc(100vh - 48px);border-radius:28px;box-shadow:var(--shadow-app)}
   .header{border-radius:28px 28px 0 0}
   .footer{border-radius:0 0 28px 28px}
 }
-@media (max-width:360px){.step-title{font-size:1.5rem}.content-area{padding-left:16px;padding-right:16px}.office-row{flex-direction:column}}
+@media (max-width:360px){.step-title{font-size:1.5rem}.content-area{padding-left:16px;padding-right:16px}.office-row{flex-direction:column}.visual-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -118,22 +192,40 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   <header class="header">
     <div class="brand"><div class="brand-icon">⚡️</div><span>You can go</span></div>
     <div class="header-actions">
+      <button class="btn-theme" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Тема оформления">🌙</button>
       <button class="btn-lang" id="langToggle" type="button" onclick="toggleLanguage()">RU ▾</button>
       <button class="btn-support" type="button" onclick="openSupportModal()">💬 <span data-i18n="support">Связаться</span></button>
     </div>
   </header>
 
   <div class="progress-bar-container">
-    <div class="step-counter" id="stepCounter">Шаг 1 из 7</div>
+    <div class="step-top-row">
+      <div class="step-counter" id="stepCounter">Шаг 1 из 7</div>
+      <div class="step-percent" id="stepPercent">14%</div>
+    </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   </div>
 
   <div class="content-area">
     <div class="form-error" id="formError" role="alert"></div>
 
+    <div class="sending-overlay" id="sendingOverlay">
+      <div class="sending-text"><span>⏳</span><span id="sendingStatusText">Отправляем анкету и документы в парк...</span></div>
+      <div class="sending-bar-bg"><div class="sending-bar-fill"></div></div>
+    </div>
+
     <!-- ШАГ 1 -->
     <div class="step-section active" data-step="1">
-      <h1 class="step-title" style="margin-top:10px" data-i18n="s1_title">Регистрация</h1>
+      <div class="perks-banner">
+        <div class="perks-title" data-i18n="perks_title">Парк You can go</div>
+        <div class="perks-list">
+          <span class="perk-chip" data-i18n="perk_1">⚡ Быстрое подключение</span>
+          <span class="perk-chip" data-i18n="perk_2">🕒 Свободный график</span>
+          <span class="perk-chip" data-i18n="perk_3">🎁 Бонус 500₽ за друга</span>
+        </div>
+      </div>
+
+      <h1 class="step-title" data-i18n="s1_title">Регистрация</h1>
       <p class="step-desc" data-i18n="s1_desc">Введите ваши контакты для регистрации водителя/курьера.</p>
 
       <div class="form-group">
@@ -172,9 +264,23 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <div class="step-tag" data-i18n="s2_tag">1. Оформление</div>
       <h1 class="step-title" data-i18n="s2_title">Вариант оформления</h1>
       <p class="step-desc" data-i18n="s2_desc">Выберите формат работы в парке.</p>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s2_label">Формат сотрудничества</label>
-        <select class="form-control" id="selectRegOption">
+
+      <div class="choice-card" data-reg="ПСМЗ (Парковая самозанятость)" onclick="pickRegCard(this,'ПСМЗ (Парковая самозанятость)')">
+        <div><div>🧾 <span data-i18n="reg_smz">ПСМЗ (Парковая самозанятость)</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_smz_sub">РФ и ЕАЭС через «Мой налог»</div></div>
+        <div class="choice-circle"></div>
+      </div>
+      <div class="choice-card" data-reg="РВП / ВНЖ" onclick="pickRegCard(this,'РВП / ВНЖ')">
+        <div><div>🪪 <span data-i18n="reg_rvp">РВП / ВНЖ</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_rvp_sub">При наличии разрешения или вида на жительство</div></div>
+        <div class="choice-circle"></div>
+      </div>
+      <div class="choice-card" data-reg="ВИЗА (Очное обучение)" onclick="pickRegCard(this,'ВИЗА (Очное обучение)')">
+        <div><div>🎓 <span data-i18n="reg_visa">ВИЗА (Очное обучение)</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_visa_sub">Студенческая виза и очная форма обучения</div></div>
+        <div class="choice-circle"></div>
+      </div>
+
+      <div class="form-group" style="margin-top:14px">
+        <label class="form-label" data-i18n="s2_label">Или выберите из списка</label>
+        <select class="form-control" id="selectRegOption" onchange="syncRegCardsFromSelect()">
           <option value="" data-i18n="s2_opt_default">Выбрать вариант</option>
           <option value="ПСМЗ (Парковая самозанятость)">ПСМЗ (Парковая самозанятость через «Мой налог»)</option>
           <option value="РВП / ВНЖ">РВП / ВНЖ</option>
@@ -188,8 +294,32 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <div class="step-tag" data-i18n="s3_tag">2. Регион работы</div>
       <h1 class="step-title" data-i18n="s3_title">Где вы работаете</h1>
       <p class="step-desc" data-i18n="s3_desc">Выберите город, в котором планируете доставлять заказы.</p>
+
+      <div class="visual-grid" id="popularCitiesGrid">
+        <button type="button" class="mini-card" data-city="Екатеринбург" onclick="pickPopularCity('Екатеринбург')">
+          <span class="mini-card-icon">🏢</span>
+          <div class="mini-card-title">Екатеринбург</div>
+          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
+        </button>
+        <button type="button" class="mini-card" data-city="Краснодар" onclick="pickPopularCity('Краснодар')">
+          <span class="mini-card-icon">🏢</span>
+          <div class="mini-card-title">Краснодар</div>
+          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
+        </button>
+        <button type="button" class="mini-card" data-city="Москва и МО" onclick="pickPopularCity('Москва и МО')">
+          <span class="mini-card-icon">🏢</span>
+          <div class="mini-card-title">Москва и МО</div>
+          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
+        </button>
+        <button type="button" class="mini-card" data-city="Санкт-Петербург" onclick="pickPopularCity('Санкт-Петербург')">
+          <span class="mini-card-icon">📍</span>
+          <div class="mini-card-title">Санкт-Петербург</div>
+          <div class="mini-card-sub" data-i18n="city_online">Онлайн-оформление</div>
+        </button>
+      </div>
+
       <div class="form-group">
-        <label class="form-label" data-i18n="s3_label">Регион работы (ОБЯЗАТЕЛЬНО)</label>
+        <label class="form-label" data-i18n="s3_label">Все регионы работы</label>
         <select class="form-control" id="selectCity" onchange="handleCityChange()">
           <option value="" data-i18n="s3_opt_default">Выбрать регион</option>
           <option value="Екатеринбург">Екатеринбург</option>
@@ -205,14 +335,19 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
         </select>
       </div>
 
-      <!-- БЛОК ЗАПИСИ В ОФИС (только для Екатеринбурга, Краснодара и Москвы и МО) -->
+      <div class="form-group" id="customCityGroup" style="display:none">
+        <label class="form-label" data-i18n="custom_city_label">Укажите ваш город</label>
+        <input type="text" class="form-control" id="inputCustomCity" placeholder="Например: Казань или Самара">
+      </div>
+
+      <!-- БЛОК ЗАПИСИ В ОФИС -->
       <div class="office-card" id="officeBookingBlock" style="display:none">
         <div class="office-card-title" data-i18n="off_title">Выберите удобное время для посещения офиса</div>
         <div class="office-card-sub" data-i18n="off_sub">Необязательно — можно записаться сразу или согласовать время с диспетчером позже.</div>
 
         <div class="form-group">
           <label class="form-label" data-i18n="off_select_label">Выбор офиса</label>
-          <select class="form-control" id="selectOffice">
+          <select class="form-control" id="selectOffice" onchange="updateOfficeSummaryBadge()">
             <option value="">Не записываться сейчас</option>
             <option value="Екатеринбург, ул. Челюскинцев 60">📍 Екатеринбург, ул. Челюскинцев 60</option>
             <option value="Краснодар, ул. Ставропольская 107/5">📍 Краснодар, ул. Ставропольская 107/5</option>
@@ -223,11 +358,11 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
         <div class="office-row">
           <div class="form-group">
             <label class="form-label" data-i18n="off_date_label">Дата</label>
-            <input type="date" class="form-control" id="inputOfficeDate" onchange="clearOfficeFieldError()">
+            <input type="date" class="form-control" id="inputOfficeDate" onchange="clearOfficeFieldError();updateOfficeSummaryBadge()">
           </div>
           <div class="form-group">
             <label class="form-label" data-i18n="off_time_label">Время</label>
-            <select class="form-control" id="selectOfficeTime" onchange="clearOfficeFieldError()">
+            <select class="form-control" id="selectOfficeTime" onchange="clearOfficeFieldError();updateOfficeSummaryBadge()">
               <option value="">Выбрать время</option>
               <option value="12:00">12:00</option>
               <option value="12:30">12:30</option>
@@ -249,6 +384,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
             </select>
           </div>
         </div>
+
+        <div class="office-summary" id="officeSummaryBadge"></div>
       </div>
     </div>
 
@@ -263,7 +400,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <div class="choice-card" data-value="Мотокурьер" onclick="selectSingleSpecialization(this,'Мотокурьер')"><span data-i18n="s4_moto">🛵 Мотокурьер</span><div class="choice-circle"></div></div>
 
       <div id="autoFieldsContainer" style="display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:20px">
-        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px;color:#0F172A" data-i18n="auto_title">Данные автомобиля и прав</h3>
+        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px;color:var(--ink)" data-i18n="auto_title">Данные автомобиля и прав</h3>
         <div class="form-group">
           <label class="form-label" data-i18n="auto_car">Марка, модель и госномер авто (Обязательно)</label>
           <input type="text" class="form-control" id="carInfo" placeholder="Например: Lada Granta А123ВС96">
@@ -346,14 +483,36 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
       <div class="step-tag" data-i18n="s7_tag">6. Документы</div>
       <h1 class="step-title" data-i18n="s7_title">Загрузите фото</h1>
       <p class="step-desc" data-i18n="s7_desc">Загрузите фото обязательных документов для проверки парком.</p>
+
+      <div class="photo-tip-bar">
+        <span data-i18n="photo_tip_short">Нажмите на превью фото, чтобы открыть крупно.</span>
+        <button type="button" class="btn-photo-guide" onclick="openPhotoGuideModal()" data-i18n="photo_guide_btn">? Пример фото</button>
+      </div>
+
       <div id="dynamicDocsList"></div>
     </div>
 
-    <!-- Успех -->
+    <!-- УСПЕХ -->
     <div class="success-screen" id="successScreen">
       <div class="success-icon">✓</div>
-      <h2 style="font-weight:800;font-size:1.6rem;margin-bottom:8px" data-i18n="succ_title">Анкета отправлена!</h2>
-      <p style="color:var(--text-muted);font-size:.95rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов.</p>
+      <h2 style="font-weight:800;font-size:1.6rem;color:var(--ink);margin-bottom:8px" data-i18n="succ_title">Анкета отправлена!</h2>
+      <p style="color:var(--text-muted);font-size:.94rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов.</p>
+
+      <div class="pass-card">
+        <div class="pass-row"><span class="pass-k" data-i18n="pass_name">Кандидат</span><span class="pass-v" id="passFio">—</span></div>
+        <div class="pass-row"><span class="pass-k" data-i18n="pass_city">Регион</span><span class="pass-v" id="passCity">—</span></div>
+        <div class="pass-row"><span class="pass-k" data-i18n="pass_role">Формат</span><span class="pass-v" id="passRole">—</span></div>
+        <div class="pass-row"><span class="pass-k" data-i18n="pass_docs">Загружено фото</span><span class="pass-v" id="passDocsCount">0 шт.</span></div>
+
+        <div class="pass-visit-box" id="passVisitBox" style="display:none"></div>
+
+        <div class="pass-checklist">
+          <strong data-i18n="pass_check_title">Что взять с собой / подготовить:</strong>
+          <span data-i18n="pass_check_body">• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к выбранному мессенджеру и «Мой налог» (для ПСМЗ)<br>• Для автокурьеров — СТС и водительское удостоверение</span>
+        </div>
+      </div>
+
+      <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg" style="margin-top:18px">✈️ Написать диспетчеру в Telegram</a>
     </div>
   </div>
 
@@ -373,6 +532,18 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
     <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg">✈️ Telegram: @parkohab_youcango</a>
     <a href="tel:+79090039453" class="support-link-btn btn-phone">📞 Позвонить в парк: +7 (909) 003-94-53</a>
     <button class="btn-close-modal" type="button" onclick="closeSupportModal()" data-i18n="modal_close">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="photoGuideModal" onclick="if(event.target===this)closePhotoGuideModal()">
+  <div class="modal-card" style="text-align:left;max-width:400px">
+    <h3 class="modal-title" style="text-align:center" data-i18n="guide_title">Как сделать чёткое фото</h3>
+    <ul class="guide-list">
+      <li class="guide-item" data-i18n="guide_1">📐 <b>Все углы в кадре:</b> страница или документ не должны быть обрезаны.</li>
+      <li class="guide-item" data-i18n="guide_2">💡 <b>Без бликов и вспышки:</b> сфотографируйте при дневном свете или под углом, чтобы текст и серия/номер читались легко.</li>
+      <li class="guide-item" data-i18n="guide_3">🖐️ <b>Без закрытых строк:</b> не закрывайте пальцами фото, печати, серию или номер документа.</li>
+    </ul>
+    <button class="btn-close-modal" type="button" onclick="closePhotoGuideModal()" data-i18n="modal_close">Закрыть</button>
   </div>
 </div>
 
@@ -407,7 +578,7 @@ var thumbs = {};
 
 var formData = {
   phone: '', email: '', extraContact: '', referral: '', regOption: '',
-  city: '', office: '', officeDate: '', officeTime: '',
+  city: '', customCity: '', office: '', officeDate: '', officeTime: '',
   specialization: '', carInfo: '', driverLicenseNum: '', citizenship: '',
   passportNumber: '', fio: '', cardNumber: '', files: []
 };
@@ -433,7 +604,7 @@ var LEGAL_DOCS = {
 '2.9. Персональные данные, разрешенные субъектом персональных данных для распространения, — персональные данные, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных путем дачи согласия на обработку персональных данных, разрешенных субъектом персональных данных для распространения в порядке, предусмотренном Законом о персональных данных (далее — персональные данные, разрешенные для распространения).\n' +
 '2.10. Пользователь — любой посетитель веб-сайта https://youcango-park.github.io/youcango/\n' +
 '2.11. Предоставление персональных данных — действия, направленные на раскрытие персональных данных определенному лицу или определенному кругу лиц.\n' +
-'2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределенному кругу лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц, в том числе обнародование персональных данных в средствах массовой информации, размещение в информационно-телекоммуникационных сетях или предоставление доступа к персональных данных каким-либо иным способом.\n' +
+'2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределенному круга лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц, в том числе обнародование персональных данных в средствах массовой информации, размещение в информационно-телекоммуникационных сетях или предоставление доступа к персональных данных каким-либо иным способом.\n' +
 '2.13. Трансграничная передача персональных данных — передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или иностранному юридическому лицу.\n' +
 '2.14. Уничтожение персональных данных — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и/или уничтожаются материальные носители персональных данных.\n' +
 '3. Основные права и обязанности Оператора\n' +
@@ -605,7 +776,7 @@ var LEGAL_DOCS = {
 'код был перехвачен, мессенджер был взломан;\n' +
 'Исполнитель не читал текст документа или действовал под заблуждением;\n' +
 'Исполнитель не получил Код подтверждения по вине оператора связи, мессенджера или иных третьих лиц.\n' +
-'4.6. Выписки из логов Платформы ЭДО, веб-версия которого расположена в сети Интернет по адресу: https://work.jump.finance/, мобильное приложение «Jump.Работа», содержащие дату, время, IP-адрес, ID документа, Канал связи и факт ввода Код подтверждения, признаются Сторонами как надлежащие письменные доказательства в суде (ст. 55 ГПК РФ, ст. 64 АПК РФ, ст. 71 КАС РФ).\n' +
+'4.6. Выписки из логов Платформы ЭДО, веб-версия которого расположена в сети Интернет по адресу: https://work.jump.finance/, мобильное приложение «Jump.Работа», содержащие дату, время, IP-адреса, ID документа, Канал связи и факт ввода Код подтверждения, признаются Сторонами как надлежащие письменные доказательства в суде (ст. 55 ГПК РФ, ст. 64 АПК РФ, ст. 71 КАС РФ).\n' +
 '4.7. Заказчик не обязан предоставлять Исполнителю дубликаты электронных документов на бумажном носителе. Исполнитель вправе самостоятельно в любое время скачать копию любого подписанного документа из своего Личного кабинета на Платформе ЭДО.\n' +
 '4.8. Исполнитель самостоятельно несёт риски, связанные с особенностями работы выбранных им мессенджеров (Telegram, Макс), включая: возможную задержку доставки сообщений, блокировку Аккаунта оператором мессенджера, прекращение работы сервиса на территории РФ. В случае невозможности получения Кодов подтверждения через выбранный Канал связи Исполнитель обязан незамедлительно переключиться на иной доступный Канал связи (в первую очередь — на SMS).\n' +
 '5. ОБРАБОТКА ПЕРСОНАЛЬНЫХ ДАННЫХ\n' +
@@ -653,10 +824,31 @@ function closeDocModal() {
   document.getElementById('docModal').style.display = 'none';
 }
 
+function openPhotoGuideModal() {
+  document.getElementById('photoGuideModal').style.display = 'flex';
+}
+function closePhotoGuideModal() {
+  document.getElementById('photoGuideModal').style.display = 'none';
+}
+
 function regOptionFor(country) {
   if (EAES.indexOf(country) !== -1) return 'ПСМЗ (Парковая самозанятость)';
   if (RVP.indexOf(country) !== -1) return 'РВП / ВНЖ';
   return 'ВИЗА (Очное обучение)';
+}
+
+/* ---------- Тема ---------- */
+function applyTheme(theme) {
+  var isDark = theme === 'dark';
+  document.body.classList.toggle('dark-theme', isDark);
+  var btn = document.getElementById('themeToggle');
+  if (btn) btn.innerText = isDark ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  var next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('ycg_theme', next); } catch (e) {}
 }
 
 /* ---------- Сообщения об ошибках ---------- */
@@ -670,7 +862,21 @@ function clearError() {
   document.getElementById('formError').style.display = 'none';
 }
 
-/* ---------- Логика записи в офис (Шаг 3) ---------- */
+/* ---------- Карточки оформления (Шаг 2) ---------- */
+function syncRegCardsFromSelect() {
+  var val = document.getElementById('selectRegOption').value;
+  document.querySelectorAll('.choice-card[data-reg]').forEach(function (c) {
+    c.classList.toggle('selected', c.getAttribute('data-reg') === val);
+  });
+}
+
+function pickRegCard(card, value) {
+  document.getElementById('selectRegOption').value = value;
+  syncRegCardsFromSelect();
+  clearError();
+}
+
+/* ---------- Логика города и записи в офис (Шаг 3) ---------- */
 function getTodayISO() {
   var d = new Date();
   var yyyy = d.getFullYear();
@@ -679,20 +885,58 @@ function getTodayISO() {
   return yyyy + '-' + mm + '-' + dd;
 }
 
+function formatDateRu(iso) {
+  if (!iso) return '';
+  var p = iso.split('-');
+  return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : iso;
+}
+
 function clearOfficeFieldError() {
   document.getElementById('selectOffice').classList.remove('input-error');
   document.getElementById('inputOfficeDate').classList.remove('input-error');
   document.getElementById('selectOfficeTime').classList.remove('input-error');
 }
 
+function updateOfficeSummaryBadge() {
+  var badge = document.getElementById('officeSummaryBadge');
+  var offVal = document.getElementById('selectOffice').value;
+  var dateVal = document.getElementById('inputOfficeDate').value;
+  var timeVal = document.getElementById('selectOfficeTime').value;
+
+  if (offVal && dateVal && timeVal) {
+    badge.style.display = 'block';
+    badge.innerHTML = '✓ Запись в офис: <b>' + offVal + '</b><br>' + formatDateRu(dateVal) + ' в <b>' + timeVal + '</b>';
+  } else {
+    badge.style.display = 'none';
+    badge.innerHTML = '';
+  }
+}
+
+function syncCityCards() {
+  var city = document.getElementById('selectCity').value;
+  document.querySelectorAll('#popularCitiesGrid .mini-card').forEach(function (card) {
+    card.classList.toggle('selected', card.getAttribute('data-city') === city);
+  });
+}
+
+function pickPopularCity(city) {
+  document.getElementById('selectCity').value = city;
+  handleCityChange();
+  clearError();
+}
+
 function handleCityChange() {
   var city = document.getElementById('selectCity').value;
   var block = document.getElementById('officeBookingBlock');
+  var customGroup = document.getElementById('customCityGroup');
   var officeSel = document.getElementById('selectOffice');
   var dateEl = document.getElementById('inputOfficeDate');
   var timeSel = document.getElementById('selectOfficeTime');
 
+  syncCityCards();
   clearOfficeFieldError();
+
+  customGroup.style.display = city === 'Другой город' ? 'block' : 'none';
 
   if (OFFICE_BY_CITY[city]) {
     block.style.display = 'block';
@@ -704,9 +948,10 @@ function handleCityChange() {
     dateEl.value = '';
     timeSel.value = '';
   }
+  updateOfficeSummaryBadge();
 }
 
-/* ---------- Хранилище: без пароля, карты и фото ---------- */
+/* ---------- Хранилище ---------- */
 function saveStateToStorage() {
   try {
     var safe = Object.assign({}, formData);
@@ -734,11 +979,14 @@ function restoreStateFromStorage() {
     }
     setVal('inputReferral', formData.referral);
     setVal('selectRegOption', formData.regOption);
+    syncRegCardsFromSelect();
     setVal('selectCity', formData.city);
+    setVal('inputCustomCity', formData.customCity);
     handleCityChange();
     if (formData.office) setVal('selectOffice', formData.office);
     setVal('inputOfficeDate', formData.officeDate);
     setVal('selectOfficeTime', formData.officeTime);
+    updateOfficeSummaryBadge();
     setVal('selectCitizenship', formData.citizenship);
     setVal('passportNum', formData.passportNumber);
     setVal('carInfo', formData.carInfo);
@@ -756,6 +1004,10 @@ function restoreStateFromStorage() {
 var translations = {
   ru: {
     support: "Связаться",
+    perks_title: "Парк You can go",
+    perk_1: "⚡ Быстрое подключение",
+    perk_2: "🕒 Свободный график",
+    perk_3: "🎁 Бонус 500₽ за друга",
     s1_title: "Регистрация",
     s1_desc: "Введите ваши контакты для регистрации водителя/курьера.",
     s1_phone: "Номер телефона", s1_email_label: "Электронная почта",
@@ -766,9 +1018,14 @@ var translations = {
     s1_agree3: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Соглашение об использовании простой электронной подписи</a>",
     s1_agree4: "Исполнитель подтверждает, что владеет русским языком в объёме, достаточном для понимания условий платформы.",
     s2_tag: "1. Оформление", s2_title: "Вариант оформления", s2_desc: "Выберите формат работы в парке.",
+    reg_smz: "ПСМЗ (Парковая самозанятость)", reg_smz_sub: "РФ и ЕАЭС через «Мой налог»",
+    reg_rvp: "РВП / ВНЖ", reg_rvp_sub: "При наличии разрешения или вида на жительство",
+    reg_visa: "ВИЗА (Очное обучение)", reg_visa_sub: "Студенческая виза и очная форма обучения",
     s2_label: "Формат сотрудничества", s2_opt_default: "Выбрать вариант",
     s3_tag: "2. Регион работы", s3_title: "Где вы работаете", s3_desc: "Выберите город, в котором планируете доставлять заказы.",
-    s3_label: "Регион работы (ОБЯЗАТЕЛЬНО)", s3_opt_default: "Выбрать регион",
+    city_has_office: "Есть офис • запись", city_online: "Онлайн-оформление",
+    s3_label: "Все регионы работы", s3_opt_default: "Выбрать регион",
+    custom_city_label: "Укажите ваш город",
     off_title: "Выберите удобное время для посещения офиса",
     off_sub: "Необязательно — можно записаться сразу или согласовать время с диспетчером позже.",
     off_select_label: "Выбор офиса",
@@ -785,13 +1042,26 @@ var translations = {
     s6_card_label: "Номер банковской карты (ХХХХ ХХХХ ХХХХ ХХХХ)",
     s7_tag: "6. Документы", s7_title: "Загрузите фото",
     s7_desc: "Загрузите фото обязательных документов для проверки парком.",
+    photo_tip_short: "Нажмите на превью фото, чтобы открыть крупно.",
+    photo_guide_btn: "? Пример фото",
+    guide_title: "Как сделать чёткое фото",
+    guide_1: "📐 <b>Все углы в кадре:</b> страница или документ не должны быть обрезаны.",
+    guide_2: "💡 <b>Без бликов и вспышки:</b> сфотографируйте при дневном свете или под углом, чтобы текст и серия/номер читались легко.",
+    guide_3: "🖐️ <b>Без закрытых строк:</b> не закрывайте пальцами фото, печати, серию или номер документа.",
     btn_next: "Далее", btn_finish: "Завершить регистрацию", step_label: "Шаг", of_label: "из",
     modal_title: "Поддержка You can go", modal_desc: "Выберите удобный способ связи с диспетчером:",
     modal_close: "Закрыть", succ_title: "Анкета отправлена!",
-    succ_desc: "Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов."
+    succ_desc: "Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов.",
+    pass_name: "Кандидат", pass_city: "Регион", pass_role: "Формат", pass_docs: "Загружено фото",
+    pass_check_title: "Что взять с собой / подготовить:",
+    pass_check_body: "• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к выбранному мессенджеру и «Мой налог» (для ПСМЗ)<br>• Для автокурьеров — СТС и водительское удостоверение"
   },
   en: {
     support: "Support",
+    perks_title: "You can go Park",
+    perk_1: "⚡ Fast onboarding",
+    perk_2: "🕒 Flexible schedule",
+    perk_3: "🎁 500₽ friend bonus",
     s1_title: "Registration",
     s1_desc: "Enter your contact details to register as a courier.",
     s1_phone: "Phone number", s1_email_label: "Email address",
@@ -802,9 +1072,14 @@ var translations = {
     s1_agree3: "I agree with <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Electronic Signature Agreement</a>",
     s1_agree4: "Candidate confirms basic Russian understanding sufficient to operate.",
     s2_tag: "1. Employment", s2_title: "Cooperation type", s2_desc: "Select your legal cooperation status.",
+    reg_smz: "Self-employed (SMZ)", reg_smz_sub: "RF & EAEU via Moy Nalog",
+    reg_rvp: "RVP / Residence permit", reg_rvp_sub: "Temporary or permanent residence permit",
+    reg_visa: "VISA (Full-time study)", reg_visa_sub: "Student visa & full-time enrollment",
     s2_label: "Employment type", s2_opt_default: "Select option",
     s3_tag: "2. Working region", s3_title: "Where do you deliver", s3_desc: "Choose the city where you will work.",
-    s3_label: "Region (REQUIRED)", s3_opt_default: "Select region",
+    city_has_office: "Office available • booking", city_online: "Online setup",
+    s3_label: "All working regions", s3_opt_default: "Select region",
+    custom_city_label: "Enter your city",
     off_title: "Choose a convenient time to visit the office",
     off_sub: "Optional — you can book now or schedule with a dispatcher later.",
     off_select_label: "Select office",
@@ -820,10 +1095,19 @@ var translations = {
     s6_pnum: "Passport / ID number", s6_lname: "Last name", s6_fname: "First name", s6_mname: "Middle name (if any)",
     s6_card_label: "Bank Card Number (ХХХХ ХХХХ ХХХХ ХХХХ)",
     s7_tag: "6. Documents", s7_title: "Upload Photos", s7_desc: "Upload required document photos for verification.",
+    photo_tip_short: "Tap any thumbnail to view full size.",
+    photo_guide_btn: "? Photo tips",
+    guide_title: "How to take a clear photo",
+    guide_1: "📐 <b>All corners visible:</b> make sure no edges of the page or ID are cropped.",
+    guide_2: "💡 <b>No glare or flash:</b> shoot in daylight or at an angle so all text and numbers are readable.",
+    guide_3: "🖐️ <b>Nothing covered:</b> keep fingers away from photos, stamps, and document numbers.",
     btn_next: "Next", btn_finish: "Submit Application", step_label: "Step", of_label: "of",
     modal_title: "You can go Support", modal_desc: "Select your preferred contact method:",
     modal_close: "Close", succ_title: "Application Sent!",
-    succ_desc: "Your documents have been received by <strong>You can go</strong> dispatchers. We will contact you within 10–15 minutes."
+    succ_desc: "Your documents have been received by <strong>You can go</strong> dispatchers. We will contact you within 10–15 minutes.",
+    pass_name: "Candidate", pass_city: "Region", pass_role: "Format", pass_docs: "Photos uploaded",
+    pass_check_title: "What to bring / prepare:",
+    pass_check_body: "• Original documents you uploaded (passport, registration/visa/residence permit if applicable)<br>• Phone with access to your chosen messenger and Moy Nalog (for SMZ)<br>• For car couriers — vehicle registration (STS) and driver license"
   }
 };
 
@@ -887,7 +1171,7 @@ function openSupportModal() { document.getElementById('supportModal').style.disp
 function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
 
 function selectSingleSpecialization(card, value) {
-  document.querySelectorAll('.choice-card').forEach(function (c) { c.classList.remove('selected'); });
+  document.querySelectorAll('.choice-card[data-value]').forEach(function (c) { c.classList.remove('selected'); });
   card.classList.add('selected');
   formData.specialization = value;
   document.getElementById('autoFieldsContainer').style.display = value === 'Автокурьер' ? 'block' : 'none';
@@ -896,7 +1180,10 @@ function selectSingleSpecialization(card, value) {
 
 function handleCitizenshipChange() {
   var country = document.getElementById('selectCitizenship').value;
-  if (country) document.getElementById('selectRegOption').value = regOptionFor(country);
+  if (country) {
+    document.getElementById('selectRegOption').value = regOptionFor(country);
+    syncRegCardsFromSelect();
+  }
 }
 
 /* ---------- Список документов ---------- */
@@ -1074,7 +1361,9 @@ function updateUI() {
   if (cur) cur.classList.add('active');
 
   var t = translations[currentLang];
+  var pct = Math.round((currentStep / totalSteps) * 100);
   document.getElementById('stepCounter').innerText = t.step_label + ' ' + currentStep + ' ' + t.of_label + ' ' + totalSteps;
+  document.getElementById('stepPercent').innerText = pct + '%';
   document.getElementById('progressFill').style.width = ((currentStep / totalSteps) * 100) + '%';
   document.getElementById('btnBack').style.display = currentStep > 1 ? 'flex' : 'none';
   document.getElementById('btnNext').innerText = currentStep === totalSteps ? t.btn_finish : t.btn_next;
@@ -1087,12 +1376,6 @@ function updateUI() {
 function fail(el, msg) {
   if (el) { el.classList.add('input-error'); try { el.focus(); } catch (e) {} }
   showError(msg);
-}
-
-function formatDateRu(iso) {
-  if (!iso) return '';
-  var p = iso.split('-');
-  return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : iso;
 }
 
 function nextStep() {
@@ -1131,7 +1414,17 @@ function nextStep() {
   else if (currentStep === 3) {
     var city = document.getElementById('selectCity').value;
     if (!city) return fail(null, 'Выберите регион работы.');
-    formData.city = city;
+
+    if (city === 'Другой город') {
+      var customEl = document.getElementById('inputCustomCity');
+      var customVal = customEl.value.trim();
+      if (!customVal) return fail(customEl, 'Укажите название вашего города.');
+      formData.customCity = customVal;
+      formData.city = customVal;
+    } else {
+      formData.customCity = '';
+      formData.city = city;
+    }
 
     if (OFFICE_BY_CITY[city]) {
       var offVal = document.getElementById('selectOffice').value;
@@ -1177,6 +1470,7 @@ function nextStep() {
     formData.citizenship = country;
     formData.regOption = regOptionFor(country);
     document.getElementById('selectRegOption').value = formData.regOption;
+    syncRegCardsFromSelect();
   }
   else if (currentStep === 6) {
     var pEl = document.getElementById('passportNum'),
@@ -1217,13 +1511,32 @@ function prevStep() {
   if (currentStep > 1) { currentStep--; updateUI(); }
 }
 
-/* ---------- Отправка ---------- */
+/* ---------- Отправка и экран успеха ---------- */
+function fillSuccessPass() {
+  document.getElementById('passFio').textContent = formData.fio || '—';
+  document.getElementById('passCity').textContent = formData.city || '—';
+  document.getElementById('passRole').textContent = formData.specialization || formData.regOption || '—';
+  document.getElementById('passDocsCount').textContent = (formData.files ? formData.files.length : 0) + ' шт.';
+
+  var visitBox = document.getElementById('passVisitBox');
+  if (formData.office && formData.officeDate && formData.officeTime) {
+    visitBox.style.display = 'block';
+    visitBox.innerHTML = '🏢 <b>Запись в офис подтверждена</b><br>' +
+      formData.office + '<br>' +
+      '🗓 <b>' + formData.officeDate + '</b> в <b>' + formData.officeTime + '</b>';
+  } else {
+    visitBox.style.display = 'none';
+  }
+}
+
 function showSuccess() {
   try { sessionStorage.removeItem('ycg_form_data'); } catch (e) {}
+  document.getElementById('sendingOverlay').style.display = 'none';
   document.querySelectorAll('.step-section').forEach(function (s) { s.style.display = 'none'; });
   document.getElementById('mainFooter').style.display = 'none';
   document.querySelector('.progress-bar-container').style.display = 'none';
   clearError();
+  fillSuccessPass();
   document.getElementById('successScreen').style.display = 'block';
   window.scrollTo(0, 0);
 }
@@ -1244,6 +1557,10 @@ function submitForm() {
   var btn = document.getElementById('btnNext');
   btn.disabled = true;
   btn.innerText = 'Отправка анкеты...';
+  document.getElementById('sendingOverlay').style.display = 'block';
+
+  var payload = Object.assign({}, formData);
+  delete payload.customCity;
 
   var controller = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function () { if (controller) controller.abort(); }, 60000);
@@ -1252,7 +1569,7 @@ function submitForm() {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(formData)
+    body: JSON.stringify(payload)
   };
   if (controller) opts.signal = controller.signal;
 
@@ -1261,6 +1578,7 @@ function submitForm() {
     .catch(function (err) {
       clearTimeout(timer);
       console.error(err);
+      document.getElementById('sendingOverlay').style.display = 'none';
       btn.disabled = false;
       btn.innerText = translations[currentLang].btn_finish;
       showError('Не удалось отправить анкету. Проверьте интернет и нажмите «Завершить регистрацию» ещё раз.');
@@ -1269,9 +1587,14 @@ function submitForm() {
 
 /* ---------- Старт ---------- */
 window.addEventListener('DOMContentLoaded', function () {
+  try {
+    var savedTheme = localStorage.getItem('ycg_theme');
+    if (savedTheme) applyTheme(savedTheme);
+  } catch (e) {}
+
   restoreStateFromStorage();
   if (formData.specialization) {
-    document.querySelectorAll('.choice-card').forEach(function (c) {
+    document.querySelectorAll('.choice-card[data-value]').forEach(function (c) {
       if (c.getAttribute('data-value') === formData.specialization) c.classList.add('selected');
     });
     if (formData.specialization === 'Автокурьер') {
