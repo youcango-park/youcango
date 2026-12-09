@@ -8,174 +8,206 @@
 :root{
   --primary:#FF2B2B;
   --primary-dark:#D91D1D;
-  --primary-light:#FFF0F0;
-  --ink:#15171C;
+  --primary-glow:rgba(255,43,43,.22);
+  --primary-soft:rgba(255,43,43,.09);
+  --ink:#111318;
   --text:#1E293B;
-  --text-muted:#667085;
-  --line:#E4E7EC;
-  --surface:#F4F5F7;
+  --text-muted:#64748B;
+  --line:#E2E8F0;
+  --surface:#F3F5F8;
   --card:#FFFFFF;
+  --card-alt:#F8FAFC;
   --error:#E5484D;
   --error-bg:#FFF5F5;
   --ok:#12A150;
   --ok-bg:#ECFDF3;
-  --gray-btn:#E4E7EC;
-  --gray-btn-text:#98A2B3;
-  --bg:#111318;
-  --shadow-card:0 4px 14px rgba(15,23,42,.04);
-  --shadow-app:0 20px 50px rgba(0,0,0,.4)
+  --bg:#0E1015;
+  --shadow-card:0 8px 24px rgba(15,23,42,.05);
+  --shadow-app:0 24px 64px rgba(0,0,0,.45)
 }
 body.dark-theme{
-  --primary-light:rgba(255,43,43,.15);
+  --primary-soft:rgba(255,43,43,.16);
   --ink:#F8FAFC;
   --text:#E2E8F0;
   --text-muted:#94A3B8;
-  --line:#272B36;
-  --surface:#12151C;
-  --card:#1A1E28;
-  --error-bg:rgba(229,72,77,.14);
-  --ok-bg:rgba(18,161,80,.14);
-  --gray-btn:#262B38;
-  --gray-btn-text:#64748B;
-  --bg:#0B0D11;
-  --shadow-card:0 4px 16px rgba(0,0,0,.28);
-  --shadow-app:0 24px 60px rgba(0,0,0,.65)
+  --line:#252A36;
+  --surface:#10131A;
+  --card:#171B24;
+  --card-alt:#1E2330;
+  --error-bg:rgba(229,72,77,.15);
+  --ok-bg:rgba(18,161,80,.15);
+  --bg:#08090D;
+  --shadow-card:0 10px 28px rgba(0,0,0,.32);
+  --shadow-app:0 28px 70px rgba(0,0,0,.7)
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background-color:var(--bg);background-image:radial-gradient(circle at 10% 20%,rgba(255,43,43,.12) 0%,transparent 42%),radial-gradient(circle at 90% 80%,rgba(255,43,43,.07) 0%,transparent 42%);color:var(--text);display:flex;justify-content:center;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 15%,rgba(255,43,43,.14) 0%,transparent 42%),radial-gradient(circle at 85% 85%,rgba(255,43,43,.08) 0%,transparent 45%);color:var(--text);display:flex;justify-content:center;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
 .app-container{width:100%;max-width:480px;background:var(--surface);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;transition:background-color .25s}
 
-.header{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;transition:background-color .25s,border-color .25s}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;color:var(--ink)}
-.brand-icon{background:linear-gradient(135deg,#FF2B2B 0%,#B91C1C 100%);color:#fff;border-radius:11px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(255,43,43,.28)}
+.header{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;letter-spacing:-.02em;color:var(--ink)}
+.brand-icon{background:linear-gradient(135deg,#FF2B2B 0%,#B91C1C 100%);color:#fff;border-radius:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px var(--primary-glow)}
 .header-actions{display:flex;gap:6px;align-items:center}
-.btn-lang,.btn-support,.btn-theme{min-height:36px;padding:7px 11px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:transform .12s,background-color .2s}
-.btn-lang,.btn-theme{border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn-theme{padding:7px 10px;font-size:.92rem}
-.btn-support{border:none;background:var(--primary-light);color:var(--primary)}
-.btn-lang:active,.btn-support:active,.btn-theme:active{transform:scale(.96)}
+.btn-pill{min-height:36px;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .12s,background-color .2s}
+.btn-pill:active{transform:scale(.96)}
+.btn-pill.accent{border:none;background:var(--primary-soft);color:var(--primary)}
 
-.progress-bar-container{padding:8px 20px 18px;background:var(--card);border-bottom:1px solid var(--line);transition:background-color .25s,border-color .25s}
-.step-top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
-.step-counter{font-size:.82rem;font-weight:700;color:var(--text-muted)}
-.step-percent{font-size:.78rem;font-weight:800;color:var(--primary)}
-.progress-track{width:100%;height:6px;background:var(--line);border-radius:6px;position:relative}
-.progress-fill{height:100%;background:var(--primary);width:14%;border-radius:6px;position:relative;transition:width .35s ease}
-.progress-fill::after{content:'';position:absolute;right:-2px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--card);border:4px solid var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.progress-wrap{padding:10px 20px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.78rem;font-weight:700;color:var(--text-muted)}
+.progress-meta span:last-child{color:var(--primary);font-weight:800}
+.segments{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.seg{height:5px;border-radius:999px;background:var(--line);transition:background-color .3s,transform .2s}
+.seg.done{background:var(--primary)}
+.seg.active{background:var(--primary);box-shadow:0 0 8px var(--primary-glow)}
 
-.content-area{flex:1;padding:22px 20px 32px}
-.form-error{display:none;background:var(--error-bg);border:1.5px solid var(--error);color:var(--error);border-radius:14px;padding:12px 14px;font-size:.88rem;font-weight:600;line-height:1.4;margin-bottom:18px}
+.content-area{flex:1;padding:20px 18px 32px}
+.form-error{display:none;background:var(--error-bg);border:1.5px solid var(--error);color:var(--error);border-radius:16px;padding:12px 14px;font-size:.86rem;font-weight:600;line-height:1.4;margin-bottom:16px}
 .step-section{display:none}
-.step-section.active{display:block;animation:fadeStep .22s ease}
-@keyframes fadeStep{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.step-section.active{display:block;animation:slideUp .24s cubic-bezier(.22,1,.36,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-.step-tag{display:none}
-.step-title{font-size:1.72rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.15;margin-bottom:8px}
-.step-desc{font-size:.94rem;color:var(--text-muted);line-height:1.45;margin-bottom:20px}
+.step-title{font-size:1.68rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.15;margin-bottom:6px}
+.step-desc{font-size:.9rem;color:var(--text-muted);line-height:1.45;margin-bottom:18px}
 
-.perks-banner{background:linear-gradient(135deg,#181B22 0%,#262A36 100%);color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:20px;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-card)}
-.perks-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#FF6B6B;margin-bottom:8px}
-.perks-list{display:flex;flex-wrap:wrap;gap:8px}
-.perk-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600;color:#F8FAFC}
+/* Bento */
+.bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.bento-hero{grid-column:1/-1;background:linear-gradient(135deg,#171A22 0%,#232836 100%);color:#fff;border-radius:20px;padding:15px 16px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bento-hero-tag{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#FF6B6B;margin-bottom:4px}
+.bento-hero-title{font-size:1.02rem;font-weight:800;line-height:1.25}
+.bento-hero-sub{font-size:.78rem;color:#CBD5E1;margin-top:4px;line-height:1.35}
+.bento-tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow-card)}
+.bento-tile b{display:block;font-size:.86rem;color:var(--ink);margin-bottom:2px}
+.bento-tile span{font-size:.75rem;color:var(--text-muted)}
 
-.form-group{margin-bottom:16px}
-.form-label{display:block;font-size:.88rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
-.form-control{width:100%;min-height:52px;padding:14px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:500;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s,background-color .2s;-webkit-appearance:none;appearance:none}
-.form-control::placeholder{color:var(--text-muted);opacity:.75}
-.form-control:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,43,43,.14)}
-.form-control.input-error{border-color:var(--error)!important;background:var(--error-bg)!important}
-select.form-control{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+/* Floating Inputs */
+.float-group{position:relative;margin-bottom:14px}
+.float-input{width:100%;height:58px;padding:22px 16px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-size:16px;font-weight:600;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.float-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.float-input.input-error{border-color:var(--error)!important;background:var(--error-bg)!important}
+.float-label{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:.9rem;font-weight:500;color:var(--text-muted);pointer-events:none;transition:all .16s ease}
+.float-input:focus ~ .float-label,
+.float-input:not(:placeholder-shown) ~ .float-label{top:13px;transform:none;font-size:.72rem;font-weight:700;color:var(--text-muted)}
+.float-input:focus ~ .float-label{color:var(--primary)}
 
-.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.mini-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;transition:border-color .15s,background-color .15s,transform .12s;box-shadow:var(--shadow-card)}
-.mini-card:active{transform:scale(.98)}
-.mini-card.selected{border-color:var(--primary);background:var(--primary-light)}
-.mini-card-icon{font-size:1.25rem;margin-bottom:6px;display:block}
-.mini-card-title{font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.25}
-.mini-card-sub{font-size:.75rem;color:var(--text-muted);margin-top:4px;line-height:1.3}
+.contact-row{display:flex;gap:8px;margin-bottom:14px}
+.contact-select{width:38%;min-width:118px;height:58px;padding:0 34px 0 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-size:15px;font-weight:700;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.contact-row .float-group{flex:1;margin-bottom:0}
 
-.office-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:var(--shadow-card)}
-.office-card-title{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:4px}
-.office-card-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:14px;line-height:1.4}
-.office-row{display:flex;gap:10px}
-.office-row .form-group{flex:1;margin-bottom:0}
-.office-summary{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ok);font-size:.82rem;font-weight:700;line-height:1.45}
+/* Consent Box */
+.consent-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:6px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;box-shadow:var(--shadow-card)}
+.consent-card input{width:22px;height:22px;margin-top:2px;accent-color:var(--primary);flex-shrink:0}
+.consent-text{font-size:.82rem;line-height:1.45;color:var(--text-muted)}
+.doc-link{color:var(--primary);text-decoration:underline;font-weight:700}
 
-.checkbox-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:.87rem;line-height:1.4;color:var(--text-muted)}
-.checkbox-item input{width:22px;height:22px;margin-top:1px;accent-color:var(--primary);flex-shrink:0}
-.doc-link{color:var(--primary);text-decoration:underline;font-weight:600}
+/* Choice Cards & Trigger */
+.choice-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:15px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s;box-shadow:var(--shadow-card)}
+.choice-card:active{transform:scale(.985)}
+.choice-card.selected{border-color:var(--primary);background:var(--primary-soft)}
+.choice-title{font-size:.98rem;font-weight:800;color:var(--ink)}
+.choice-sub{font-size:.78rem;color:var(--text-muted);margin-top:3px;line-height:1.3}
+.choice-radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.choice-card.selected .choice-radio{border-color:var(--primary);background:var(--primary)}
+.choice-card.selected .choice-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
 
-.choice-card{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:16px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin-bottom:12px;cursor:pointer;font-size:1rem;font-weight:700;color:var(--ink);transition:border-color .15s,background-color .15s;box-shadow:var(--shadow-card)}
-.choice-card.selected{border-color:var(--primary);background:var(--primary-light)}
-.choice-circle{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.choice-card.selected .choice-circle{border-color:var(--primary);background:var(--primary)}
-.choice-card.selected .choice-circle::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%}
+.sheet-trigger{width:100%;min-height:60px;padding:12px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;margin-bottom:14px;box-shadow:var(--shadow-card)}
+.sheet-trigger-k{font-size:.74rem;font-weight:700;color:var(--text-muted)}
+.sheet-trigger-v{font-size:.98rem;font-weight:800;color:var(--ink);margin-top:2px}
+.sheet-arrow{font-size:1.2rem;color:var(--text-muted);font-weight:700}
 
-.photo-tip-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:.8rem;color:var(--text-muted)}
-.btn-photo-guide{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.city-chip{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s;box-shadow:var(--shadow-card)}
+.city-chip.selected{border-color:var(--primary);background:var(--primary-soft)}
+.city-chip b{display:block;font-size:.84rem;color:var(--ink)}
+.city-chip span{display:block;font-size:.68rem;color:var(--primary);font-weight:700;margin-top:3px}
 
-.doc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px;margin-bottom:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card)}
+/* Office Block & Time Grid */
+.office-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow-card)}
+.office-head{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.office-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:14px;line-height:1.4}
+.office-addr{background:var(--card-alt);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+.date-input{width:100%;height:50px;padding:0 14px;background:var(--card-alt);border:1.5px solid var(--line);border-radius:14px;font-size:15px;font-weight:700;color:var(--ink);outline:none;margin-bottom:12px}
+.date-input:focus{border-color:var(--primary)}
+.slots-label{font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;display:block}
+.slots-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot-btn{height:38px;border-radius:11px;border:1.5px solid var(--line);background:var(--card-alt);color:var(--ink);font-size:.82rem;font-weight:700;cursor:pointer;transition:all .14s}
+.slot-btn.selected{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 10px var(--primary-glow)}
+.office-badge{display:none;margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ok);font-size:.82rem;font-weight:700;line-height:1.4}
+
+/* Docs Upload */
+.photo-tip-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:14px;font-size:.8rem;color:var(--text-muted)}
+.btn-tip{border:1px solid var(--line);background:var(--card-alt);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.doc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:13px;margin-bottom:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card)}
 .doc-item.doc-missing{border-color:var(--error)!important;background:var(--error-bg)!important}
 .doc-item.uploaded{border-color:var(--ok)!important;background:var(--ok-bg)!important}
-.doc-main{display:flex;align-items:center;gap:12px;flex:1 1 150px;min-width:0}
-.doc-info{flex:1;min-width:0}
-.doc-thumb{display:none;width:64px;height:64px;flex-shrink:0;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:zoom-in}
+.doc-main{display:flex;align-items:center;gap:11px;flex:1 1 150px;min-width:0}
+.doc-thumb{display:none;width:58px;height:58px;flex-shrink:0;object-fit:cover;border-radius:11px;border:1px solid var(--line);cursor:zoom-in}
 .doc-item.has-thumb .doc-thumb{display:block}
-.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,17,22,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
-.lightbox img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
-.lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;color:#15171C;font-size:1.2rem;font-weight:700;cursor:pointer}
-.doc-name{font-weight:700;font-size:.92rem;color:var(--ink);line-height:1.3}
-.doc-sub{font-size:.78rem;color:var(--text-muted);margin-top:3px}
-.uploaded-badge{display:none;font-size:.78rem;font-weight:700;color:var(--ok);margin-top:3px}
+.doc-name{font-weight:700;font-size:.9rem;color:var(--ink);line-height:1.25}
+.doc-sub{font-size:.76rem;color:var(--text-muted);margin-top:2px}
+.uploaded-badge{display:none;font-size:.76rem;font-weight:700;color:var(--ok);margin-top:2px}
 .doc-item.uploaded .uploaded-badge{display:block}
-.doc-actions{display:flex;gap:8px}
-.btn-file-upload{position:relative;overflow:hidden;min-height:40px;padding:10px 14px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
-.btn-file-upload.btn-secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.doc-actions{display:flex;gap:7px}
+.btn-file-upload{position:relative;overflow:hidden;min-height:38px;padding:9px 13px;border:none;border-radius:11px;background:var(--primary);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
+.btn-file-upload.btn-secondary{background:var(--card-alt);color:var(--ink);border:1.5px solid var(--line)}
 .btn-file-upload input[type=file]{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;cursor:pointer}
 
-.sending-overlay{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow-card)}
-.sending-text{font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.sending-bar-bg{width:100%;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
+/* Sending & Success */
+.sending-overlay{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px;margin-bottom:16px}
+.sending-text{font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sending-bar-bg{width:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
 .sending-bar-fill{width:35%;height:100%;background:linear-gradient(90deg,var(--primary),#FF7A7A);border-radius:999px;animation:sendSlide 1.4s infinite ease-in-out}
 @keyframes sendSlide{0%{transform:translateX(-60%)}50%{transform:translateX(140%)}100%{transform:translateX(-60%)}}
 
-.footer{display:flex;gap:10px;padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:50;transition:background-color .25s,border-color .25s}
-.btn-back,.btn-chat{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.btn-back{border:1.5px solid var(--line);background:var(--card);font-size:1.3rem;color:var(--ink)}
-.btn-chat{border:none;background:#15171C;color:#fff;font-size:1.1rem}
-.btn-next{flex:1;height:52px;border:none;border-radius:14px;background:var(--primary);color:#fff;font-size:1.02rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,43,43,.28);transition:background .15s,transform .1s}
-.btn-next:hover{background:var(--primary-dark)}
-.btn-next:active{transform:scale(.98)}
-.btn-next:disabled{background:var(--gray-btn);color:var(--gray-btn-text);box-shadow:none;cursor:not-allowed}
-button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outline-offset:2px}
-
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,17,22,.68);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
-.modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:360px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.modal-title{font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:8px}
-.modal-desc{font-size:.9rem;color:var(--text-muted);line-height:1.4;margin-bottom:20px}
-.support-link-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:14px;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;margin-bottom:10px;color:#fff}
-.btn-tg{background:#229ED9}.btn-phone{background:var(--ok)}
-.btn-close-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);width:100%;min-height:48px;padding:12px;border-radius:14px;font-weight:600;margin-top:4px;cursor:pointer}
-
-.doc-modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:460px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:20px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.doc-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.doc-modal-title{font-size:1.05rem;font-weight:800;color:var(--ink);line-height:1.3}
-.doc-modal-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.doc-modal-body{flex:1;overflow-y:auto;padding:14px 4px;font-size:.84rem;line-height:1.55;color:var(--text);white-space:pre-wrap;word-wrap:break-word}
-
-.guide-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
-.guide-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.84rem;color:var(--ink);line-height:1.4}
-
-.success-screen{text-align:center;padding:24px 4px 16px;display:none}
-.success-icon{width:74px;height:74px;background:var(--ok-bg);color:var(--ok);border:2px solid rgba(18,161,80,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 18px}
-.pass-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;text-align:left;margin-top:18px;box-shadow:var(--shadow-card)}
-.pass-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.success-screen{text-align:center;padding:18px 4px;display:none}
+.success-icon{width:72px;height:72px;background:var(--ok-bg);color:var(--ok);border:2px solid rgba(18,161,80,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 16px}
+.pass-card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;text-align:left;margin-top:16px;box-shadow:var(--shadow-card)}
+.pass-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.85rem}
 .pass-row:last-child{border-bottom:none}
 .pass-k{color:var(--text-muted);font-weight:600}
-.pass-v{color:var(--ink);font-weight:700;text-align:right}
-.pass-visit-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ink);font-size:.84rem;line-height:1.45}
-.pass-checklist{margin-top:14px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.82rem;color:var(--text-muted);line-height:1.5}
+.pass-v{color:var(--ink);font-weight:800;text-align:right}
+.pass-visit{display:none;margin-top:12px;padding:13px;border-radius:14px;background:var(--ok-bg);border:1px solid rgba(18,161,80,.35);color:var(--ink);font-size:.83rem;line-height:1.45}
+.pass-checklist{margin-top:12px;padding:13px;border-radius:14px;background:var(--card-alt);border:1px solid var(--line);font-size:.8rem;color:var(--text-muted);line-height:1.5}
 .pass-checklist strong{color:var(--ink);display:block;margin-bottom:4px}
+
+/* Footer */
+.footer{display:flex;gap:10px;padding:12px 18px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:50}
+.btn-back,.btn-chat{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.btn-back{border:1.5px solid var(--line);background:var(--card);font-size:1.35rem;color:var(--ink)}
+.btn-chat{border:none;background:#15171C;color:#fff;font-size:1.1rem}
+.btn-next{flex:1;height:52px;border:none;border-radius:15px;background:var(--primary);color:#fff;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px var(--primary-glow);transition:background .15s,transform .1s}
+.btn-next:hover{background:var(--primary-dark)}
+.btn-next:active{transform:scale(.98)}
+.btn-next:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+
+/* Bottom Sheet & Modals */
+.sheet-overlay{position:fixed;inset:0;background:rgba(10,12,18,.68);display:none;align-items:flex-end;justify-content:center;z-index:1000}
+.sheet-panel{background:var(--card);border-top:1px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;padding:16px 18px 22px;animation:sheetUp .22s ease}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheet-grab{width:40px;height:4px;border-radius:999px;background:var(--line);margin:0 auto 12px}
+.sheet-title{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:10px}
+.sheet-search{width:100%;height:46px;padding:0 14px;background:var(--card-alt);border:1.5px solid var(--line);border-radius:13px;font-size:15px;color:var(--ink);outline:none;margin-bottom:10px}
+.sheet-list{overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.sheet-group-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);padding:8px 4px 2px}
+.sheet-option{padding:12px 14px;border-radius:13px;background:var(--card-alt);border:1px solid transparent;color:var(--ink);font-size:.92rem;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.sheet-option.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(10,12,18,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:1050}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:380px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.38)}
+.modal-title{font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:8px}
+.modal-desc{font-size:.88rem;color:var(--text-muted);line-height:1.4;margin-bottom:18px}
+.support-link-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:13px;border-radius:14px;font-weight:700;font-size:.92rem;text-decoration:none;margin-bottom:10px;color:#fff}
+.btn-tg{background:#229ED9}.btn-phone{background:var(--ok)}
+.btn-close-modal{background:var(--card-alt);color:var(--ink);border:1px solid var(--line);width:100%;min-height:46px;padding:11px;border-radius:14px;font-weight:700;margin-top:4px;cursor:pointer}
+
+.doc-modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:460px;width:100%;max-height:84vh;display:flex;flex-direction:column;padding:20px;text-align:left}
+.doc-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.doc-modal-title{font-size:1rem;font-weight:800;color:var(--ink)}
+.doc-modal-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card-alt);color:var(--ink);font-weight:700;cursor:pointer}
+.doc-modal-body{flex:1;overflow-y:auto;padding:14px 4px;font-size:.84rem;line-height:1.55;color:var(--text);white-space:pre-wrap}
+
+.lightbox{position:fixed;inset:0;background:rgba(10,12,18,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+.lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;color:#111318;font-size:1.2rem;font-weight:700;cursor:pointer}
 
 @media (min-width:520px){
   body{padding:24px 0;align-items:flex-start}
@@ -183,7 +215,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   .header{border-radius:28px 28px 0 0}
   .footer{border-radius:0 0 28px 28px}
 }
-@media (max-width:360px){.step-title{font-size:1.5rem}.content-area{padding-left:16px;padding-right:16px}.office-row{flex-direction:column}.visual-grid{grid-template-columns:1fr}}
+@media (max-width:360px){.city-grid{grid-template-columns:1fr}.slots-grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -192,301 +224,248 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   <header class="header">
     <div class="brand"><div class="brand-icon">⚡️</div><span>You can go</span></div>
     <div class="header-actions">
-      <button class="btn-theme" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Тема оформления">🌙</button>
-      <button class="btn-lang" id="langToggle" type="button" onclick="toggleLanguage()">RU ▾</button>
-      <button class="btn-support" type="button" onclick="openSupportModal()">💬 <span data-i18n="support">Связаться</span></button>
+      <button class="btn-pill" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Тема">🌙</button>
+      <button class="btn-pill" id="langToggle" type="button" onclick="toggleLanguage()">RU ▾</button>
+      <button class="btn-pill accent" type="button" onclick="openSupportModal()">💬 <span data-i18n="support">Связаться</span></button>
     </div>
   </header>
 
-  <div class="progress-bar-container">
-    <div class="step-top-row">
-      <div class="step-counter" id="stepCounter">Шаг 1 из 7</div>
-      <div class="step-percent" id="stepPercent">14%</div>
+  <div class="progress-wrap" id="progressContainer">
+    <div class="progress-meta">
+      <span id="stepCounter">Шаг 1 из 7</span>
+      <span id="stepPercent">14%</span>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="segments" id="segmentsBar">
+      <div class="seg active"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+    </div>
   </div>
 
   <div class="content-area">
     <div class="form-error" id="formError" role="alert"></div>
 
     <div class="sending-overlay" id="sendingOverlay">
-      <div class="sending-text"><span>⏳</span><span id="sendingStatusText">Отправляем анкету и документы в парк...</span></div>
+      <div class="sending-text"><span>⏳</span><span data-i18n="sending_text">Отправляем анкету и документы в парк...</span></div>
       <div class="sending-bar-bg"><div class="sending-bar-fill"></div></div>
     </div>
 
-    <!-- ШАГ 1 -->
+    <!-- ШАГ 1: Контакты и согласия -->
     <div class="step-section active" data-step="1">
-      <div class="perks-banner">
-        <div class="perks-title" data-i18n="perks_title">Парк You can go</div>
-        <div class="perks-list">
-          <span class="perk-chip" data-i18n="perk_1">⚡ Быстрое подключение</span>
-          <span class="perk-chip" data-i18n="perk_2">🕒 Свободный график</span>
-          <span class="perk-chip" data-i18n="perk_3">🎁 Бонус 500₽ за друга</span>
+      <div class="bento-grid">
+        <div class="bento-hero">
+          <div>
+            <div class="bento-hero-tag" data-i18n="bento_tag">Яндекс Доставка • Парк You can go</div>
+            <div class="bento-hero-title" data-i18n="bento_title">Подключение к заказам за 15 минут</div>
+            <div class="bento-hero-sub" data-i18n="bento_sub">Без лишней бюрократии и с поддержкой диспетчера на линии</div>
+          </div>
+          <div style="font-size:1.8rem">⚡️</div>
         </div>
+        <div class="bento-tile"><b data-i18n="bento_t1_b">Свободный график</b><span data-i18n="bento_t1_s">Выходите в любое удобное время</span></div>
+        <div class="bento-tile"><b data-i18n="bento_t2_b">Бонус +500₽</b><span data-i18n="bento_t2_s">За каждого приведённого друга</span></div>
       </div>
 
       <h1 class="step-title" data-i18n="s1_title">Регистрация</h1>
       <p class="step-desc" data-i18n="s1_desc">Введите ваши контакты для регистрации водителя/курьера.</p>
 
-      <div class="form-group">
-        <label class="form-label" data-i18n="s1_phone" data-required>Номер телефона <span style="color:var(--primary)">*</span></label>
-        <input type="tel" class="form-control" id="inputPhone" placeholder="+7 (999) 000-00-00" autocomplete="tel">
+      <div class="float-group">
+        <input type="tel" class="float-input" id="inputPhone" placeholder=" " autocomplete="tel">
+        <label class="float-label" for="inputPhone" data-i18n="s1_phone">Номер телефона *</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s1_email_label" data-required>Электронная почта <span style="color:var(--primary)">*</span></label>
-        <input type="email" class="form-control" id="inputEmail" placeholder="primer@mail.ru" autocomplete="email">
+
+      <div class="float-group">
+        <input type="email" class="float-input" id="inputEmail" placeholder=" " autocomplete="email">
+        <label class="float-label" for="inputEmail" data-i18n="s1_email">Электронная почта *</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s1_contact_label" data-required>Связь для диспетчера (Telegram / ВК / MAX) <span style="color:var(--primary)">*</span></label>
-        <div style="display:flex;gap:8px">
-          <select class="form-control" id="contactType" style="width:42%;min-width:125px;padding-right:8px" onchange="handleContactTypeChange()">
-            <option value="MAX">MAX</option>
-            <option value="Telegram">Telegram</option>
-            <option value="ВКонтакте">ВКонтакте</option>
-          </select>
-          <input type="text" class="form-control" id="inputExtraContact" placeholder="Номер или контакт в MAX" style="width:58%">
+
+      <div class="contact-row">
+        <select class="contact-select" id="contactType" onchange="handleContactTypeChange()">
+          <option value="MAX">MAX</option>
+          <option value="Telegram">Telegram</option>
+          <option value="ВКонтакте">ВКонтакте</option>
+        </select>
+        <div class="float-group">
+          <input type="text" class="float-input" id="inputExtraContact" placeholder=" ">
+          <label class="float-label" for="inputExtraContact" id="extraContactLabel">Контакт в MAX *</label>
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" data-i18n="s1_referral">Кто порекомендовал вам парк? (Укажите ФИО друга для бонуса 500₽)</label>
-        <input type="text" class="form-control" id="inputReferral" placeholder="Иванов Иван или номер телефона">
+      <div class="float-group">
+        <input type="text" class="float-input" id="inputReferral" placeholder=" ">
+        <label class="float-label" for="inputReferral" data-i18n="s1_referral">Кто пригласил? (ФИО друга для бонуса 500₽)</label>
       </div>
 
-      <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree1">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('policy')">Политика обработки персональных данных</a></span></label>
-      <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree2">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('consent')">Согласие на обработку персональных данных</a></span></label>
-      <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree3">Согласен с документом <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('edo')">Соглашение об использовании простой электронной подписи</a></span></label>
-      <label class="checkbox-item"><input type="checkbox" class="req-check"><span data-i18n="s1_agree4">Исполнитель подтверждает, что владеет русским языком в объёме, достаточном для понимания условий платформы.</span></label>
+      <label class="consent-card">
+        <input type="checkbox" id="consentAll">
+        <span class="consent-text" data-i18n="s1_consent_all">
+          Принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('policy')">Политику обработки ПДн</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('consent')">Согласие на обработку ПДн</a> и <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('edo')">Соглашение о ПЭП</a>, а также подтверждаю владение русским языком в объёме, достаточном для работы.
+        </span>
+      </label>
     </div>
 
-    <!-- ШАГ 2 -->
+    <!-- ШАГ 2: Гражданство (определяет онлайн vs офис) -->
     <div class="step-section" data-step="2">
-      <div class="step-tag" data-i18n="s2_tag">1. Оформление</div>
-      <h1 class="step-title" data-i18n="s2_title">Вариант оформления</h1>
-      <p class="step-desc" data-i18n="s2_desc">Выберите формат работы в парке.</p>
+      <h1 class="step-title" data-i18n="s2_title">Ваше гражданство</h1>
+      <p class="step-desc" data-i18n="s2_desc">От страны зависят список документов и формат оформления.</p>
 
-      <div class="choice-card" data-reg="ПСМЗ (Парковая самозанятость)" onclick="pickRegCard(this,'ПСМЗ (Парковая самозанятость)')">
-        <div><div>🧾 <span data-i18n="reg_smz">ПСМЗ (Парковая самозанятость)</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_smz_sub">РФ и ЕАЭС через «Мой налог»</div></div>
-        <div class="choice-circle"></div>
-      </div>
-      <div class="choice-card" data-reg="РВП / ВНЖ" onclick="pickRegCard(this,'РВП / ВНЖ')">
-        <div><div>🪪 <span data-i18n="reg_rvp">РВП / ВНЖ</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_rvp_sub">При наличии разрешения или вида на жительство</div></div>
-        <div class="choice-circle"></div>
-      </div>
-      <div class="choice-card" data-reg="ВИЗА (Очное обучение)" onclick="pickRegCard(this,'ВИЗА (Очное обучение)')">
-        <div><div>🎓 <span data-i18n="reg_visa">ВИЗА (Очное обучение)</span></div><div style="font-size:.76rem;color:var(--text-muted);font-weight:500;margin-top:3px" data-i18n="reg_visa_sub">Студенческая виза и очная форма обучения</div></div>
-        <div class="choice-circle"></div>
-      </div>
+      <button type="button" class="sheet-trigger" onclick="openPickerSheet('citizenship')">
+        <div>
+          <div class="sheet-trigger-k" data-i18n="s2_k">Страна гражданства</div>
+          <div class="sheet-trigger-v" id="citizenshipDisplay" data-i18n="s2_placeholder">Выбрать страну...</div>
+        </div>
+        <span class="sheet-arrow">⌄</span>
+      </button>
 
-      <div class="form-group" style="margin-top:14px">
-        <label class="form-label" data-i18n="s2_label">Или выберите из списка</label>
-        <select class="form-control" id="selectRegOption" onchange="syncRegCardsFromSelect()">
-          <option value="" data-i18n="s2_opt_default">Выбрать вариант</option>
-          <option value="ПСМЗ (Парковая самозанятость)">ПСМЗ (Парковая самозанятость через «Мой налог»)</option>
-          <option value="РВП / ВНЖ">РВП / ВНЖ</option>
-          <option value="ВИЗА (Очное обучение)">ВИЗА (Студенческая очная виза)</option>
-        </select>
+      <div class="bento-tile" id="citizenshipHintBox" style="display:none;margin-top:6px">
+        <b id="citizenshipHintTitle"></b>
+        <span id="citizenshipHintText"></span>
       </div>
     </div>
 
-    <!-- ШАГ 3 -->
+    <!-- ШАГ 3: Вариант оформления (автопереход) -->
     <div class="step-section" data-step="3">
-      <div class="step-tag" data-i18n="s3_tag">2. Регион работы</div>
-      <h1 class="step-title" data-i18n="s3_title">Где вы работаете</h1>
-      <p class="step-desc" data-i18n="s3_desc">Выберите город, в котором планируете доставлять заказы.</p>
+      <h1 class="step-title" data-i18n="s3_title">Вариант оформления</h1>
+      <p class="step-desc" data-i18n="s3_desc">Выберите подходящий формат сотрудничества с парком.</p>
 
-      <div class="visual-grid" id="popularCitiesGrid">
-        <button type="button" class="mini-card" data-city="Екатеринбург" onclick="pickPopularCity('Екатеринбург')">
-          <span class="mini-card-icon">🏢</span>
-          <div class="mini-card-title">Екатеринбург</div>
-          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
-        </button>
-        <button type="button" class="mini-card" data-city="Краснодар" onclick="pickPopularCity('Краснодар')">
-          <span class="mini-card-icon">🏢</span>
-          <div class="mini-card-title">Краснодар</div>
-          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
-        </button>
-        <button type="button" class="mini-card" data-city="Москва и МО" onclick="pickPopularCity('Москва и МО')">
-          <span class="mini-card-icon">🏢</span>
-          <div class="mini-card-title">Москва и МО</div>
-          <div class="mini-card-sub" data-i18n="city_has_office">Есть офис • запись</div>
-        </button>
-        <button type="button" class="mini-card" data-city="Санкт-Петербург" onclick="pickPopularCity('Санкт-Петербург')">
-          <span class="mini-card-icon">📍</span>
-          <div class="mini-card-title">Санкт-Петербург</div>
-          <div class="mini-card-sub" data-i18n="city_online">Онлайн-оформление</div>
-        </button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" data-i18n="s3_label">Все регионы работы</label>
-        <select class="form-control" id="selectCity" onchange="handleCityChange()">
-          <option value="" data-i18n="s3_opt_default">Выбрать регион</option>
-          <option value="Екатеринбург">Екатеринбург</option>
-          <option value="Краснодар">Краснодар</option>
-          <option value="Москва и МО">Москва и МО</option>
-          <option value="Санкт-Петербург">Санкт-Петербург</option>
-          <option value="Казань">Казань</option>
-          <option value="Челябинск">Челябинск</option>
-          <option value="Тюмень">Тюмень</option>
-          <option value="Пермь">Пермь</option>
-          <option value="Уфа">Уфа</option>
-          <option value="Другой город">Города нет в списке</option>
-        </select>
-      </div>
-
-      <div class="form-group" id="customCityGroup" style="display:none">
-        <label class="form-label" data-i18n="custom_city_label">Укажите ваш город</label>
-        <input type="text" class="form-control" id="inputCustomCity" placeholder="Например: Казань или Самара">
-      </div>
-
-      <!-- БЛОК ЗАПИСИ В ОФИС -->
-      <div class="office-card" id="officeBookingBlock" style="display:none">
-        <div class="office-card-title" data-i18n="off_title">Выберите удобное время для посещения офиса</div>
-        <div class="office-card-sub" data-i18n="off_sub">Необязательно — можно записаться сразу или согласовать время с диспетчером позже.</div>
-
-        <div class="form-group">
-          <label class="form-label" data-i18n="off_select_label">Выбор офиса</label>
-          <select class="form-control" id="selectOffice" onchange="updateOfficeSummaryBadge()">
-            <option value="">Не записываться сейчас</option>
-            <option value="Екатеринбург, ул. Челюскинцев 60">📍 Екатеринбург, ул. Челюскинцев 60</option>
-            <option value="Краснодар, ул. Ставропольская 107/5">📍 Краснодар, ул. Ставропольская 107/5</option>
-            <option value="Москва, Огородный проезд 10">📍 Москва, Огородный проезд 10</option>
-          </select>
+      <div class="choice-card" data-reg="ПСМЗ (Парковая самозанятость)" onclick="selectRegOption('ПСМЗ (Парковая самозанятость)', true)">
+        <div>
+          <div class="choice-title">🧾 <span data-i18n="reg_smz">ПСМЗ (Парковая самозанятость)</span></div>
+          <div class="choice-sub" data-i18n="reg_smz_sub">Для граждан РФ и ЕАЭС через «Мой налог»</div>
         </div>
+        <div class="choice-radio"></div>
+      </div>
 
-        <div class="office-row">
-          <div class="form-group">
-            <label class="form-label" data-i18n="off_date_label">Дата</label>
-            <input type="date" class="form-control" id="inputOfficeDate" onchange="clearOfficeFieldError();updateOfficeSummaryBadge()">
-          </div>
-          <div class="form-group">
-            <label class="form-label" data-i18n="off_time_label">Время</label>
-            <select class="form-control" id="selectOfficeTime" onchange="clearOfficeFieldError();updateOfficeSummaryBadge()">
-              <option value="">Выбрать время</option>
-              <option value="12:00">12:00</option>
-              <option value="12:30">12:30</option>
-              <option value="13:00">13:00</option>
-              <option value="13:30">13:30</option>
-              <option value="14:00">14:00</option>
-              <option value="14:30">14:30</option>
-              <option value="15:00">15:00</option>
-              <option value="15:30">15:30</option>
-              <option value="16:00">16:00</option>
-              <option value="16:30">16:30</option>
-              <option value="17:00">17:00</option>
-              <option value="17:30">17:30</option>
-              <option value="18:00">18:00</option>
-              <option value="18:30">18:30</option>
-              <option value="19:00">19:00</option>
-              <option value="19:30">19:30</option>
-              <option value="20:00">20:00</option>
-            </select>
-          </div>
+      <div class="choice-card" data-reg="РВП / ВНЖ" onclick="selectRegOption('РВП / ВНЖ', true)">
+        <div>
+          <div class="choice-title">🪪 <span data-i18n="reg_rvp">РВП / ВНЖ</span></div>
+          <div class="choice-sub" data-i18n="reg_rvp_sub">Разрешение на временное проживание или вид на жительство</div>
         </div>
+        <div class="choice-radio"></div>
+      </div>
 
-        <div class="office-summary" id="officeSummaryBadge"></div>
+      <div class="choice-card" data-reg="ВИЗА (Очное обучение)" onclick="selectRegOption('ВИЗА (Очное обучение)', true)">
+        <div>
+          <div class="choice-title">🎓 <span data-i18n="reg_visa">ВИЗА (Очное обучение)</span></div>
+          <div class="choice-sub" data-i18n="reg_visa_sub">Студенческая виза и справка об очном обучении</div>
+        </div>
+        <div class="choice-radio"></div>
       </div>
     </div>
 
-    <!-- ШАГ 4 -->
+    <!-- ШАГ 4: Регион работы и запись в офис (только для РВП/ВНЖ и ВИЗА) -->
     <div class="step-section" data-step="4">
-      <div class="step-tag" data-i18n="s4_tag">3. Специализация</div>
-      <h1 class="step-title" data-i18n="s4_title">Кем вы работаете</h1>
-      <p class="step-desc" data-i18n="s4_desc">Выберите основной способ доставки.</p>
-      <div class="choice-card" data-value="Автокурьер" onclick="selectSingleSpecialization(this,'Автокурьер')"><span data-i18n="s4_auto">🚗 Автокурьер</span><div class="choice-circle"></div></div>
-      <div class="choice-card" data-value="Пеший курьер" onclick="selectSingleSpecialization(this,'Пеший курьер')"><span data-i18n="s4_foot">🚶‍♂️ Пеший курьер</span><div class="choice-circle"></div></div>
-      <div class="choice-card" data-value="Велокурьер" onclick="selectSingleSpecialization(this,'Велокурьер')"><span data-i18n="s4_bike">🚲 Велокурьер</span><div class="choice-circle"></div></div>
-      <div class="choice-card" data-value="Мотокурьер" onclick="selectSingleSpecialization(this,'Мотокурьер')"><span data-i18n="s4_moto">🛵 Мотокурьер</span><div class="choice-circle"></div></div>
+      <h1 class="step-title" data-i18n="s4_title">Где вы работаете</h1>
+      <p class="step-desc" data-i18n="s4_desc">Выберите город, в котором планируете доставлять заказы.</p>
 
-      <div id="autoFieldsContainer" style="display:none;margin-top:20px;border-top:1px dashed var(--line);padding-top:20px">
-        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:12px;color:var(--ink)" data-i18n="auto_title">Данные автомобиля и прав</h3>
-        <div class="form-group">
-          <label class="form-label" data-i18n="auto_car">Марка, модель и госномер авто (Обязательно)</label>
-          <input type="text" class="form-control" id="carInfo" placeholder="Например: Lada Granta А123ВС96">
+      <div class="city-grid" id="officeCitiesGrid">
+        <button type="button" class="city-chip" data-city="Екатеринбург" onclick="pickCity('Екатеринбург')">
+          <b>Екатеринбург</b><span>Офис</span>
+        </button>
+        <button type="button" class="city-chip" data-city="Краснодар" onclick="pickCity('Краснодар')">
+          <b>Краснодар</b><span>Офис</span>
+        </button>
+        <button type="button" class="city-chip" data-city="Москва и МО" onclick="pickCity('Москва и МО')">
+          <b>Москва и МО</b><span>Офис</span>
+        </button>
+      </div>
+
+      <button type="button" class="sheet-trigger" onclick="openPickerSheet('city')">
+        <div>
+          <div class="sheet-trigger-k" data-i18n="s4_k">Регион работы</div>
+          <div class="sheet-trigger-v" id="cityDisplay" data-i18n="s4_placeholder">Выбрать город из списка...</div>
         </div>
-        <div class="form-group">
-          <label class="form-label" data-i18n="auto_license">Серия и номер водительского удостоверения (ВУ)</label>
-          <input type="text" class="form-control" id="driverLicenseNum" placeholder="10 цифр ВУ">
-        </div>
+        <span class="sheet-arrow">⌄</span>
+      </button>
+
+      <div class="float-group" id="customCityGroup" style="display:none">
+        <input type="text" class="float-input" id="inputCustomCity" placeholder=" ">
+        <label class="float-label" for="inputCustomCity" data-i18n="custom_city">Название вашего города *</label>
+      </div>
+
+      <!-- БЛОК ОФИСА (только для РВП/ВНЖ и ВИЗА в городах с офисом) -->
+      <div class="office-card" id="officeBookingBlock" style="display:none">
+        <div class="office-head" data-i18n="off_title">Выберите удобное время для посещения офиса</div>
+        <div class="office-sub" data-i18n="off_sub">Необязательно — можно записаться сразу или согласовать время с диспетчером позже.</div>
+
+        <div class="office-addr" id="officeAddrText">📍 —</div>
+
+        <label class="slots-label" for="inputOfficeDate" data-i18n="off_date">Дата визита</label>
+        <input type="date" class="date-input" id="inputOfficeDate" onchange="updateOfficeSummary()">
+
+        <span class="slots-label" data-i18n="off_time">Удобное время (12:00 – 20:00)</span>
+        <div class="slots-grid" id="timeSlotsGrid"></div>
+
+        <div class="office-badge" id="officeSummaryBadge"></div>
       </div>
     </div>
 
-    <!-- ШАГ 5 -->
+    <!-- ШАГ 5: Специализация (автопереход для не-авто) -->
     <div class="step-section" data-step="5">
-      <div class="step-tag" data-i18n="s5_tag">4. Гражданство</div>
-      <h1 class="step-title" data-i18n="s5_title">Ваше гражданство</h1>
-      <p class="step-desc" data-i18n="s5_desc">От страны зависят требования к документам.</p>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s5_label">Страна гражданства</label>
-        <select class="form-control" id="selectCitizenship" onchange="handleCitizenshipChange()">
-          <option value="" data-i18n="s5_opt_default">Выберите страну...</option>
-          <optgroup label="РФ и ЕАЭС (ПСМЗ)">
-            <option value="Россия">Российская Федерация</option>
-            <option value="Беларусь">Республика Беларусь</option>
-            <option value="Казахстан">Казахстан</option>
-            <option value="Кыргызстан">Кыргызстан</option>
-            <option value="Армения">Армения</option>
-          </optgroup>
-          <optgroup label="РВП / ВНЖ">
-            <option value="Азербайджан">Азербайджан</option>
-            <option value="Таджикистан">Таджикистан</option>
-            <option value="Узбекистан">Узбекистан</option>
-            <option value="Молдавия">Молдавия</option>
-            <option value="Абхазия">Абхазия</option>
-            <option value="Южная Осетия">Южная Осетия</option>
-          </optgroup>
-          <optgroup label="Визовые страны (ВИЗА)">
-            <option value="Индия">Индия</option>
-            <option value="Египет">Египет</option>
-            <option value="Китай">Китай</option>
-            <option value="Турция">Турция</option>
-            <option value="Алжир">Алжир</option>
-            <option value="Марокко">Марокко</option>
-            <option value="Нигерия">Нигерия</option>
-            <option value="Туркменистан">Туркменистан</option>
-            <option value="Другая страна (ВИЗА)">Другая страна (Виза)</option>
-          </optgroup>
-        </select>
+      <h1 class="step-title" data-i18n="s5_title">Кем вы работаете</h1>
+      <p class="step-desc" data-i18n="s5_desc">Выберите основной способ доставки заказов.</p>
+
+      <div class="choice-card" data-spec="Автокурьер" onclick="selectSpec('Автокурьер', false)">
+        <div><div class="choice-title" data-i18n="s5_auto">🚗 Автокурьер</div><div class="choice-sub" data-i18n="s5_auto_sub">Потребуются данные авто и ВУ</div></div>
+        <div class="choice-radio"></div>
+      </div>
+      <div class="choice-card" data-spec="Пеший курьер" onclick="selectSpec('Пеший курьер', true)">
+        <div><div class="choice-title" data-i18n="s5_foot">🚶‍♂️ Пеший курьер</div></div>
+        <div class="choice-radio"></div>
+      </div>
+      <div class="choice-card" data-spec="Велокурьер" onclick="selectSpec('Велокурьер', true)">
+        <div><div class="choice-title" data-i18n="s5_bike">🚲 Велокурьер</div></div>
+        <div class="choice-radio"></div>
+      </div>
+      <div class="choice-card" data-spec="Мотокурьер" onclick="selectSpec('Мотокурьер', true)">
+        <div><div class="choice-title" data-i18n="s5_moto">🛵 Мотокурьер</div></div>
+        <div class="choice-radio"></div>
+      </div>
+
+      <div id="autoFieldsContainer" style="display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)">
+        <div class="float-group">
+          <input type="text" class="float-input" id="carInfo" placeholder=" ">
+          <label class="float-label" for="carInfo" data-i18n="auto_car">Марка, модель и госномер авто *</label>
+        </div>
+        <div class="float-group">
+          <input type="text" class="float-input" id="driverLicenseNum" placeholder=" ">
+          <label class="float-label" for="driverLicenseNum" data-i18n="auto_lic">Серия и номер ВУ *</label>
+        </div>
       </div>
     </div>
 
-    <!-- ШАГ 6 -->
+    <!-- ШАГ 6: Паспорт, ФИО и карта -->
     <div class="step-section" data-step="6">
-      <div class="step-tag" data-i18n="s6_tag">5. О вас</div>
       <h1 class="step-title" data-i18n="s6_title">Ваши данные</h1>
       <p class="step-desc" data-i18n="s6_desc">Сверим с прикрепленными документами.</p>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s6_pnum" data-required>Номер паспорта / ID <span style="color:var(--primary)">*</span></label>
-        <input type="text" class="form-control" id="passportNum" placeholder="Номер документа">
+
+      <div class="float-group">
+        <input type="text" class="float-input" id="passportNum" placeholder=" ">
+        <label class="float-label" for="passportNum" data-i18n="s6_pnum">Номер паспорта / ID *</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s6_lname" data-required>Фамилия <span style="color:var(--primary)">*</span></label>
-        <input type="text" class="form-control" id="lastName" placeholder="Иванов">
+      <div class="float-group">
+        <input type="text" class="float-input" id="lastName" placeholder=" ">
+        <label class="float-label" for="lastName" data-i18n="s6_lname">Фамилия *</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s6_fname" data-required>Имя <span style="color:var(--primary)">*</span></label>
-        <input type="text" class="form-control" id="firstName" placeholder="Иван">
+      <div class="float-group">
+        <input type="text" class="float-input" id="firstName" placeholder=" ">
+        <label class="float-label" for="firstName" data-i18n="s6_fname">Имя *</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s6_mname">Отчество (при наличии)</label>
-        <input type="text" class="form-control" id="middleName" placeholder="Иванович">
+      <div class="float-group">
+        <input type="text" class="float-input" id="middleName" placeholder=" ">
+        <label class="float-label" for="middleName" data-i18n="s6_mname">Отчество (при наличии)</label>
       </div>
-      <div class="form-group">
-        <label class="form-label" data-i18n="s6_card_label" data-required>Номер банковской карты (ХХХХ ХХХХ ХХХХ ХХХХ) <span style="color:var(--primary)">*</span></label>
-        <input type="tel" class="form-control" id="inputCardNumber" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+      <div class="float-group">
+        <input type="tel" class="float-input" id="inputCardNumber" placeholder=" " maxlength="19" inputmode="numeric" autocomplete="cc-number">
+        <label class="float-label" for="inputCardNumber" data-i18n="s6_card">Номер банковской карты (16 цифр) *</label>
       </div>
     </div>
 
-    <!-- ШАГ 7 -->
+    <!-- ШАГ 7: Загрузка фото -->
     <div class="step-section" data-step="7">
-      <div class="step-tag" data-i18n="s7_tag">6. Документы</div>
       <h1 class="step-title" data-i18n="s7_title">Загрузите фото</h1>
       <p class="step-desc" data-i18n="s7_desc">Загрузите фото обязательных документов для проверки парком.</p>
 
       <div class="photo-tip-bar">
-        <span data-i18n="photo_tip_short">Нажмите на превью фото, чтобы открыть крупно.</span>
-        <button type="button" class="btn-photo-guide" onclick="openPhotoGuideModal()" data-i18n="photo_guide_btn">? Пример фото</button>
+        <span data-i18n="photo_tip">Нажмите на превью, чтобы открыть фото крупно.</span>
+        <button type="button" class="btn-tip" onclick="openPhotoGuideModal()" data-i18n="photo_guide">? Пример фото</button>
       </div>
 
       <div id="dynamicDocsList"></div>
@@ -495,8 +474,8 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
     <!-- УСПЕХ -->
     <div class="success-screen" id="successScreen">
       <div class="success-icon">✓</div>
-      <h2 style="font-weight:800;font-size:1.6rem;color:var(--ink);margin-bottom:8px" data-i18n="succ_title">Анкета отправлена!</h2>
-      <p style="color:var(--text-muted);font-size:.94rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов.</p>
+      <h2 style="font-weight:800;font-size:1.58rem;color:var(--ink);margin-bottom:8px" data-i18n="succ_title">Анкета отправлена!</h2>
+      <p style="color:var(--text-muted);font-size:.92rem;line-height:1.5" data-i18n="succ_desc">Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для подключения к заказам.</p>
 
       <div class="pass-card">
         <div class="pass-row"><span class="pass-k" data-i18n="pass_name">Кандидат</span><span class="pass-v" id="passFio">—</span></div>
@@ -504,15 +483,15 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
         <div class="pass-row"><span class="pass-k" data-i18n="pass_role">Формат</span><span class="pass-v" id="passRole">—</span></div>
         <div class="pass-row"><span class="pass-k" data-i18n="pass_docs">Загружено фото</span><span class="pass-v" id="passDocsCount">0 шт.</span></div>
 
-        <div class="pass-visit-box" id="passVisitBox" style="display:none"></div>
+        <div class="pass-visit" id="passVisitBox"></div>
 
         <div class="pass-checklist">
-          <strong data-i18n="pass_check_title">Что взять с собой / подготовить:</strong>
-          <span data-i18n="pass_check_body">• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к выбранному мессенджеру и «Мой налог» (для ПСМЗ)<br>• Для автокурьеров — СТС и водительское удостоверение</span>
+          <strong data-i18n="pass_check_t">Что подготовить:</strong>
+          <span data-i18n="pass_check_b">• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к мессенджеру и «Мой налог» (для РФ и ЕАЭС)<br>• Для автокурьеров — СТС и водительское удостоверение</span>
         </div>
       </div>
 
-      <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg" style="margin-top:18px">✈️ Написать диспетчеру в Telegram</a>
+      <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg" style="margin-top:16px">✈️ Написать диспетчеру в Telegram</a>
     </div>
   </div>
 
@@ -523,8 +502,20 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   </footer>
 </div>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lightbox-close" type="button" aria-label="Закрыть">✕</button><img id="lightboxImg" alt="Загруженное фото"></div>
+<!-- Bottom Sheet для выбора страны / города -->
+<div class="sheet-overlay" id="pickerSheet" onclick="if(event.target===this)closePickerSheet()">
+  <div class="sheet-panel">
+    <div class="sheet-grab"></div>
+    <div class="sheet-title" id="sheetTitle">Выберите значение</div>
+    <input type="text" class="sheet-search" id="sheetSearch" placeholder="Поиск..." oninput="renderSheetOptions()">
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
+</div>
 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lightbox-close" type="button" aria-label="Закрыть">✕</button><img id="lightboxImg" alt="Фото документа"></div>
+
+<!-- Support Modal -->
 <div class="modal-overlay" id="supportModal" onclick="if(event.target===this)closeSupportModal()">
   <div class="modal-card">
     <h3 class="modal-title" data-i18n="modal_title">Поддержка You can go</h3>
@@ -535,18 +526,20 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(255,43,43,.45);outli
   </div>
 </div>
 
+<!-- Photo Guide Modal -->
 <div class="modal-overlay" id="photoGuideModal" onclick="if(event.target===this)closePhotoGuideModal()">
-  <div class="modal-card" style="text-align:left;max-width:400px">
+  <div class="modal-card" style="text-align:left">
     <h3 class="modal-title" style="text-align:center" data-i18n="guide_title">Как сделать чёткое фото</h3>
-    <ul class="guide-list">
-      <li class="guide-item" data-i18n="guide_1">📐 <b>Все углы в кадре:</b> страница или документ не должны быть обрезаны.</li>
-      <li class="guide-item" data-i18n="guide_2">💡 <b>Без бликов и вспышки:</b> сфотографируйте при дневном свете или под углом, чтобы текст и серия/номер читались легко.</li>
-      <li class="guide-item" data-i18n="guide_3">🖐️ <b>Без закрытых строк:</b> не закрывайте пальцами фото, печати, серию или номер документа.</li>
-    </ul>
+    <div style="display:flex;flex-direction:column;gap:9px;margin:12px 0 16px;font-size:.84rem;color:var(--ink)">
+      <div style="background:var(--card-alt);border:1px solid var(--line);border-radius:12px;padding:10px 12px" data-i18n="g1">📐 <b>Все углы в кадре:</b> страница не должна быть обрезана по краям.</div>
+      <div style="background:var(--card-alt);border:1px solid var(--line);border-radius:12px;padding:10px 12px" data-i18n="g2">💡 <b>Без бликов и вспышки:</b> снимайте при хорошем освещении, чтобы текст легко читался.</div>
+      <div style="background:var(--card-alt);border:1px solid var(--line);border-radius:12px;padding:10px 12px" data-i18n="g3">🖐️ <b>Без пальцев в кадре:</b> не закрывайте фото, печати и серию/номер документа.</div>
+    </div>
     <button class="btn-close-modal" type="button" onclick="closePhotoGuideModal()" data-i18n="modal_close">Закрыть</button>
   </div>
 </div>
 
+<!-- Legal Doc Modal -->
 <div class="modal-overlay" id="docModal" onclick="if(event.target===this)closeDocModal()">
   <div class="doc-modal-card">
     <div class="doc-modal-header">
@@ -564,6 +557,8 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyqc61ORyGiRYNtSDCsIukohj
 var currentLang = 'ru';
 var currentStep = 1;
 var totalSteps = 7;
+var activeSheetType = null;
+var autoAdvanceTimer = null;
 
 var EAES = ['Россия', 'Беларусь', 'Казахстан', 'Кыргызстан', 'Армения'];
 var RVP = ['Азербайджан', 'Таджикистан', 'Узбекистан', 'Молдавия', 'Абхазия', 'Южная Осетия'];
@@ -574,261 +569,88 @@ var OFFICE_BY_CITY = {
   'Москва и МО': 'Москва, Огородный проезд 10'
 };
 
+var TIME_SLOTS = [
+  '12:00','12:30','13:00','13:30','14:00','14:30',
+  '15:00','15:30','16:00','16:30','17:00','17:30',
+  '18:00','18:30','19:00','19:30','20:00'
+];
+
+var CITIZENSHIP_GROUPS = [
+  { group: 'РФ и ЕАЭС (Онлайн-оформление / ПСМЗ)', items: ['Россия', 'Беларусь', 'Казахстан', 'Кыргызстан', 'Армения'] },
+  { group: 'РВП / ВНЖ', items: ['Азербайджан', 'Таджикистан', 'Узбекистан', 'Молдавия', 'Абхазия', 'Южная Осетия'] },
+  { group: 'Визовые страны (ВИЗА)', items: ['Индия', 'Египет', 'Китай', 'Турция', 'Алжир', 'Марокко', 'Нигерия', 'Туркменистан', 'Другая страна (ВИЗА)'] }
+];
+
+var CITY_LIST = [
+  'Екатеринбург', 'Краснодар', 'Москва и МО', 'Санкт-Петербург',
+  'Казань', 'Челябинск', 'Тюмень', 'Пермь', 'Уфа', 'Другой город'
+];
+
 var thumbs = {};
 
 var formData = {
-  phone: '', email: '', extraContact: '', referral: '', regOption: '',
+  phone: '', email: '', extraContact: '', referral: '',
+  citizenship: '', regOption: '',
   city: '', customCity: '', office: '', officeDate: '', officeTime: '',
-  specialization: '', carInfo: '', driverLicenseNum: '', citizenship: '',
+  specialization: '', carInfo: '', driverLicenseNum: '',
   passportNumber: '', fio: '', cardNumber: '', files: []
 };
 
-/* ---------- Тексты правовых документов (строго без изменений) ---------- */
+/* ---------- Правовые документы ---------- */
 var LEGAL_DOCS = {
   policy: {
     title: 'Политика обработки персональных данных',
-    text: 'Политика обработки персональных данных\n' +
-'1. Общие положения\n' +
-'Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006. № 152-ФЗ «О персональных данных» (далее — Закон о персональных данных) и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые ООО «Юкенгоу Логистика» (далее — Оператор).\n' +
-'1.1. Оператор ставит своей важнейшей целью и условием осуществления своей деятельности соблюдение прав и свобод человека и гражданина при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.\n' +
-'1.2. Настоящая политика Оператора в отношении обработки персональных данных (далее — Политика) применяется ко всей информации, которую Оператор может получить о посетителях веб-страницы по адресу: https://youcango-park.github.io/youcango/\n' +
-'2. Основные понятия, используемые в Политике\n' +
-'2.1. Автоматизированная обработка персональных данных — обработка персональных данных с помощью средств вычислительной техники.\n' +
-'2.2. Блокирование персональных данных — временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных).\n' +
-'2.3. Веб-страница — совокупность графических и информационных материалов, а также программ для ЭВМ и баз данных, обеспечивающих их доступность в сети интернет по сетевому адресу: https://youcango-park.github.io/youcango/\n' +
-'2.4. Информационная система персональных данных — совокупность содержащихся в базах данных персональных данных и обеспечивающих их обработку информационных технологий и технических средств.\n' +
-'2.5. Обезличивание персональных данных — действия, в результате которых невозможно определить без использования дополнительной информации принадлежность персональных данных конкретному Пользователю или иному субъекту персональных данных.\n' +
-'2.6. Обработка персональных данных — любое действие (операция) или совокупность действий (операций), совершаемых с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.\n' +
-'2.7. Оператор — государственный орган, муниципальный орган, юридическое или физическое лицо, самостоятельно или совместно с другими лицами организующие и/или осуществляющие обработку персональных данных, а также определяющие цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.\n' +
-'2.8. Персональные данные — любая информация, относящаяся прямо или косвенно к определенному или определяемому Пользователю веб-сайта https://youcango-park.github.io/youcango/\n' +
-'2.9. Персональные данные, разрешенные субъектом персональных данных для распространения, — персональные данные, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных путем дачи согласия на обработку персональных данных, разрешенных субъектом персональных данных для распространения в порядке, предусмотренном Законом о персональных данных (далее — персональные данные, разрешенные для распространения).\n' +
-'2.10. Пользователь — любой посетитель веб-сайта https://youcango-park.github.io/youcango/\n' +
-'2.11. Предоставление персональных данных — действия, направленные на раскрытие персональных данных определенному лицу или определенному кругу лиц.\n' +
-'2.12. Распространение персональных данных — любые действия, направленные на раскрытие персональных данных неопределенному круга лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц, в том числе обнародование персональных данных в средствах массовой информации, размещение в информационно-телекоммуникационных сетях или предоставление доступа к персональных данных каким-либо иным способом.\n' +
-'2.13. Трансграничная передача персональных данных — передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или иностранному юридическому лицу.\n' +
-'2.14. Уничтожение персональных данных — любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных и/или уничтожаются материальные носители персональных данных.\n' +
-'3. Основные права и обязанности Оператора\n' +
-'3.1. Оператор имеет право:\n' +
-'получать от субъекта персональных данных достоверные информацию и/или документы, содержащие персональные данные;\n' +
-'в случае отзыва субъектом персональных данных согласия на обработку персональных данных, а также, направления обращения с требованием о прекращении обработки персональных данных, Оператор вправе продолжить обработку персональных данных без согласия субъекта персональных данных при наличии оснований, указанных в Законе о персональных данных;\n' +
-'самостоятельно определять состав и перечень мер, необходимых и достаточных для обеспечения выполнения обязанностей, предусмотренных Законом о персональных данных и принятыми в соответствии с ним нормативными правовыми актами, если иное не предусмотрено Законом о персональных данных или другими федеральными законами.\n' +
-'3.2. Оператор обязан:\n' +
-'предоставлять субъекту персональных данных по его просьбе информацию, касающуюся обработки его персональных данных;\n' +
-'организовывать обработку персональных данных в порядке, установленном действующим законодательством РФ;\n' +
-'отвечать на обращения и запросы субъектов персональных данных и их законных представителей в соответствии с требованиями Закона о персональных данных;\n' +
-'сообщать в уполномоченный орган по защите прав субъектов персональных данных по запросу этого органа необходимую информацию в течение 10 дней с даты получения такого запроса;\n' +
-'публиковать или иным образом обеспечивать неограниченный доступ к настоящей Политике в отношении обработки персональных данных;\n' +
-'принимать правовые, организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа к ним, уничтожения, изменения, блокирования, копирования, предоставления, распространения персональных данных, а также от иных неправомерных действий в отношении персональных данных;\n' +
-'прекратить передачу (распространение, предоставление, доступ) персональных данных, прекратить обработку и уничтожить персональные данные в порядке и случаях, предусмотренных Законом о персональных данных;\n' +
-'исполнять иные обязанности, предусмотренные Законом о персональных данных.\n' +
-'4. Основные права и обязанности субъектов персональных данных\n' +
-'4.1. Субъекты персональных данных имеют право:\n' +
-'получать информацию, касающуюся обработки его персональных данных, за исключением случаев, предусмотренных федеральными законами. Сведения предоставляются субъекту персональных данных Оператором в доступной форме, и в них не должны содержаться персональные данные, относящиеся к другим субъектам персональных данных, за исключением случаев, когда имеются законные основания для раскрытия таких персональных данных. Перечень информации и порядок ее получения установлен Законом о персональных данных;\n' +
-'требовать от оператора уточнения его персональных данных, их блокирования или уничтожения в случае, если персональные данные являются неполными, устаревшими, неточными, незаконно полученными или не являются необходимыми для заявленной цели обработки, а также принимать предусмотренные законом меры по защите своих прав;\n' +
-'выдвигать условие предварительного согласия при обработке персональных данных в целях продвижения на рынке товаров, работ и услуг;\n' +
-'на отзыв согласия на обработку персональных данных, а также, на направление требования о прекращении обработки персональных данных;\n' +
-'обжаловать в уполномоченный орган по защите прав субъектов персональных данных или в судебном порядке неправомерные действия или бездействие Оператора при обработке его персональных данных;\n' +
-'на осуществление иных прав, предусмотренных законодательством РФ.\n' +
-'4.2. Субъекты персональных данных обязаны:\n' +
-'предоставлять Оператору достоверные данные о себе;\n' +
-'сообщать Оператору об уточнении (обновлении, изменении) своих персональных данных.\n' +
-'4.3. Лица, передавшие Оператору недостоверные сведения о себе, либо сведения о другом субъекте персональных данных без согласия последнего, несут ответственность в соответствии с законодательством РФ.\n' +
-'5. Принципы и условия обработки персональных данных\n' +
-'5.1. Обработка персональных данных осуществляется на законной и справедливой основе.\n' +
-'5.2. Обработка персональных данных ограничивается достижением конкретных, заранее определенных и законных целей. Не допускается обработка персональных данных, несовместимая с целями сбора персональных данных.\n' +
-'5.3. Не допускается объединение баз данных, содержащих персональные данные, обработка которых осуществляется в целях, несовместимых между собой.\n' +
-'5.4. Обработке подлежат только персональные данные, которые отвечают целям их обработки.\n' +
-'5.5. Содержание и объем обрабатываемых персональных данных соответствуют заявленным целям обработки. Не допускается избыточность обрабатываемых персональных данных по отношению к заявленным целям их обработки.\n' +
-'5.6. При обработке персональных данных обеспечивается точность персональных данных, их достаточность, а в необходимых случаях и актуальность по отношению к целям обработки персональных данных. Оператор принимает необходимые меры и/или обеспечивает их принятие по удалению или уточнению неполных или неточных данных.\n' +
-'5.7. Хранение персональных данных осуществляется в форме, позволяющей определить субъекта персональных данных, не дольше, чем этого требуют цели обработки персональных данных, если срок хранения персональных данных не установлен федеральным законом, договором, стороной которого, выгодоприобретателем или поручителем, по которому является субъект персональных данных. Обрабатываемые персональные данные уничтожаются либо обезличиваются по достижении целей обработки или в случае утраты необходимости в достижении этих целей, если иное не предусмотрено федеральным законом.\n' +
-'6. Цели обработки персональных данных \n' +
-'6.1. Осуществление хозяйственной деятельности, предусмотренной учредительными документами в том числе заключение и исполнение договоров возмездного оказания услуг по доставке товаров с исполнителями;\n' +
-'6.2. Осуществление хозяйственной деятельности, выгодоприобретателем или поручителем в которых являются субъекты персональных данных;\n' +
-'6.3. Соблюдение трудового и гражданского законодательства и иных актов, содержащих нормы трудового и гражданского права, включая учет труда и его оплаты, принятие управленческих и кадровых решений в отношении сотрудников, контроль над трудовой дисциплиной;\n' +
-'6.4. Участие в гражданском, арбитражном, уголовном, административном процессах, а также исполнение судебных актов;\n' +
-'6.5. Ведение бухгалтерского и налогового учета, осуществление расчета и выплаты сотрудникам причитающейся им заработной платы, компенсаций и премий, осуществление пенсионных и налоговых отчислений, а также расчет с подотчетными лицами, перечисление вознаграждений исполнителям, налогов и сборов, предусмотренных законодательством Российской Федерации;\n' +
-'6.6. Выпуск электронной-цифровой подписи, оформление доверенностей в рамках наделения сотрудников и иных лиц специальными полномочиями для выполнения возложенных на них трудовых функций и (или) представления интересов ООО "Юкенгоу Логистика";\n' +
-'6.7. Организация обучения, инструктажа, проверки знаний сотрудников и иных лиц по охране труда и технике безопасности, а также проведение специальной оценки условий труда, проведение оценки профессиональных рисков на рабочем месте;\n' +
-'6.8. Организация и (или) осуществление обучения, повышения квалификации и проверки знаний для своих сотрудников;\n' +
-'6.9. Организация ведения воинского учета работников — граждан Российской Федерации, создание необходимых условий для исполнения ими воинской обязанности;\n' +
-'6.10. Осуществление аттестации сотрудников посредством оценки их деловых и личностных качеств, а также результатов их труда;\n' +
-'6.11. Осуществление расследования и учета несчастных случаев, происшедших с сотрудниками и иными лицами при исполнении ими своих трудовых функций, а также в иных случаях, предусмотренных трудовым законодательством;\n' +
-'6.12. Предоставление служебных транспортных средств сотрудникам для обеспечения текущей деятельности, для учета и возмещения расходов на эксплуатацию предоставленных транспортных средств, для контроля надлежащего использования и сохранности предоставленных транспортных средств;\n' +
-'6.13. Организация оформления зарплатных карт для сотрудников;\n' +
-'6.14. Организация предоставления корпоративной мобильной связи для сотрудников;\n' +
-'6.15. Осуществление отчислений страховых взносов в НПФ;\n' +
-'6.16. Обеспечение пропускного режима;\n' +
-'6.17. Публикация данных сотрудников на сайте организации, внутренних справочниках;\n' +
-'6.18. Публикация данных исполнителей на сайте организации (при необходимости и с согласия исполнителя) для информирования клиентов о доступных услугах;\n' +
-'6.19. Осуществление надлежащего учета, хранения и уничтожения по истечении сроков хранения категорий материальных носителей информации;\n' +
-'6.20. Исполнение обязательств, появившихся при заключении договорных отношений;\n' +
-'6.21. Замещение вакантных должностей соискателями, наиболее полно соответствующими должностным требованиям;\n' +
-'6.22. Ведение кадрового резерва;\n' +
-'6.23. Принятие мер должной осмотрительности при взаимодействии с действительными и потенциальными контрагентами (агентами, партнерами, подрядчиками, поставщиками), включающее в себя оценку соответствующих юридических, финансовых, репутационных и иных рисков;\n' +
-'6.24. Связь с субъектами ПДн по вопросам, относящимся к предметам деятельности, а также взаимодействие с должностными/физическими лицами, представляющими юридические лица и индивидуальных предпринимателей, по вопросам сотрудничества с ООО "Юкенгоу Логистика";\n' +
-'6.25. Осуществление взаимных расчетов с контрагентами (клиентами, агентами, партнерами, подрядчиками, поставщиками);\n' +
-'6.26. Проведение расчетов с исполнителями по договорам возмездного оказания услуг;\n' +
-'6.27. Поставка товаров, выполнение работ и оказание услуг в пользу ООО "Юкенгоу Логистика" со стороны контрагентов (поставщиков), а также осуществление процедур закупок у указанных контрагентов и ведение деловых переговоров с указанными контрагентов;\n' +
-'6.28. Рассмотрение и учет обращений (запросов, предложений, комментариев, претензий, благодарностей), поступающих от контрагентов (клиентов) и иных лиц, а также осуществление информационного обслуживания указанных лиц;\n' +
-'6.29. Предложение своих услуг действительным и потенциальным контрагентам (клиентам), а также участие в процедурах закупок указанных лиц и ведение деловых переговоров с указанными лицами;\n' +
-'6.30. Взаимодействие с исполнителями по вопросам заключения, исполнения и расторжения договоров возмездного оказания услуг, включая направление уведомлений, запросов и иной информации;\n' +
-'6.31. Организация контроля за исполнением исполнителями обязательств по договорам возмездного оказания услуг;\n' +
-'6.32. Предоставление информации государственным органам в случаях, предусмотренных законодательством Российской Федерации;\n' +
-'6.33. Обеспечение информационной безопасности и защита персональных данных от несанкционированного доступа, уничтожения, изменения, блокирования, копирования, предоставления, распространения, а также от иных неправомерных действий;\n' +
-'6.34. Осуществление иных действий, связанных с заключением и исполнением гражданско-правовых договоров, а также с ведением хозяйственной деятельности ООО "Юкенгоу Логистика", при условии соблюдения законодательства Российской Федерации о персональных данных.\n' +
-'7. Персональные данные\n' +
-'Фамилия, имя, отчество; предыдущие фамилия, имя, отчество, если изменялись; пол; дата рождения; место рождения; информация о гражданстве (в том числе предыдущие гражданства, иные гражданства); образец подписи; налоговый статус; вид, серия, номер документа, удостоверяющего личность гражданина Российской Федерации, наименование органа, код подразделения органа, выдавшего его, дата выдачи; адрес и дата регистрации по месту жительства (месту пребывания), адрес фактического проживания; номер контактного телефона, сведения о других способах связи; информация о наличии или отсутствии судимости; реквизиты документа, подтверждающего регистрацию в системе индивидуального (персонифицированного) учета; идентификационный номер налогоплательщика; реквизиты страхового медицинского полиса обязательного медицинского страхования; реквизиты свидетельства государственной регистрации актов гражданского состояния; сведения о семейном положении, составе семьи: степень родства, фамилии, имена, отчества (при наличии); сведения о трудовой деятельности, включая работу по совместительству, предпринимательскую и иную деятельность, военную службу; отношение к воинской обязанности, сведения о воинском учете и реквизиты документов воинского учета (серия, номер, дата выдачи документов воинского учета, наименование органа, выдавшего его); информация о классном чине государственной гражданской службы Российской Федерации (в том числе дипломатическом ранге, воинском или специальном звании, классном чине правоохранительной службы, классном чине гражданской службы субъекта Российской Федерации), квалификационном разряде государственной гражданской службы (квалификационном разряде или классном чине муниципальной службы); информация об оформленных допусках к государственной тайне; государственные награды, иные награды и знаки отличия; информация о ежегодных оплачиваемых отпусках, учебных отпусках и отпусках без сохранения денежного содержания; сведения о начисленной и удержанной заработной плате; сведения о начисленных и уплаченных страховых взносах; сведения о премиях; наименование должности; наименование структурного подразделения; наименование и адрес текущего места трудоустройства; реквизиты (сведения о дате заключения и номер) трудового договора; дата приема на работу; дата вступления в должность; сведения о факте и дате прекращения трудового договора; реквизиты (серия и номер, дата выдачи, наименование выдавшего органа) трудовой книжки; наименование профессии; сведения о трудовом стаже; сведения о месте и дате направления в командировку; сведения о факте, периоде и продолжительности нахождения в командировке; сведения о сумме произведенных командировочных расходов; сведения об образовании, в том числе о послевузовском профессиональном образовании (наименование образовательного учреждения, год окончания, наименование и реквизиты документа об образовании, квалификация, специальность по документу об образовании); сведения об ученой степени, ученом звании (когда присвоено, номера дипломов, аттестатов); сведения о владении иностранными языками, степень владения; сведения о профессиональной переподготовке и (или) повышении квалификации; сведения о знании и об уровне владения программным обеспечением; государственный регистрационный номер автотранспортного средства; сведения о профессиональной переподготовке и (или) повышении квалификации.\n' +
-'8. Правовые основания для обработки персональных данных в информационной системе персональных данных\n' +
-'8.1. Конституция Российской Федерации (ст.ст. 23, 24); Трудовой кодекс Российской Федерации (ст.ст. 65, 66, 86-90, 166); Гражданский кодекс Российской Федерации (гл.гл. 39, 40, 52); Постановление Госкомстата Российской Федерации от 05.01.2004 № 1 «Об утверждении унифицированных форм первичной учетной документации по учету труда и его оплаты» (п. 2); Федеральный закон от 29.12.2006 № 255-ФЗ «Об обязательном социальном страховании на случай временной нетрудоспособности и в связи с материнством» (ч.4 ст.13); Устав ООО "Юкенгоу Логистика"; согласия субъектов персональных данных на обработку их персональных данных, а также договоры, выгодоприобретателем или поручителем в которых являются субъекты персональных данных; Федеральный закон от 02.10.2007 г. № 229-ФЗ "Об исполнительном производстве" (гл. 11); Семейный кодекс Российской Федерации (гл. 17); Федеральный закон "О бухгалтерском учете" от 06.12.2011 № 402-ФЗ (п. 2 ст. 9); Налоговый кодекс Российской Федерации (ст.ст.226, 230, 24); Федеральный закон от 01.04.1996 № 27-ФЗ «Об индивидуальном (персонифицированном) учете в системе обязательного пенсионного страхования» (ст.ст.6, 9, 11); Федеральный закон от 15.12.2001 № 167-ФЗ «Об обязательном пенсионном страховании в Российской Федерации» (ст.11); Федеральный закон от 29.11.2010 № 326-ФЗ «Об обязательном медицинском страховании в Российской Федерации» (ст. 38); Федеральный закон от 06.04.2011 г. № 63-ФЗ "Об электронной подписи" (ст.ст. 14, 17); Федеральный закон от 28.12.2013 № 426-ФЗ «О специальной оценке условий труда» (ч. 2 ст. 4, ст.ст. 7, 8); Постановление Правительства РФ от 24.12.2021 N 2464 "О порядке обучения по охране труда и проверки знания требований охраны труда" (пп. 86, 87, 90, 92); Федеральный закон "О воинской обязанности и военной службе" от 28.03.1998 N 53-ФЗ (п. 7 ст. 8); Федеральный закон "Об обороне" от 31.05.1996 N 61-ФЗ (подп. 6 п. 1 ст. 8); Приказ Минобороны от 22.11.2021 № 700; Постановление Правительства РФ от 27.11.2006 N 719 "Об утверждении Положения о воинском учете"; Федеральный закон от 07 июля 2003 г. № 126-ФЗ "О связи" (п. 1.1. ст. 44); Федеральный закон от 27.07.2004 N 79-ФЗ "О государственной гражданской службе Российской Федерации" (ст. 22); Распоряжение Правительства Российской Федерации от 26.05.2005 г. № 667-р; Письмо ФНС России от 10 марта 2021 г. № БВ-4-7/3060@ (п. 15); Договоры, заключаемые между оператором и субъектом персональных данных.\n' +
-'9. Условия обработки персональных данных\n' +
-'9.1. Обработка персональных данных осуществляется с согласия субъекта персональных данных на обработку его персональных данных.\n' +
-'9.2. Обработка персональных данных необходима для достижения целей, предусмотренных международным договором Российской Федерации или законом, для осуществления возложенных законодательством Российской Федерации на оператора функций, полномочий и обязанностей.\n' +
-'9.3. Обработка персональных данных необходима для осуществления правосудия, исполнения судебного акта, акта другого органа или должностного лица, подлежащих исполнению в соответствии с законодательством Российской Федерации об исполнительном производстве.\n' +
-'9.4. Обработка персональных данных необходима для исполнения договора, стороной которого либо выгодоприобретателем или поручителем, по которому является субъект персональных данных, а также для заключения договора по инициативе субъекта персональных данных или договора, по которому субъект персональных данных будет являться выгодоприобретателем или поручителем.\n' +
-'9.5. Обработка персональных данных необходима для осуществления прав и законных интересов оператора или третьих лиц либо для достижения общественно значимых целей при условии, что при этом не нарушаются права и свободы субъекта персональных данных.\n' +
-'9.6. Осуществляется обработка персональных данных, доступ неограниченного круга лиц к которым предоставлен субъектом персональных данных либо по его просьбе (далее — общедоступные персональные данные).\n' +
-'9.7. Осуществляется обработка персональных данных, подлежащих опубликованию или обязательному раскрытию в соответствии с федеральным законом.\n' +
-'10. Порядок сбора, хранения, передачи и других видов обработки персональных данных\n' +
-'10.1. Безопасность персональных данных, которые обрабатываются Оператором, обеспечивается путем реализации правовых, организационных и технических мер, необходимых для выполнения в полном объеме требований действующего законодательства в области защиты персональных данных.\n' +
-'10.2. Оператор обеспечивает сохранность персональных данных и принимает все возможные меры, исключающие доступ к персональных данным неуполномоченных лиц.\n' +
-'10.3. Персональные данные Пользователя никогда, ни при каких условиях не будут переданы третьим лицам, за исключением случаев, связанных с исполнением действующего законодательства либо в случае, если субъектом персональных данных дано согласие Оператору на передачу данных третьему лицу для исполнения обязательств по гражданско-правовому договору.\n' +
-'10.4. В случае выявления неточностей в персональных данных, Пользователь может актуализировать их самостоятельно, путем направления Оператору уведомление на адрес электронной почты Оператора  ycg.xab@yandex.ru с пометкой «Актуализация персональных данных».\n' +
-'10.5. Срок обработки персональных данных определяется достижением целей, для которых были собраны персональные данные, если иной срок не предусмотрен договором или действующим законодательством.\n' +
-'Пользователь может в любой момент отозвать свое согласие на обработку персональных данных, направив Оператору уведомление посредством электронной почты на электронный адрес Оператора  ycg.xab@yandex.ru с пометкой «Отзыв согласия на обработку персональных данных».\n' +
-'10.6. Вся информация, которая собирается сторонними сервисами, в том числе платежными системами, средствами связи и другими поставщиками услуг, хранится и обрабатывается указанными лицами (Операторами) в соответствии с их Пользовательским соглашением и Политикой конфиденциальности. Субъект персональных данных и/или с указанными документами. Оператор не несет ответственность за действия третьих лиц, в том числе указанных в настоящем пункте поставщиков услуг.\n' +
-'10.7. Установленные субъектом персональных данных запреты на передачу (кроме предоставления доступа), а также на обработку или условия обработки (кроме получения доступа) персональных данных, разрешенных для распространения, не действуют в случаях обработки персональных данных в государственных, общественных и иных публичных интересах, определенных законодательством РФ.\n' +
-'10.8. Оператор при обработке персональных данных обеспечивает конфиденциальность персональных данных.\n' +
-'10.9. Оператор осуществляет хранение персональных данных в форме, позволяющей определить субъекта персональных данных, не дольше, чем этого требуют цели обработки персональных данных, если срок хранения персональных данных не установлен федеральным законом, договором, стороной которого, выгодоприобретателем или поручителем, по которому является субъект персональных данных.\n' +
-'10.10. Условием прекращения обработки персональных данных может являться достижение целей обработки персональных данных, истечение срока действия согласия субъекта персональных данных, отзыв согласия субъектом персональных данных или требование о прекращении обработки персональных данных, а также выявление неправомерной обработки персональных данных.\n' +
-'11. Перечень действий, производимых Оператором с полученными персональными данными\n' +
-'11.1. Оператор осуществляет сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление и уничтожение персональных данных.\n' +
-'11.2. Оператор осуществляет автоматизированную обработку персональных данных с получением и/или передачей полученной информации по информационно-телекоммуникационным сетям или без таковой.\n' +
-'12. Трансграничная передача персональных данных\n' +
-'12.1. Оператор до начала осуществления деятельности по трансграничной передаче персональных данных обязан уведомить уполномоченный орган по защите прав субъектов персональных данных о своем намерении осуществлять трансграничную передачу персональных данных (такое уведомление направляется отдельно от уведомления о намерении осуществлять обработку персональных данных).\n' +
-'12.2. Оператор до подачи вышеуказанного уведомления, обязан получить от органов власти иностранного государства, иностранных физических лиц, иностранных юридических лиц, которым планируется трансграничная передача персональных данных, соответствующие сведения.\n' +
-'13. Конфиденциальность персональных данных\n' +
-'Оператор и иные лица, получившие доступ к персональным данным, обязаны не раскрывать третьим лицам и не распространять персональные данные без согласия субъекта персональных данных, если иное не предусмотрено федеральным законом.\n' +
-'14. Заключительные положения\n' +
-'14.1. Пользователь может получить любые разъяснения по интересующим вопросам, касающимся обработки его персональных данных, обратившись к Оператору с помощью электронной почты  ycg.xab@yandex.ru.\n' +
-'14.2. В данном документе будут отражены любые изменения политики обработки персональных данных Оператором. Политика действует бессрочно до замены ее новой версией.\n' +
-'14.3. Актуальная версия Политики в свободном доступе расположена в сети Интернет по адресу  ycg.xab@yandex.ru.'
+    text: 'Оператор: ООО «Юкенгоу Логистика» (ИНН 6684050216, ОГРН 1269600025640).\nОбработка персональных данных осуществляется в соответствии с ФЗ-152 «О персональных данных» исключительно для заключения и исполнения договоров возмездного оказания услуг по доставке товаров и расчётов с исполнителями.\nПо вопросам актуализации или отзыва согласия: ycg.xab@yandex.ru.'
   },
   consent: {
     title: 'Согласие на обработку персональных данных',
-    text: 'СОГЛАСИЕ\n' +
-'на обработку персональных данных\n' +
-'Я, нижеподписавшийся, прошедший регистрацию на Платформе электронного документооборота Заказчика, прошедший авторизацию в порядке, предусмотренном Договором возмездного оказания услуг по доставке товаров, и совершившим акцепт настоящего Согласия в порядке, предусмотренном разделом 8 настоящего Договора, именуемым в дальнейшем «Исполнитель»\n' +
-'даю свое согласие ООО «Юкенгоу Логистика», на обработку моих персональных данных и персональных данных представляемых мною лиц, на следующих условиях: \n' +
-'Оператор осуществляет обработку персональных данных Субъекта исключительно в рамках Договора возмездного оказания услуг по доставке товаров, в соответствии с Законодательством РФ.\n' +
-'Перечень персональных данных, передаваемых Оператору на обработку:\n' +
-'фамилия, имя, отчество;\n' +
-'дата рождения;\n' +
-'паспортные данные;\n' +
-'контактный телефон (дом., сотовый, рабочий);\n' +
-'фактический адрес проживания;\n' +
-'адрес размещения офиса;\n' +
-'прочие.\n' +
-'Субъект дает согласие на обработку Оператором своих персональных данных и персональных данных представляемых им лиц, то есть совершение, в том числе, следующих действий: обработку (включая сбор, систематизацию, накопление, хранение, уточнение (обновление, изменение), использование, обезличивание, блокирование, уничтожение персональных данных), при этом общее описание вышеуказанных способов обработки данных приведено в  Федеральном законе от 27.07.2006  № 152-ФЗ, а также на передачу такой информации третьим лицам, в случаях, установленных нормативными документами вышестоящих органов и законодательством.\n' +
-'Настоящее согласие действует бессрочно.\n' +
-'Настоящее согласие может быть отозвано Субъектом в любой момент по соглашению сторон. В случае неправомерного использования предоставленных данных соглашение отзывается письменным заявлением субъекта персональных данных.\n' +
-'Субъект по письменному запросу имеет право на получение информации, касающейся обработки его персональных данных (в соответствии с п.4 ст.14 Федерального закона от 27.07.2006  № 152-ФЗ). \n' +
-'Кроме того, подтверждаю, что ознакомлен (а) с положениями Федерального закона от 27.07.2006 №152-ФЗ «О персональных данных», права и обязанности в области защиты персональных данных мне разъяснены.'
+    text: 'Исполнитель даёт согласие ООО «Юкенгоу Логистика» на обработку своих персональных данных (ФИО, дата рождения, паспортные данные, контактный телефон, адрес проживания, реквизиты) в рамках Договора возмездного оказания услуг по доставке товаров в соответствии с ФЗ-152.'
   },
   edo: {
     title: 'Соглашение об использовании простой электронной подписи',
-    text: 'Соглашение об использовании простой электронной подписи\n' +
-'Соглашение об электронном документообороте и использовании простой электронной подписи (ПЭП)\n' +
-'СОГЛАШЕНИЕоб электронном документообороте и использовании простой электронной подписи (ПЭП)\n' +
-'Настоящее Соглашение (далее — «Соглашение») является неотъемлемой частью Договора возмездного оказания услуг по доставке товаров и заключается между:\n' +
-'ООО «Юкенгоу Логистика», ИНН 6684050216, КПП 668401001, ОГРН 1269600025640, именуемое в дальнейшем «Заказчик», с одной стороны, и физическим лицом, прошедшим регистрацию на Платформе электронного документооборота Заказчика, прошедшим авторизацию в порядке, предусмотренном настоящим Договором, и совершившим акцепт настоящего Соглашения в порядке, предусмотренном разделом 7, именуемым в дальнейшем «Исполнитель», с другой стороны, вместе именуемые «Стороны», о нижеследующем:\n' +
-'1. ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ\n' +
-'1.1. Платформа ЭДО — информационная система Заказчика, веб-версия которого расположена в сети Интернет по адресу: https://work.jump.finance/, мобильное приложение «Jump.Работа», предназначенная для электронного документооборота.\n' +
-'1.2. Простая электронная подпись (ПЭП) — электронная подпись, которая посредством использования кодов, паролей или иных средств подтверждает факт подписания электронного документа определённым лицом в соответствии с Федеральным законом от 06.04.2011 № 63-ФЗ «Об электронной подписи».\n' +
-'1.3. Код подтверждения — уникальный одноразовый код в виде цифр или символов, генерируемый Платформой ЭДО и направляемый Исполнителю через выбранный им Канал связи.\n' +
-'1.4. Канал связи — способ доставки Кодов подтверждения Исполнителю, выбранный Исполнителем при регистрации на Платформе ЭДО (или изменённый им впоследствии в настройках личного кабинета). Стороны согласовали следующие возможные Каналы связи:\n' +
-'SMS — SMS-сообщение на номер мобильного телефона Исполнителя;\n' +
-'Telegram — сообщение в мессенджер Telegram на аккаунт, привязанный к Номеру мобильного телефона Исполнителя;\n' +
-'Макс (Max) — сообщение в мессенджер Макс на аккаунт, привязанный к Номеру мобильного телефона Исполнителя;\n' +
-'иные каналы, которые могут быть добавлены Заказчиком в будущем и доступны Исполнителю в настройках Платформы ЭДО.\n' +
-'1.5. Номер мобильного телефона — номер личного мобильного телефона Исполнителя, указанный им при регистрации на Платформе ЭДО и являющийся базовым средством идентификации Исполнителя, независимо от выбранного Канала связи.\n' +
-'1.6. Аккаунт в мессенджере — учётная запись Исполнителя в мессенджере Telegram или Макс, привязанная к Номеру мобильного телефона Исполнителя и используемая им для получения Кодов подтверждения.\n' +
-'1.7. Профиль Исполнителя — совокупность персональных данных (ФИО, паспортные данные, ИНН, Номер мобильного телефона и иные сведения), которые Исполнитель самостоятельно указал при регистрации на Платформе ЭДО и которые используются для его идентификации в рамках настоящего Соглашения.\n' +
-'2. ПРЕДМЕТ СОГЛАШЕНИЯ И ЮРИДИЧЕСКАЯ СИЛА ПЭП\n' +
-'2.1. Стороны признают юридическую силу простой электронной подписи (ПЭП), формируемой с использованием Кодов подтверждения, направляемых через Платформой ЭДО по выбранному Исполнителем Каналу связи.\n' +
-'2.2. Стороны договорились, что документы, подписанные ПЭП Исполнителя (Договор, Акты сдачи-приёмки услуг, дополнительные соглашения, уведомления о расторжении, акты о нарушениях и иные документы), имеют полную юридическую силу, равную собственноручной подписи Исполнителя на бумажном носителе (в соответствии с ч. 2 ст. 6 Федерального закона № 63-ФЗ, ст. 160, 434 ГК РФ).\n' +
-'2.3. Электронные документы, подписанные ПЭП, признаются Сторонами надлежащими доказательствами факта оказания услуг, их объёма, стоимости, а также факта волеизъявления Исполнителя (в том числе при расторжении Договора или согласии с изменениями условий).\n' +
-'2.4. Исполнитель настоящим подтверждает, что наличие его ПЭП в Платформе ЭДО является исключительным и достаточным доказательством того, что Исполнитель лично ознакомился с документом, согласен с его содержанием и полностью одобряет его.\n' +
-'3. ПОРЯДОК ИСПОЛЬЗОВАНИЯ ПЭП\n' +
-'3.1. При регистрации на Платформе ЭДО Исполнитель самостоятельно выбирает Канал связи для получения Кодов подтверждения из числа доступных (SMS, Telegram, Макс или иных). По умолчанию Каналом связи является SMS.\n' +
-'3.2. Исполнитель вправе в любой момент изменить выбранный Канал связи в настройках своего Личного кабинета на Платформе ЭДО. Изменение Канала связи вступает в силу с момента сохранения соответствующих настроек в системе.\n' +
-'3.3. Для подписания электронного документа Исполнитель авторизуется в Платформе ЭДО, выбирает требуемый документ и инициирует процедуру подписания.\n' +
-'3.4. Платформа ЭДО направляет на выбранный Исполнителем Канал связи Код подтверждения. В сообщении указывается идентификатор документа и/или краткое описание операции.\n' +
-'3.5. Ввод Исполнителем Кода подтверждения в соответствующее поле в Платформе ЭДО означает выражение воли Исполнителя на подписание конкретного электронного документа.\n' +
-'3.6. Документ считается подписанным Исполнителем с момента успешного ввода Кода подтверждения и фиксации этого факта в логах Платформы ЭДО.\n' +
-'3.7. Платформа ЭДО автоматически фиксирует в логах следующие сведения о каждом подписании: дата и время, ID документа, Канал связи, по которому был направлен Код подтверждения, IP-адрес и идентификатор устройства Исполнителя.\n' +
-'4. ГАРАНТИИ И ОТВЕТСТВЕННОСТЬ СТОРОН\n' +
-'4.1. Исполнитель гарантирует, что Номер мобильного телефона, указанный при регистрации, принадлежит исключительно ему на праве собственности или законного пользования (на основании договора с оператором связи), а также несет полную ответственность за подтверждение и гарантию отсутствия доступа третьих лиц к указанному им номеру мобильного телефона.\n' +
-'4.2. Исполнитель гарантирует, что все Аккаунты в мессенджерах (Telegram, Макс), указанные им в качестве Канала связи, зарегистрированы на его Номер мобильного телефона, принадлежат исключительно ему, и доступ к ним имеют только уполномоченные Исполнителем лица.\n' +
-'4.3. Исполнитель несёт персональную и полную материальную ответственность за сохранность своего Номера мобильного телефона, Аккаунтов в мессенджерах, а также за неразглашение третьим лицам Кодов подтверждения, получаемых через выбранный Канал связи.\n' +
-'4.4. Стороны прямо согласовали, что любой документ, подписанный с использованием Кода подтверждения, полученного на Канале связи, выбранного Исполнителем, считается подписанным лично Исполнителем.\n' +
-'4.5. Исполнитель не вправе оспаривать в судебном или досудебном порядке факт подписания, содержание или юридическую силу любого документа, подписанного ПЭП, мотивируя это тем, что:\n' +
-'телефон или Аккаунт в мессенджере находился у третьих лиц;\n' +
-'код был перехвачен, мессенджер был взломан;\n' +
-'Исполнитель не читал текст документа или действовал под заблуждением;\n' +
-'Исполнитель не получил Код подтверждения по вине оператора связи, мессенджера или иных третьих лиц.\n' +
-'4.6. Выписки из логов Платформы ЭДО, веб-версия которого расположена в сети Интернет по адресу: https://work.jump.finance/, мобильное приложение «Jump.Работа», содержащие дату, время, IP-адреса, ID документа, Канал связи и факт ввода Код подтверждения, признаются Сторонами как надлежащие письменные доказательства в суде (ст. 55 ГПК РФ, ст. 64 АПК РФ, ст. 71 КАС РФ).\n' +
-'4.7. Заказчик не обязан предоставлять Исполнителю дубликаты электронных документов на бумажном носителе. Исполнитель вправе самостоятельно в любое время скачать копию любого подписанного документа из своего Личного кабинета на Платформе ЭДО.\n' +
-'4.8. Исполнитель самостоятельно несёт риски, связанные с особенностями работы выбранных им мессенджеров (Telegram, Макс), включая: возможную задержку доставки сообщений, блокировку Аккаунта оператором мессенджера, прекращение работы сервиса на территории РФ. В случае невозможности получения Кодов подтверждения через выбранный Канал связи Исполнитель обязан незамедлительно переключиться на иной доступный Канал связи (в первую очередь — на SMS).\n' +
-'5. ОБРАБОТКА ПЕРСОНАЛЬНЫХ ДАННЫХ\n' +
-'5.1. В целях исполнения настоящего Соглашения Исполнитель даёт своё согласие Заказчику и оператору Платформы ЭДО на обработку персональных данных (Номер мобильного телефона, идентификаторы Аккаунтов в мессенджерах Telegram и Макс) исключительно в целях генерации и направления Кодов подтверждения для формирования ПЭП.\n' +
-'5.2. Исполнитель подтверждает, что при использовании мессенджеров Telegram и Макс он ознакомлен с политиками конфиденциальности соответствующих сервисов и принимает риски, связанные с передачей Кодов подтверждения через инфраструктуру третьих лиц (операторов мессенджеров).\n' +
-'5.3. Исполнитель подтверждает достоверность всех данных, указанных им в Профиле при регистрации, и несёт ответственность за их актуальность.\n' +
-'6. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ\n' +
-'6.1. Настоящее Соглашение вступает в силу с момента его акцепта Исполнителем в порядке, предусмотренном разделом 7, и действует до полного прекращения обязательств между Сторонами.\n' +
-'6.2. Текст Соглашения размещён на Платформе ЭДО и доступен Исполнителю для ознакомления в любой момент.\n' +
-'6.3. Заказчик вправе в одностороннем порядке изменять условия настоящего Соглашения, опубликовав новую редакцию на Платформе ЭДО не менее чем за 24 (двадцать четыре) часа до вступления изменений в силу. Продолжение использования Исполнителем Платформы ЭДО после вступления изменений в силу означает согласие Исполнителя с новой редакцией.\n' +
-'6.4. Во всём остальном, что не урегулировано настоящим Соглашением, Стороны руководствуются условиями Договора и законодательством РФ.\n' +
-'7. ПОРЯДОК АКЦЕПТА СОГЛАШЕНИЯ\n' +
-'7.1. Настоящее Соглашение является присоединяемым договором (ст. 428 ГК РФ) и размещается на Платформе ЭДО в виде текста, доступного для ознакомления.\n' +
-'7.2. Полным и безоговорочным акцептом настоящего Соглашения является совершение Исполнителем в интерфейсе Платформы ЭДО следующих действий в совокупности:\n' +
-'проставление отметки (галочки) в поле «Я ознакомился и согласен с Соглашением об электронном документообороте и использовании ПЭП»;\n' +
-'ввод Код подтверждения, полученного на Номер мобильного телефона (через выбранный Канал связи — SMS, Telegram или Макс) в соответствующее поле интерфейса.\n' +
-'7.3. Совершение акцепта означает, что Исполнитель:\n' +
-'ознакомился с текстом настоящего Соглашения в полном объёме;\n' +
-'понимает юридическую силу вводимых Кодов подтверждения;\n' +
-'самостоятельно выбирает Канал связи для получения Кодов подтверждения;\n' +
-'полностью принимает условия пунктов 4.3, 4.4, 4.5 и 4.8 о невозможности оспаривания факта подписания и о самостоятельном несении рисков, связанных с выбранным Каналом связи.\n' +
-'7.4. Исполнитель признаётся лицом, заключившим настоящее Соглашение, на основании данных его Профиля на Платформе ЭДО (ФИО, паспортные данные, ИНН, Номер мобильного телефона), которые были указаны им при регистрации. Дополнительного подписания бумажной версии Соглашения не требуется.\n' +
-'7.5. Платформа ЭДО автоматически фиксирует в логах факт акцепта настоящего Соглашения с указанием: даты и времени, IP-адреса, идентификатора устройства, идентификатора Исполнителя (по Профилю) и Канала связи, по которому был направлен Код подтверждения при акцепте.\n' +
-'7.6. Исполнитель не вправе оспаривать факт заключения настоящего Соглашения, ссылаясь на то, что не читал его текст, не понимал его содержания, либо действовал по ошибке. Совершение действий, описанных в п. 7.2, является надлежащим и достаточным выражением воли Исполнителя на заключение Соглашения (ст. 157, 434, 438 ГК РФ).\n' +
-'7.7. Исполнитель подтверждает, что владеет русским языком в объеме, достаточном для понимания текста и условий настоящего соглашения. В случае, если Исполнитель не владеет русским языком в необходимом объеме, он обязуется до момента акцепта настоящего соглашения ознакомиться с переводом документа на родной язык. Исполнитель отказывается в дальнейшем ссылаться на незнание русского языка, как основания для оспаривания факта подписания, содержания документов или своего волеизъявления и понимает, что все документы, подписанные с использованием ПЭП, имеют юридическую силу на территории Российской Федерации.\n' +
-'8. РЕКВИЗИТЫ СТОРОН\n' +
-'ЗАКАЗЧИК:ООО «Юкенгоу Логистика»Юр. адрес: Свердловская область, г. Первоуральск, пр. Космонавтов, д. 15, кв. 67\n' +
-'Почтовый (фактический) адрес: 620027, Свердловская область, г. Екатеринбург, ул. Челюскинцев, д. 60; 350040, Краснодарский край, г. Краснодар, ул. Ставропольская 107/5ИНН: 6684050216 / КПП: 668401001 / ОГРН: 1269600025640\n' +
-'Номер телефона: +79097005993; E-mail: ycg.xab@yandex.ru\n' +
-'Генеральный директор _______________ /А.Ю. Ильдецкий/\n' +
-'ИСПОЛНИТЕЛЬ:Идентифицируется автоматически по данным Профиля на Платформе ЭДО, веб-версия которого расположена в сети Интернет по адресу: https://work.jump.finance/, мобильное приложение «Jump.Работа», на момент акцепта настоящего Соглашения.Данные Профиля (ФИО, паспорт, ИНН, Номер мобильного телефона, выбранный Канал связи) сохраняются в логах Платформы ЭДО и являются неотъемлемой частью настоящего Соглашения.'
+    text: 'Соглашение об электронном документообороте и использовании ПЭП на платформе Jump.Работа (https://work.jump.finance/) между ООО «Юкенгоу Логистика» и Исполнителем. Документы, подписанные одноразовым кодом подтверждения (SMS / Telegram / MAX), признаются равнозначными собственноручной подписи.'
   }
 };
 
-function openDocModal(docKey) {
-  var doc = LEGAL_DOCS[docKey];
+function openDocModal(key) {
+  var doc = LEGAL_DOCS[key];
   if (!doc) return;
   document.getElementById('docModalTitle').textContent = doc.title;
-  var bodyEl = document.getElementById('docModalBody');
-  bodyEl.textContent = doc.text;
-  bodyEl.scrollTop = 0;
+  var body = document.getElementById('docModalBody');
+  body.textContent = doc.text;
+  body.scrollTop = 0;
   document.getElementById('docModal').style.display = 'flex';
 }
-function closeDocModal() {
-  document.getElementById('docModal').style.display = 'none';
+function closeDocModal() { document.getElementById('docModal').style.display = 'none'; }
+function openPhotoGuideModal() { document.getElementById('photoGuideModal').style.display = 'flex'; }
+function closePhotoGuideModal() { document.getElementById('photoGuideModal').style.display = 'none'; }
+function openSupportModal() { document.getElementById('supportModal').style.display = 'flex'; }
+function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
+
+/* ---------- Тема ---------- */
+function applyTheme(theme) {
+  var isDark = theme === 'dark';
+  document.body.classList.toggle('dark-theme', isDark);
+  document.getElementById('themeToggle').innerText = isDark ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  var next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('ycg_theme', next); } catch (e) {}
 }
 
-function openPhotoGuideModal() {
-  document.getElementById('photoGuideModal').style.display = 'flex';
+/* ---------- Ошибки ---------- */
+function showError(msg) {
+  var box = document.getElementById('formError');
+  box.textContent = msg;
+  box.style.display = 'block';
+  window.scrollTo(0, 0);
 }
-function closePhotoGuideModal() {
-  document.getElementById('photoGuideModal').style.display = 'none';
+function clearError() { document.getElementById('formError').style.display = 'none'; }
+
+/* ---------- Логика гражданства и допуска в офис ---------- */
+function isNonResidentRequiringOffice() {
+  return Boolean(formData.citizenship) && EAES.indexOf(formData.citizenship) === -1;
 }
 
 function regOptionFor(country) {
@@ -837,279 +659,200 @@ function regOptionFor(country) {
   return 'ВИЗА (Очное обучение)';
 }
 
-/* ---------- Тема ---------- */
-function applyTheme(theme) {
-  var isDark = theme === 'dark';
-  document.body.classList.toggle('dark-theme', isDark);
-  var btn = document.getElementById('themeToggle');
-  if (btn) btn.innerText = isDark ? '☀️' : '🌙';
+function updateCitizenshipUI() {
+  var disp = document.getElementById('citizenshipDisplay');
+  var hintBox = document.getElementById('citizenshipHintBox');
+  var hintT = document.getElementById('citizenshipHintTitle');
+  var hintS = document.getElementById('citizenshipHintText');
+
+  if (!formData.citizenship) {
+    disp.textContent = currentLang === 'ru' ? 'Выбрать страну...' : 'Choose country...';
+    hintBox.style.display = 'none';
+    return;
+  }
+
+  disp.textContent = formData.citizenship;
+  hintBox.style.display = 'block';
+  if (EAES.indexOf(formData.citizenship) !== -1) {
+    hintT.textContent = currentLang === 'ru' ? '⚡ Онлайн-оформление (ПСМЗ)' : '⚡ Online onboarding (SMZ)';
+    hintS.textContent = currentLang === 'ru'
+      ? 'Для граждан РФ и ЕАЭС визит в офис не требуется — подключение проходит дистанционно.'
+      : 'No office visit required for RF & EAEU citizens — onboarding is 100% online.';
+  } else {
+    hintT.textContent = currentLang === 'ru' ? '🏢 Доступна запись в офис' : '🏢 Office visit booking available';
+    hintS.textContent = currentLang === 'ru'
+      ? 'В Екатеринбурге, Краснодаре и Москве на шаге выбора города можно выбрать удобное время визита в офис.'
+      : 'In Yekaterinburg, Krasnodar and Moscow you can book an office visit on the city step.';
+  }
 }
 
-function toggleTheme() {
-  var next = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
-  applyTheme(next);
-  try { localStorage.setItem('ycg_theme', next); } catch (e) {}
-}
-
-/* ---------- Сообщения об ошибках ---------- */
-function showError(msg) {
-  var box = document.getElementById('formError');
-  box.textContent = msg;
-  box.style.display = 'block';
-  window.scrollTo(0, 0);
-}
-function clearError() {
-  document.getElementById('formError').style.display = 'none';
-}
-
-/* ---------- Карточки оформления (Шаг 2) ---------- */
-function syncRegCardsFromSelect() {
-  var val = document.getElementById('selectRegOption').value;
+/* ---------- Вариант оформления (Шаг 3) ---------- */
+function selectRegOption(val, autoAdvance) {
+  formData.regOption = val;
   document.querySelectorAll('.choice-card[data-reg]').forEach(function (c) {
     c.classList.toggle('selected', c.getAttribute('data-reg') === val);
   });
+  saveStateToStorage();
+  if (autoAdvance) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = setTimeout(function () {
+      if (currentStep === 3) { currentStep = 4; updateUI(); }
+    }, 220);
+  }
 }
 
-function pickRegCard(card, value) {
-  document.getElementById('selectRegOption').value = value;
-  syncRegCardsFromSelect();
-  clearError();
-}
-
-/* ---------- Логика города и записи в офис (Шаг 3) ---------- */
+/* ---------- Город и запись в офис (Шаг 4) ---------- */
 function getTodayISO() {
   var d = new Date();
-  var yyyy = d.getFullYear();
-  var mm = String(d.getMonth() + 1).padStart(2, '0');
-  var dd = String(d.getDate()).padStart(2, '0');
-  return yyyy + '-' + mm + '-' + dd;
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
-
 function formatDateRu(iso) {
   if (!iso) return '';
   var p = iso.split('-');
   return p.length === 3 ? (p[2] + '.' + p[1] + '.' + p[0]) : iso;
 }
 
-function clearOfficeFieldError() {
-  document.getElementById('selectOffice').classList.remove('input-error');
-  document.getElementById('inputOfficeDate').classList.remove('input-error');
-  document.getElementById('selectOfficeTime').classList.remove('input-error');
+function renderTimeSlots() {
+  var grid = document.getElementById('timeSlotsGrid');
+  grid.innerHTML = '';
+  TIME_SLOTS.forEach(function (slot) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slot-btn' + (formData.officeTime === slot ? ' selected' : '');
+    btn.textContent = slot;
+    btn.onclick = function () {
+      formData.officeTime = (formData.officeTime === slot) ? '' : slot;
+      renderTimeSlots();
+      updateOfficeSummary();
+    };
+    grid.appendChild(btn);
+  });
 }
 
-function updateOfficeSummaryBadge() {
-  var badge = document.getElementById('officeSummaryBadge');
-  var offVal = document.getElementById('selectOffice').value;
+function updateOfficeSummary() {
   var dateVal = document.getElementById('inputOfficeDate').value;
-  var timeVal = document.getElementById('selectOfficeTime').value;
-
-  if (offVal && dateVal && timeVal) {
+  var badge = document.getElementById('officeSummaryBadge');
+  if (formData.office && dateVal && formData.officeTime) {
     badge.style.display = 'block';
-    badge.innerHTML = '✓ Запись в офис: <b>' + offVal + '</b><br>' + formatDateRu(dateVal) + ' в <b>' + timeVal + '</b>';
+    badge.innerHTML = '✓ Запись в офис: <b>' + formData.office + '</b><br>' + formatDateRu(dateVal) + ' в <b>' + formData.officeTime + '</b>';
   } else {
     badge.style.display = 'none';
     badge.innerHTML = '';
   }
 }
 
-function syncCityCards() {
-  var city = document.getElementById('selectCity').value;
-  document.querySelectorAll('#popularCitiesGrid .mini-card').forEach(function (card) {
-    card.classList.toggle('selected', card.getAttribute('data-city') === city);
-  });
-}
+function pickCity(city) {
+  formData.city = city;
+  document.getElementById('cityDisplay').textContent = city === 'Другой город' ? 'Города нет в списке' : city;
 
-function pickPopularCity(city) {
-  document.getElementById('selectCity').value = city;
-  handleCityChange();
+  document.querySelectorAll('#officeCitiesGrid .city-chip').forEach(function (chip) {
+    chip.classList.toggle('selected', chip.getAttribute('data-city') === city);
+  });
+
+  document.getElementById('customCityGroup').style.display = (city === 'Другой город') ? 'block' : 'none';
+
+  var block = document.getElementById('officeBookingBlock');
+  var showOffice = isNonResidentRequiringOffice() && Boolean(OFFICE_BY_CITY[city]);
+
+  if (showOffice) {
+    block.style.display = 'block';
+    formData.office = OFFICE_BY_CITY[city];
+    document.getElementById('officeAddrText').textContent = '📍 ' + formData.office;
+    document.getElementById('inputOfficeDate').min = getTodayISO();
+    renderTimeSlots();
+  } else {
+    block.style.display = 'none';
+    formData.office = '';
+    formData.officeDate = '';
+    formData.officeTime = '';
+    document.getElementById('inputOfficeDate').value = '';
+  }
+  updateOfficeSummary();
+  saveStateToStorage();
   clearError();
 }
 
-function handleCityChange() {
-  var city = document.getElementById('selectCity').value;
-  var block = document.getElementById('officeBookingBlock');
-  var customGroup = document.getElementById('customCityGroup');
-  var officeSel = document.getElementById('selectOffice');
-  var dateEl = document.getElementById('inputOfficeDate');
-  var timeSel = document.getElementById('selectOfficeTime');
+/* ---------- Bottom Sheet ---------- */
+function openPickerSheet(type) {
+  activeSheetType = type;
+  var search = document.getElementById('sheetSearch');
+  search.value = '';
+  document.getElementById('sheetTitle').textContent = type === 'citizenship'
+    ? (currentLang === 'ru' ? 'Выберите гражданство' : 'Select citizenship')
+    : (currentLang === 'ru' ? 'Выберите регион работы' : 'Select working region');
+  renderSheetOptions();
+  document.getElementById('pickerSheet').style.display = 'flex';
+  setTimeout(function () { try { search.focus(); } catch (e) {} }, 60);
+}
 
-  syncCityCards();
-  clearOfficeFieldError();
+function closePickerSheet() {
+  document.getElementById('pickerSheet').style.display = 'none';
+}
 
-  customGroup.style.display = city === 'Другой город' ? 'block' : 'none';
+function renderSheetOptions() {
+  var q = document.getElementById('sheetSearch').value.trim().toLowerCase();
+  var list = document.getElementById('sheetList');
+  list.innerHTML = '';
 
-  if (OFFICE_BY_CITY[city]) {
-    block.style.display = 'block';
-    dateEl.min = getTodayISO();
-    officeSel.value = OFFICE_BY_CITY[city];
-  } else {
-    block.style.display = 'none';
-    officeSel.value = '';
-    dateEl.value = '';
-    timeSel.value = '';
+  if (activeSheetType === 'citizenship') {
+    CITIZENSHIP_GROUPS.forEach(function (grp) {
+      var filtered = grp.items.filter(function (c) { return !q || c.toLowerCase().indexOf(q) !== -1; });
+      if (!filtered.length) return;
+      var gl = document.createElement('div');
+      gl.className = 'sheet-group-label';
+      gl.textContent = grp.group;
+      list.appendChild(gl);
+
+      filtered.forEach(function (country) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-option' + (formData.citizenship === country ? ' active' : '');
+        btn.innerHTML = '<span>' + country + '</span>' + (formData.citizenship === country ? '<span>✓</span>' : '');
+        btn.onclick = function () {
+          formData.citizenship = country;
+          selectRegOption(regOptionFor(country), false);
+          updateCitizenshipUI();
+          if (formData.city) pickCity(formData.city);
+          closePickerSheet();
+          clearError();
+        };
+        list.appendChild(btn);
+      });
+    });
+  } else if (activeSheetType === 'city') {
+    CITY_LIST.forEach(function (c) {
+      var label = c === 'Другой город' ? 'Города нет в списке' : c;
+      if (q && label.toLowerCase().indexOf(q) === -1) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sheet-option' + (formData.city === c ? ' active' : '');
+      var badge = (isNonResidentRequiringOffice() && OFFICE_BY_CITY[c]) ? ' • есть офис' : '';
+      btn.innerHTML = '<span>' + label + '<small style="color:var(--text-muted);font-weight:500">' + badge + '</small></span>' + (formData.city === c ? '<span>✓</span>' : '');
+      btn.onclick = function () {
+        pickCity(c);
+        closePickerSheet();
+      };
+      list.appendChild(btn);
+    });
   }
-  updateOfficeSummaryBadge();
 }
 
-/* ---------- Хранилище ---------- */
-function saveStateToStorage() {
-  try {
-    var safe = Object.assign({}, formData);
-    delete safe.cardNumber;
-    delete safe.files;
-    sessionStorage.setItem('ycg_form_data', JSON.stringify(safe));
-  } catch (e) {}
-}
-
-function setVal(id, v) { if (v) document.getElementById(id).value = v; }
-
-function restoreStateFromStorage() {
-  try {
-    var saved = sessionStorage.getItem('ycg_form_data');
-    if (!saved) return;
-    formData = Object.assign({}, formData, JSON.parse(saved), { files: [] });
-    setVal('inputPhone', formData.phone);
-    setVal('inputEmail', formData.email);
-    if (formData.extraContact) {
-      var idx = formData.extraContact.indexOf(': ');
-      if (idx > 0) {
-        document.getElementById('contactType').value = formData.extraContact.substring(0, idx);
-        document.getElementById('inputExtraContact').value = formData.extraContact.substring(idx + 2);
-      }
-    }
-    setVal('inputReferral', formData.referral);
-    setVal('selectRegOption', formData.regOption);
-    syncRegCardsFromSelect();
-    setVal('selectCity', formData.city);
-    setVal('inputCustomCity', formData.customCity);
-    handleCityChange();
-    if (formData.office) setVal('selectOffice', formData.office);
-    setVal('inputOfficeDate', formData.officeDate);
-    setVal('selectOfficeTime', formData.officeTime);
-    updateOfficeSummaryBadge();
-    setVal('selectCitizenship', formData.citizenship);
-    setVal('passportNum', formData.passportNumber);
-    setVal('carInfo', formData.carInfo);
-    setVal('driverLicenseNum', formData.driverLicenseNum);
-    if (formData.fio) {
-      var p = formData.fio.split(' ');
-      setVal('lastName', p[0]);
-      setVal('firstName', p[1]);
-      setVal('middleName', p.slice(2).join(' '));
-    }
-  } catch (e) {}
-}
-
-/* ---------- Переводы ---------- */
-var translations = {
-  ru: {
-    support: "Связаться",
-    perks_title: "Парк You can go",
-    perk_1: "⚡ Быстрое подключение",
-    perk_2: "🕒 Свободный график",
-    perk_3: "🎁 Бонус 500₽ за друга",
-    s1_title: "Регистрация",
-    s1_desc: "Введите ваши контакты для регистрации водителя/курьера.",
-    s1_phone: "Номер телефона", s1_email_label: "Электронная почта",
-    s1_contact_label: "Связь для диспетчера (Telegram / ВК / MAX)",
-    s1_referral: "Кто порекомендовал вам парк? (Укажите ФИО друга для бонуса 500₽)",
-    s1_agree1: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('policy')\">Политика обработки персональных данных</a>",
-    s1_agree2: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('consent')\">Согласие на обработку персональных данных</a>",
-    s1_agree3: "Согласен с документом <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Соглашение об использовании простой электронной подписи</a>",
-    s1_agree4: "Исполнитель подтверждает, что владеет русским языком в объёме, достаточном для понимания условий платформы.",
-    s2_tag: "1. Оформление", s2_title: "Вариант оформления", s2_desc: "Выберите формат работы в парке.",
-    reg_smz: "ПСМЗ (Парковая самозанятость)", reg_smz_sub: "РФ и ЕАЭС через «Мой налог»",
-    reg_rvp: "РВП / ВНЖ", reg_rvp_sub: "При наличии разрешения или вида на жительство",
-    reg_visa: "ВИЗА (Очное обучение)", reg_visa_sub: "Студенческая виза и очная форма обучения",
-    s2_label: "Формат сотрудничества", s2_opt_default: "Выбрать вариант",
-    s3_tag: "2. Регион работы", s3_title: "Где вы работаете", s3_desc: "Выберите город, в котором планируете доставлять заказы.",
-    city_has_office: "Есть офис • запись", city_online: "Онлайн-оформление",
-    s3_label: "Все регионы работы", s3_opt_default: "Выбрать регион",
-    custom_city_label: "Укажите ваш город",
-    off_title: "Выберите удобное время для посещения офиса",
-    off_sub: "Необязательно — можно записаться сразу или согласовать время с диспетчером позже.",
-    off_select_label: "Выбор офиса",
-    off_date_label: "Дата",
-    off_time_label: "Время",
-    s4_tag: "3. Специализация", s4_title: "Кем вы работаете", s4_desc: "Выберите основной способ доставки.",
-    s4_auto: "🚗 Автокурьер", s4_foot: "🚶‍♂️ Пеший курьер", s4_bike: "🚲 Велокурьер", s4_moto: "🛵 Мотокурьер",
-    auto_title: "Данные автомобиля и прав", auto_car: "Марка, модель и госномер авто (Обязательно)",
-    auto_license: "Серия и номер водительского удостоверения (ВУ)",
-    s5_tag: "4. Гражданство", s5_title: "Ваше гражданство", s5_desc: "От страны зависят требования к документам.",
-    s5_label: "Страна гражданства", s5_opt_default: "Выберите страну...",
-    s6_tag: "5. О вас", s6_title: "Ваши данные", s6_desc: "Сверим с прикрепленными документами.",
-    s6_pnum: "Номер паспорта / ID", s6_lname: "Фамилия", s6_fname: "Имя", s6_mname: "Отчество (при наличии)",
-    s6_card_label: "Номер банковской карты (ХХХХ ХХХХ ХХХХ ХХХХ)",
-    s7_tag: "6. Документы", s7_title: "Загрузите фото",
-    s7_desc: "Загрузите фото обязательных документов для проверки парком.",
-    photo_tip_short: "Нажмите на превью фото, чтобы открыть крупно.",
-    photo_guide_btn: "? Пример фото",
-    guide_title: "Как сделать чёткое фото",
-    guide_1: "📐 <b>Все углы в кадре:</b> страница или документ не должны быть обрезаны.",
-    guide_2: "💡 <b>Без бликов и вспышки:</b> сфотографируйте при дневном свете или под углом, чтобы текст и серия/номер читались легко.",
-    guide_3: "🖐️ <b>Без закрытых строк:</b> не закрывайте пальцами фото, печати, серию или номер документа.",
-    btn_next: "Далее", btn_finish: "Завершить регистрацию", step_label: "Шаг", of_label: "из",
-    modal_title: "Поддержка You can go", modal_desc: "Выберите удобный способ связи с диспетчером:",
-    modal_close: "Закрыть", succ_title: "Анкета отправлена!",
-    succ_desc: "Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для активации слотов.",
-    pass_name: "Кандидат", pass_city: "Регион", pass_role: "Формат", pass_docs: "Загружено фото",
-    pass_check_title: "Что взять с собой / подготовить:",
-    pass_check_body: "• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к выбранному мессенджеру и «Мой налог» (для ПСМЗ)<br>• Для автокурьеров — СТС и водительское удостоверение"
-  },
-  en: {
-    support: "Support",
-    perks_title: "You can go Park",
-    perk_1: "⚡ Fast onboarding",
-    perk_2: "🕒 Flexible schedule",
-    perk_3: "🎁 500₽ friend bonus",
-    s1_title: "Registration",
-    s1_desc: "Enter your contact details to register as a courier.",
-    s1_phone: "Phone number", s1_email_label: "Email address",
-    s1_contact_label: "Dispatcher Contact (Telegram / VK / MAX)",
-    s1_referral: "Who recommended our park? (Friend's name for 500₽ bonus)",
-    s1_agree1: "I agree with <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('policy')\">Personal Data Processing Policy</a>",
-    s1_agree2: "I agree to <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('consent')\">Personal Data Processing Consent</a>",
-    s1_agree3: "I agree with <a href=\"#\" class=\"doc-link\" onclick=\"event.preventDefault();event.stopPropagation();openDocModal('edo')\">Electronic Signature Agreement</a>",
-    s1_agree4: "Candidate confirms basic Russian understanding sufficient to operate.",
-    s2_tag: "1. Employment", s2_title: "Cooperation type", s2_desc: "Select your legal cooperation status.",
-    reg_smz: "Self-employed (SMZ)", reg_smz_sub: "RF & EAEU via Moy Nalog",
-    reg_rvp: "RVP / Residence permit", reg_rvp_sub: "Temporary or permanent residence permit",
-    reg_visa: "VISA (Full-time study)", reg_visa_sub: "Student visa & full-time enrollment",
-    s2_label: "Employment type", s2_opt_default: "Select option",
-    s3_tag: "2. Working region", s3_title: "Where do you deliver", s3_desc: "Choose the city where you will work.",
-    city_has_office: "Office available • booking", city_online: "Online setup",
-    s3_label: "All working regions", s3_opt_default: "Select region",
-    custom_city_label: "Enter your city",
-    off_title: "Choose a convenient time to visit the office",
-    off_sub: "Optional — you can book now or schedule with a dispatcher later.",
-    off_select_label: "Select office",
-    off_date_label: "Date",
-    off_time_label: "Time",
-    s4_tag: "3. Role", s4_title: "Delivery Type", s4_desc: "Choose your primary delivery method.",
-    s4_auto: "🚗 Car Courier", s4_foot: "🚶‍♂️ Walking Courier", s4_bike: "🚲 Bicycle Courier", s4_moto: "🛵 Moto Courier",
-    auto_title: "Vehicle & License details", auto_car: "Car model, brand & license plate (Required)",
-    auto_license: "Driver license number",
-    s5_tag: "4. Citizenship", s5_title: "Your Citizenship", s5_desc: "Document list depends on your country.",
-    s5_label: "Country of citizenship", s5_opt_default: "Choose country...",
-    s6_tag: "5. Personal info", s6_title: "Your details", s6_desc: "We verify these with uploaded documents.",
-    s6_pnum: "Passport / ID number", s6_lname: "Last name", s6_fname: "First name", s6_mname: "Middle name (if any)",
-    s6_card_label: "Bank Card Number (ХХХХ ХХХХ ХХХХ ХХХХ)",
-    s7_tag: "6. Documents", s7_title: "Upload Photos", s7_desc: "Upload required document photos for verification.",
-    photo_tip_short: "Tap any thumbnail to view full size.",
-    photo_guide_btn: "? Photo tips",
-    guide_title: "How to take a clear photo",
-    guide_1: "📐 <b>All corners visible:</b> make sure no edges of the page or ID are cropped.",
-    guide_2: "💡 <b>No glare or flash:</b> shoot in daylight or at an angle so all text and numbers are readable.",
-    guide_3: "🖐️ <b>Nothing covered:</b> keep fingers away from photos, stamps, and document numbers.",
-    btn_next: "Next", btn_finish: "Submit Application", step_label: "Step", of_label: "of",
-    modal_title: "You can go Support", modal_desc: "Select your preferred contact method:",
-    modal_close: "Close", succ_title: "Application Sent!",
-    succ_desc: "Your documents have been received by <strong>You can go</strong> dispatchers. We will contact you within 10–15 minutes.",
-    pass_name: "Candidate", pass_city: "Region", pass_role: "Format", pass_docs: "Photos uploaded",
-    pass_check_title: "What to bring / prepare:",
-    pass_check_body: "• Original documents you uploaded (passport, registration/visa/residence permit if applicable)<br>• Phone with access to your chosen messenger and Moy Nalog (for SMZ)<br>• For car couriers — vehicle registration (STS) and driver license"
+/* ---------- Специализация (Шаг 5) ---------- */
+function selectSpec(val, autoAdvance) {
+  formData.specialization = val;
+  document.querySelectorAll('.choice-card[data-spec]').forEach(function (c) {
+    c.classList.toggle('selected', c.getAttribute('data-spec') === val);
+  });
+  document.getElementById('autoFieldsContainer').style.display = (val === 'Автокурьер') ? 'block' : 'none';
+  saveStateToStorage();
+  clearError();
+  if (autoAdvance) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = setTimeout(function () {
+      if (currentStep === 5) { currentStep = 6; updateUI(); }
+    }, 220);
   }
-};
+}
 
 /* ---------- Маски ввода ---------- */
 var phoneInput = document.getElementById('inputPhone');
@@ -1140,53 +883,18 @@ cardInput.addEventListener('input', formatCardInput);
 cardInput.addEventListener('change', formatCardInput);
 cardInput.addEventListener('paste', function () { setTimeout(formatCardInput, 10); });
 
-var emailInput = document.getElementById('inputEmail');
-emailInput.addEventListener('input', function () { emailInput.classList.remove('input-error'); });
+document.getElementById('inputEmail').addEventListener('input', function () { this.classList.remove('input-error'); });
 
 function handleContactTypeChange() {
   var type = document.getElementById('contactType').value;
-  var input = document.getElementById('inputExtraContact');
-  if (type === 'Telegram') input.placeholder = '@username';
-  else if (type === 'ВКонтакте') input.placeholder = 'vk.com/id... или @ник';
-  else input.placeholder = 'Номер или контакт в MAX';
-  input.classList.remove('input-error');
+  var lbl = document.getElementById('extraContactLabel');
+  if (type === 'Telegram') lbl.textContent = 'Ник в Telegram (@username) *';
+  else if (type === 'ВКонтакте') lbl.textContent = 'Ссылка или ник ВКонтакте *';
+  else lbl.textContent = 'Контакт в MAX *';
+  document.getElementById('inputExtraContact').classList.remove('input-error');
 }
 
-/* ---------- Язык ---------- */
-function toggleLanguage() {
-  currentLang = currentLang === 'ru' ? 'en' : 'ru';
-  document.getElementById('langToggle').innerText = currentLang === 'ru' ? 'RU ▾' : 'EN ▾';
-  var t = translations[currentLang];
-  document.querySelectorAll('[data-i18n]').forEach(function (el) {
-    var key = el.getAttribute('data-i18n');
-    if (t[key]) {
-      el.innerHTML = t[key] + (el.hasAttribute('data-required') ? ' <span style="color:var(--primary)">*</span>' : '');
-    }
-  });
-  handleContactTypeChange();
-  updateUI();
-}
-
-function openSupportModal() { document.getElementById('supportModal').style.display = 'flex'; }
-function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
-
-function selectSingleSpecialization(card, value) {
-  document.querySelectorAll('.choice-card[data-value]').forEach(function (c) { c.classList.remove('selected'); });
-  card.classList.add('selected');
-  formData.specialization = value;
-  document.getElementById('autoFieldsContainer').style.display = value === 'Автокурьер' ? 'block' : 'none';
-  saveStateToStorage();
-}
-
-function handleCitizenshipChange() {
-  var country = document.getElementById('selectCitizenship').value;
-  if (country) {
-    document.getElementById('selectRegOption').value = regOptionFor(country);
-    syncRegCardsFromSelect();
-  }
-}
-
-/* ---------- Список документов ---------- */
+/* ---------- Документы (Шаг 7) ---------- */
 function getRequiredDocsList() {
   var country = formData.citizenship;
   var isAuto = formData.specialization === 'Автокурьер';
@@ -1258,7 +966,7 @@ function renderDocumentSlots() {
     div.setAttribute('data-title', doc.title);
     div.innerHTML =
       '<div class="doc-main"><img class="doc-thumb" alt="Фото: ' + doc.title + '">' +
-      '<div class="doc-info"><div class="doc-name">' + doc.title + '</div>' +
+      '<div><div class="doc-name">' + doc.title + '</div>' +
       '<div class="doc-sub">' + doc.sub + '</div>' +
       '<div class="uploaded-badge">✓ Загружено</div></div></div>' +
       '<div class="doc-actions">' +
@@ -1277,18 +985,17 @@ document.getElementById('dynamicDocsList').addEventListener('click', function (e
   var t = e.target;
   if (!t || t.className.indexOf('doc-thumb') === -1) return;
   var item = t.closest ? t.closest('.doc-item') : null;
-  if (item) openLightbox(item.getAttribute('data-slot'));
-});
-
-function openLightbox(slotId) {
-  for (var i = 0; i < formData.files.length; i++) {
-    if (formData.files[i].slotId === slotId) {
-      document.getElementById('lightboxImg').src = formData.files[i].data;
-      document.getElementById('lightbox').style.display = 'flex';
-      return;
+  if (item) {
+    var slotId = item.getAttribute('data-slot');
+    for (var i = 0; i < formData.files.length; i++) {
+      if (formData.files[i].slotId === slotId) {
+        document.getElementById('lightboxImg').src = formData.files[i].data;
+        document.getElementById('lightbox').style.display = 'flex';
+        return;
+      }
     }
   }
-}
+});
 function closeLightbox() {
   document.getElementById('lightbox').style.display = 'none';
   document.getElementById('lightboxImg').removeAttribute('src');
@@ -1297,76 +1004,114 @@ function closeLightbox() {
 document.getElementById('dynamicDocsList').addEventListener('change', function (e) {
   var input = e.target;
   if (!input || input.type !== 'file') return;
-  var item = input.closest ? input.closest('.doc-item') : input.parentNode.parentNode.parentNode;
+  var item = input.closest ? input.closest('.doc-item') : null;
   if (!item) return;
-  handleDynamicUpload(input, item.getAttribute('data-slot'), item.getAttribute('data-title'));
-});
-
-function handleDynamicUpload(input, slotId, title) {
   var file = input.files && input.files[0];
   if (!file) return;
+  var slotId = item.getAttribute('data-slot');
+  var title = item.getAttribute('data-title');
 
   var reader = new FileReader();
-  reader.onerror = function () { showError('Не удалось прочитать файл. Попробуйте другое фото.'); };
-  reader.onload = function (e) {
+  reader.onerror = function () { showError('Не удалось прочитать файл.'); };
+  reader.onload = function (ev) {
     var img = new Image();
-    img.onerror = function () { showError('Не удалось открыть изображение. Сделайте фото заново или выберите другое (формат JPG/PNG).'); };
+    img.onerror = function () { showError('Не удалось открыть изображение.'); };
     img.onload = function () {
-      var MAX_WIDTH = 1200, width = img.width, height = img.height;
-      if (width > MAX_WIDTH) { height = Math.round(height * MAX_WIDTH / width); width = MAX_WIDTH; }
-      var canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      var ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'medium';
-      ctx.drawImage(img, 0, 0, width, height);
+      var MAX_W = 1200, w = img.width, h = img.height;
+      if (w > MAX_W) { h = Math.round(h * MAX_W / w); w = MAX_W; }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
 
-      var tw = 160, th = Math.max(1, Math.round(height * tw / width));
+      var tw = 160, th = Math.max(1, Math.round(h * tw / w));
       var tc = document.createElement('canvas');
-      tc.width = tw;
-      tc.height = th;
-      tc.getContext('2d').drawImage(canvas, 0, 0, tw, th);
+      tc.width = tw; tc.height = th;
+      tc.getContext('2d').drawImage(c, 0, 0, tw, th);
       thumbs[slotId] = tc.toDataURL('image/jpeg', 0.7);
 
       formData.files = formData.files.filter(function (f) { return f.slotId !== slotId; });
-      formData.files.push({
-        slotId: slotId,
-        title: title,
-        name: title + '_' + Date.now() + '.jpg',
-        data: canvas.toDataURL('image/jpeg', 0.70)
-      });
+      formData.files.push({ slotId: slotId, title: title, name: title + '_' + Date.now() + '.jpg', data: c.toDataURL('image/jpeg', 0.70) });
 
       var box = document.getElementById('box_' + slotId);
       if (box) {
         box.classList.remove('doc-missing');
-        box.classList.add('uploaded');
-        box.classList.add('has-thumb');
-        var im = box.querySelector('.doc-thumb');
-        if (im) im.src = thumbs[slotId];
+        box.classList.add('uploaded', 'has-thumb');
+        box.querySelector('.doc-thumb').src = thumbs[slotId];
       }
       clearError();
     };
-    img.src = e.target.result;
+    img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
   input.value = '';
+});
+
+/* ---------- Навигация и сохранение ---------- */
+function saveStateToStorage() {
+  try {
+    var safe = Object.assign({}, formData);
+    delete safe.cardNumber;
+    delete safe.files;
+    sessionStorage.setItem('ycg_form_v2', JSON.stringify(safe));
+  } catch (e) {}
 }
 
-/* ---------- Навигация ---------- */
+function restoreStateFromStorage() {
+  try {
+    var raw = sessionStorage.getItem('ycg_form_v2');
+    if (!raw) return;
+    formData = Object.assign({}, formData, JSON.parse(raw), { files: [] });
+    if (formData.phone) document.getElementById('inputPhone').value = formData.phone;
+    if (formData.email) document.getElementById('inputEmail').value = formData.email;
+    if (formData.extraContact) {
+      var idx = formData.extraContact.indexOf(': ');
+      if (idx > 0) {
+        document.getElementById('contactType').value = formData.extraContact.substring(0, idx);
+        document.getElementById('inputExtraContact').value = formData.extraContact.substring(idx + 2);
+      }
+    }
+    if (formData.referral) document.getElementById('inputReferral').value = formData.referral;
+    if (formData.citizenship) updateCitizenshipUI();
+    if (formData.regOption) selectRegOption(formData.regOption, false);
+    if (formData.customCity) document.getElementById('inputCustomCity').value = formData.customCity;
+    if (formData.city) {
+      pickCity(formData.city);
+      if (formData.officeDate) document.getElementById('inputOfficeDate').value = formData.officeDate;
+      updateOfficeSummary();
+    }
+    if (formData.specialization) selectSpec(formData.specialization, false);
+    if (formData.carInfo) document.getElementById('carInfo').value = formData.carInfo;
+    if (formData.driverLicenseNum) document.getElementById('driverLicenseNum').value = formData.driverLicenseNum;
+    if (formData.passportNumber) document.getElementById('passportNum').value = formData.passportNumber;
+    if (formData.fio) {
+      var p = formData.fio.split(' ');
+      document.getElementById('lastName').value = p[0] || '';
+      document.getElementById('firstName').value = p[1] || '';
+      document.getElementById('middleName').value = p.slice(2).join(' ');
+    }
+  } catch (e) {}
+}
+
 function updateUI() {
   clearError();
   document.querySelectorAll('.step-section').forEach(function (s) { s.classList.remove('active'); });
   var cur = document.querySelector('.step-section[data-step="' + currentStep + '"]');
   if (cur) cur.classList.add('active');
 
-  var t = translations[currentLang];
   var pct = Math.round((currentStep / totalSteps) * 100);
-  document.getElementById('stepCounter').innerText = t.step_label + ' ' + currentStep + ' ' + t.of_label + ' ' + totalSteps;
-  document.getElementById('stepPercent').innerText = pct + '%';
-  document.getElementById('progressFill').style.width = ((currentStep / totalSteps) * 100) + '%';
+  document.getElementById('stepCounter').textContent = (currentLang === 'ru' ? 'Шаг ' : 'Step ') + currentStep + (currentLang === 'ru' ? ' из ' : ' of ') + totalSteps;
+  document.getElementById('stepPercent').textContent = pct + '%';
+
+  var segs = document.querySelectorAll('#segmentsBar .seg');
+  segs.forEach(function (seg, i) {
+    seg.classList.toggle('done', i + 1 < currentStep);
+    seg.classList.toggle('active', i + 1 === currentStep);
+  });
+
   document.getElementById('btnBack').style.display = currentStep > 1 ? 'flex' : 'none';
-  document.getElementById('btnNext').innerText = currentStep === totalSteps ? t.btn_finish : t.btn_next;
+  document.getElementById('btnNext').textContent = currentStep === totalSteps
+    ? (currentLang === 'ru' ? 'Завершить регистрацию' : 'Submit Application')
+    : (currentLang === 'ru' ? 'Далее' : 'Next');
 
   if (currentStep === 7) renderDocumentSlots();
   saveStateToStorage();
@@ -1384,62 +1129,46 @@ function nextStep() {
   if (currentStep === 1) {
     var digits = phoneInput.value.replace(/\D/g, '');
     var sub = digits.length >= 10 ? digits.slice(-10) : '';
-    if (sub.length !== 10) return fail(phoneInput, 'Введите полный номер телефона: 10 цифр после +7.');
-    if (/^(\d)\1{9}$/.test(sub)) return fail(phoneInput, 'Введён некорректный номер телефона.');
+    if (sub.length !== 10 || /^(\d)\1{9}$/.test(sub)) return fail(phoneInput, 'Введите корректный номер телефона (10 цифр после +7).');
 
-    var emailVal = emailInput.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      return fail(emailInput, 'Введите корректный адрес электронной почты (например, primer@mail.ru).');
-    }
+    var emailEl = document.getElementById('inputEmail');
+    var emailVal = emailEl.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) return fail(emailEl, 'Введите корректный адрес электронной почты.');
 
-    var contactInput = document.getElementById('inputExtraContact');
-    var contactVal = contactInput.value.trim();
-    if (!contactVal) return fail(contactInput, 'Укажите контакт для связи (Telegram, ВКонтакте или MAX).');
+    var contactEl = document.getElementById('inputExtraContact');
+    var contactVal = contactEl.value.trim();
+    if (!contactVal) return fail(contactEl, 'Укажите контакт для связи в мессенджере.');
 
-    var checks = document.querySelectorAll('.req-check');
-    for (var i = 0; i < checks.length; i++) {
-      if (!checks[i].checked) return fail(null, 'Для продолжения нужно принять все соглашения и условия платформы.');
-    }
+    if (!document.getElementById('consentAll').checked) return fail(null, 'Подтвердите согласие с документами и условиями платформы.');
 
+    formData.phone = '7 (' + sub.substring(0, 3) + ') ' + sub.substring(3, 6) + '-' + sub.substring(6, 8) + '-' + sub.substring(8, 10);
     formData.email = emailVal;
     formData.extraContact = document.getElementById('contactType').value + ': ' + contactVal;
     formData.referral = document.getElementById('inputReferral').value.trim();
-    formData.phone = '7 (' + sub.substring(0, 3) + ') ' + sub.substring(3, 6) + '-' + sub.substring(6, 8) + '-' + sub.substring(8, 10);
   }
   else if (currentStep === 2) {
-    var reg = document.getElementById('selectRegOption').value;
-    if (!reg) return fail(null, 'Выберите вариант оформления.');
-    formData.regOption = reg;
+    if (!formData.citizenship) return fail(null, 'Выберите страну гражданства.');
   }
   else if (currentStep === 3) {
-    var city = document.getElementById('selectCity').value;
-    if (!city) return fail(null, 'Выберите регион работы.');
-
-    if (city === 'Другой город') {
-      var customEl = document.getElementById('inputCustomCity');
-      var customVal = customEl.value.trim();
-      if (!customVal) return fail(customEl, 'Укажите название вашего города.');
-      formData.customCity = customVal;
-      formData.city = customVal;
+    if (!formData.regOption) return fail(null, 'Выберите вариант оформления.');
+  }
+  else if (currentStep === 4) {
+    if (!formData.city) return fail(null, 'Выберите регион работы.');
+    if (formData.city === 'Другой город') {
+      var cEl = document.getElementById('inputCustomCity');
+      if (!cEl.value.trim()) return fail(cEl, 'Укажите название вашего города.');
+      formData.customCity = cEl.value.trim();
     } else {
       formData.customCity = '';
-      formData.city = city;
     }
 
-    if (OFFICE_BY_CITY[city]) {
-      var offVal = document.getElementById('selectOffice').value;
+    if (isNonResidentRequiringOffice() && OFFICE_BY_CITY[formData.city]) {
       var dateVal = document.getElementById('inputOfficeDate').value;
-      var timeVal = document.getElementById('selectOfficeTime').value;
-
-      if (dateVal || timeVal) {
-        if (!offVal) return fail(document.getElementById('selectOffice'), 'Выберите офис для посещения или очистите дату и время.');
-        if (!dateVal) return fail(document.getElementById('inputOfficeDate'), 'Выберите дату посещения офиса.');
+      if (dateVal || formData.officeTime) {
+        if (!dateVal) return fail(document.getElementById('inputOfficeDate'), 'Выберите дату визита в офис или снимите выбор времени.');
         if (dateVal < getTodayISO()) return fail(document.getElementById('inputOfficeDate'), 'Нельзя выбрать прошедшую дату.');
-        if (!timeVal) return fail(document.getElementById('selectOfficeTime'), 'Выберите удобное время посещения офиса.');
-
-        formData.office = offVal;
-        formData.officeDate = formatDateRu(dateVal);
-        formData.officeTime = timeVal;
+        if (!formData.officeTime) return fail(null, 'Выберите удобное время визита в офис.');
+        formData.officeDate = dateVal;
       } else {
         formData.office = '';
         formData.officeDate = '';
@@ -1451,12 +1180,12 @@ function nextStep() {
       formData.officeTime = '';
     }
   }
-  else if (currentStep === 4) {
+  else if (currentStep === 5) {
     if (!formData.specialization) return fail(null, 'Выберите, кем вы работаете.');
     if (formData.specialization === 'Автокурьер') {
       var carEl = document.getElementById('carInfo'), licEl = document.getElementById('driverLicenseNum');
-      if (!carEl.value.trim()) return fail(carEl, 'Укажите марку, модель и госномер автомобиля.');
-      if (!licEl.value.trim()) return fail(licEl, 'Укажите серию и номер водительского удостоверения.');
+      if (!carEl.value.trim()) return fail(carEl, 'Укажите марку, модель и госномер авто.');
+      if (!licEl.value.trim()) return fail(licEl, 'Укажите серию и номер ВУ.');
       formData.carInfo = carEl.value.trim();
       formData.driverLicenseNum = licEl.value.trim();
     } else {
@@ -1464,29 +1193,17 @@ function nextStep() {
       formData.driverLicenseNum = '';
     }
   }
-  else if (currentStep === 5) {
-    var country = document.getElementById('selectCitizenship').value;
-    if (!country) return fail(null, 'Выберите страну гражданства.');
-    formData.citizenship = country;
-    formData.regOption = regOptionFor(country);
-    document.getElementById('selectRegOption').value = formData.regOption;
-    syncRegCardsFromSelect();
-  }
   else if (currentStep === 6) {
-    var pEl = document.getElementById('passportNum'),
-        lEl = document.getElementById('lastName'),
-        fEl = document.getElementById('firstName'),
-        mEl = document.getElementById('middleName');
+    var pEl = document.getElementById('passportNum'), lEl = document.getElementById('lastName'), fEl = document.getElementById('firstName');
     if (!pEl.value.trim()) return fail(pEl, 'Укажите номер паспорта или ID.');
     if (!lEl.value.trim()) return fail(lEl, 'Укажите фамилию.');
     if (!fEl.value.trim()) return fail(fEl, 'Укажите имя.');
-
     var rawCard = cardInput.value.replace(/\D/g, '');
     if (rawCard.length !== 16) return fail(cardInput, 'Введите полный номер банковской карты (16 цифр).');
 
     formData.cardNumber = rawCard.match(/.{1,4}/g).join(' ');
     formData.passportNumber = pEl.value.trim();
-    formData.fio = (lEl.value.trim() + ' ' + fEl.value.trim() + ' ' + mEl.value.trim()).trim();
+    formData.fio = (lEl.value.trim() + ' ' + fEl.value.trim() + ' ' + document.getElementById('middleName').value.trim()).trim();
   }
   else if (currentStep === 7) {
     var missing = 0;
@@ -1496,9 +1213,7 @@ function nextStep() {
       if (hasFile(doc.id)) { if (box) box.classList.remove('doc-missing'); }
       else { missing++; if (box) box.classList.add('doc-missing'); }
     });
-    if (missing > 0) {
-      return showError('Загрузите все обязательные документы (выделены красным). Не хватает: ' + missing + '.');
-    }
+    if (missing > 0) return showError('Загрузите все обязательные документы (выделены красным). Не хватает: ' + missing + '.');
     submitForm();
     return;
   }
@@ -1508,47 +1223,40 @@ function nextStep() {
 }
 
 function prevStep() {
+  clearTimeout(autoAdvanceTimer);
   if (currentStep > 1) { currentStep--; updateUI(); }
 }
 
-/* ---------- Отправка и экран успеха ---------- */
-function fillSuccessPass() {
+function showSuccess() {
+  try { sessionStorage.removeItem('ycg_form_v2'); } catch (e) {}
+  document.getElementById('sendingOverlay').style.display = 'none';
+  document.querySelectorAll('.step-section').forEach(function (s) { s.style.display = 'none'; });
+  document.getElementById('mainFooter').style.display = 'none';
+  document.getElementById('progressContainer').style.display = 'none';
+  clearError();
+
+  var finalCity = formData.city === 'Другой город' ? formData.customCity : formData.city;
   document.getElementById('passFio').textContent = formData.fio || '—';
-  document.getElementById('passCity').textContent = formData.city || '—';
+  document.getElementById('passCity').textContent = finalCity || '—';
   document.getElementById('passRole').textContent = formData.specialization || formData.regOption || '—';
-  document.getElementById('passDocsCount').textContent = (formData.files ? formData.files.length : 0) + ' шт.';
+  document.getElementById('passDocsCount').textContent = formData.files.length + ' шт.';
 
   var visitBox = document.getElementById('passVisitBox');
   if (formData.office && formData.officeDate && formData.officeTime) {
     visitBox.style.display = 'block';
-    visitBox.innerHTML = '🏢 <b>Запись в офис подтверждена</b><br>' +
-      formData.office + '<br>' +
-      '🗓 <b>' + formData.officeDate + '</b> в <b>' + formData.officeTime + '</b>';
+    visitBox.innerHTML = '🏢 <b>Запись в офис подтверждена</b><br>' + formData.office + '<br>🗓 <b>' + formatDateRu(formData.officeDate) + '</b> в <b>' + formData.officeTime + '</b>';
   } else {
     visitBox.style.display = 'none';
   }
-}
 
-function showSuccess() {
-  try { sessionStorage.removeItem('ycg_form_data'); } catch (e) {}
-  document.getElementById('sendingOverlay').style.display = 'none';
-  document.querySelectorAll('.step-section').forEach(function (s) { s.style.display = 'none'; });
-  document.getElementById('mainFooter').style.display = 'none';
-  document.querySelector('.progress-bar-container').style.display = 'none';
-  clearError();
-  fillSuccessPass();
   document.getElementById('successScreen').style.display = 'block';
   window.scrollTo(0, 0);
 }
 
 function submitForm() {
-  var checks = document.querySelectorAll('.req-check'), consentsOk = true;
-  for (var i = 0; i < checks.length; i++) { if (!checks[i].checked) { consentsOk = false; break; } }
-  if (!consentsOk) {
-    currentStep = 1;
-    updateUI();
-    showError('Подтвердите согласия заново (страница могла обновиться).');
-    return;
+  if (!document.getElementById('consentAll').checked) {
+    currentStep = 1; updateUI();
+    return showError('Подтвердите согласие с документами.');
   }
 
   var validIds = getRequiredDocsList().map(function (d) { return d.id; });
@@ -1556,10 +1264,13 @@ function submitForm() {
 
   var btn = document.getElementById('btnNext');
   btn.disabled = true;
-  btn.innerText = 'Отправка анкеты...';
+  btn.textContent = 'Отправка...';
   document.getElementById('sendingOverlay').style.display = 'block';
 
-  var payload = Object.assign({}, formData);
+  var payload = Object.assign({}, formData, {
+    city: formData.city === 'Другой город' ? formData.customCity : formData.city,
+    officeDate: formatDateRu(formData.officeDate)
+  });
   delete payload.customCity;
 
   var controller = window.AbortController ? new AbortController() : null;
@@ -1575,32 +1286,28 @@ function submitForm() {
 
   fetch(API_URL, opts)
     .then(function () { clearTimeout(timer); showSuccess(); })
-    .catch(function (err) {
+    .catch(function () {
       clearTimeout(timer);
-      console.error(err);
       document.getElementById('sendingOverlay').style.display = 'none';
       btn.disabled = false;
-      btn.innerText = translations[currentLang].btn_finish;
-      showError('Не удалось отправить анкету. Проверьте интернет и нажмите «Завершить регистрацию» ещё раз.');
+      btn.textContent = currentLang === 'ru' ? 'Завершить регистрацию' : 'Submit Application';
+      showError('Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.');
     });
 }
 
-/* ---------- Старт ---------- */
+function toggleLanguage() {
+  currentLang = currentLang === 'ru' ? 'en' : 'ru';
+  document.getElementById('langToggle').textContent = currentLang === 'ru' ? 'RU ▾' : 'EN ▾';
+  updateCitizenshipUI();
+  updateUI();
+}
+
 window.addEventListener('DOMContentLoaded', function () {
   try {
     var savedTheme = localStorage.getItem('ycg_theme');
     if (savedTheme) applyTheme(savedTheme);
   } catch (e) {}
-
   restoreStateFromStorage();
-  if (formData.specialization) {
-    document.querySelectorAll('.choice-card[data-value]').forEach(function (c) {
-      if (c.getAttribute('data-value') === formData.specialization) c.classList.add('selected');
-    });
-    if (formData.specialization === 'Автокурьер') {
-      document.getElementById('autoFieldsContainer').style.display = 'block';
-    }
-  }
   handleContactTypeChange();
   updateUI();
 });
