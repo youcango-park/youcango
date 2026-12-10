@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -115,6 +115,26 @@ body.dark-theme{
 .float-input:focus ~ .float-label,
 .float-input:not(:placeholder-shown) ~ .float-label{top:13px;transform:none;font-size:.72rem;font-weight:700;color:var(--text-muted)}
 .float-input:focus ~ .float-label{color:var(--primary)}
+
+html[dir="rtl"] .float-label{left:auto;right:16px;text-align:right}
+html[dir="rtl"] .sheet-trigger,
+html[dir="rtl"] .sheet-option,
+html[dir="rtl"] .pass-card,
+html[dir="rtl"] .doc-modal-card,
+html[dir="rtl"] .doc-name,
+html[dir="rtl"] .doc-sub{text-align:right}
+html[dir="rtl"] .pass-v{text-align:left}
+
+.two-col-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.two-col-row .float-group{margin-bottom:0}
+.sub-section-label{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:10px}
+
+/* Autocomplete Dropdown */
+.ac-dropdown{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1.5px solid var(--line);border-radius:14px;max-height:190px;overflow-y:auto;z-index:120;box-shadow:0 12px 28px rgba(0,0,0,.18);display:none}
+.ac-dropdown.open{display:block}
+.ac-item{padding:11px 14px;font-size:.9rem;font-weight:700;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);transition:background-color .12s}
+.ac-item:last-child{border-bottom:none}
+.ac-item:hover,.ac-item:active{background:var(--primary-soft);color:var(--primary)}
 
 .contact-row{display:flex;gap:8px;margin-bottom:14px}
 .contact-select{width:38%;min-width:118px;height:58px;padding:0 34px 0 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-size:15px;font-weight:700;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
@@ -242,7 +262,7 @@ body.dark-theme{
   .header{border-radius:28px 28px 0 0}
   .footer{border-radius:0 0 28px 28px}
 }
-@media (max-width:360px){.city-grid{grid-template-columns:1fr}.slots-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:360px){.city-grid{grid-template-columns:1fr}.slots-grid{grid-template-columns:repeat(3,1fr)}.two-col-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -256,13 +276,13 @@ body.dark-theme{
       </div>
       <div class="brand-text-col">
         <span>You can go</span>
-        <span class="brand-sub">Курьерский парк</span>
+        <span class="brand-sub" data-i18n="brand_sub">Курьерский парк</span>
       </div>
     </div>
     <div class="header-actions">
       <button class="btn-pill" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Тема">🌙</button>
-      <button class="btn-pill" id="langToggle" type="button" onclick="toggleLanguage()">RU ▾</button>
-      <button class="btn-pill accent" type="button" onclick="openSupportModal()">💬 <span data-i18n="support">Связаться</span></button>
+      <button class="btn-pill" id="langToggle" type="button" onclick="openLanguageSheet()">RU ▾</button>
+      <button class="btn-pill accent" type="button" onclick="openSupportModal()">💬 <span data-i18n="support">Связь</span></button>
     </div>
   </header>
 
@@ -393,13 +413,13 @@ body.dark-theme{
 
       <div class="city-grid" id="officeCitiesGrid">
         <button type="button" class="city-chip" data-city="Екатеринбург" onclick="pickCity('Екатеринбург')">
-          <b>Екатеринбург</b><span>Офис</span>
+          <b>Екатеринбург</b><span data-i18n="office_tag">Офис</span>
         </button>
         <button type="button" class="city-chip" data-city="Краснодар" onclick="pickCity('Краснодар')">
-          <b>Краснодар</b><span>Офис</span>
+          <b>Краснодар</b><span data-i18n="office_tag">Офис</span>
         </button>
         <button type="button" class="city-chip" data-city="Москва и МО" onclick="pickCity('Москва и МО')">
-          <b>Москва и МО</b><span>Офис</span>
+          <b>Москва и МО</b><span data-i18n="office_tag">Офис</span>
         </button>
       </div>
 
@@ -439,27 +459,55 @@ body.dark-theme{
       <p class="step-desc" data-i18n="s5_desc">Выберите основной способ доставки заказов.</p>
 
       <div class="choice-card" data-spec="Автокурьер" onclick="selectSpec('Автокурьер', false)">
-        <div><div class="choice-title" data-i18n="s5_auto">🚗 Автокурьер</div><div class="choice-sub" data-i18n="s5_auto_sub">Потребуются данные авто и ВУ</div></div>
+        <div><div class="choice-title">🚗 <span data-i18n="s5_auto">Автокурьер</span></div><div class="choice-sub" data-i18n="s5_auto_sub">Потребуются данные авто и ВУ</div></div>
         <div class="choice-radio"></div>
       </div>
       <div class="choice-card" data-spec="Пеший курьер" onclick="selectSpec('Пеший курьер', true)">
-        <div><div class="choice-title" data-i18n="s5_foot">🚶‍♂️ Пеший курьер</div></div>
+        <div><div class="choice-title">🚶‍♂️ <span data-i18n="s5_foot">Пеший курьер</span></div></div>
         <div class="choice-radio"></div>
       </div>
       <div class="choice-card" data-spec="Велокурьер" onclick="selectSpec('Велокурьер', true)">
-        <div><div class="choice-title" data-i18n="s5_bike">🚲 Велокурьер</div></div>
+        <div><div class="choice-title">🚲 <span data-i18n="s5_bike">Велокурьер</span></div></div>
         <div class="choice-radio"></div>
       </div>
       <div class="choice-card" data-spec="Мотокурьер" onclick="selectSpec('Мотокурьер', true)">
-        <div><div class="choice-title" data-i18n="s5_moto">🛵 Мотокурьер</div></div>
+        <div><div class="choice-title">🛵 <span data-i18n="s5_moto">Мотокурьер</span></div></div>
         <div class="choice-radio"></div>
       </div>
 
       <div id="autoFieldsContainer" style="display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)">
-        <div class="float-group">
-          <input type="text" class="float-input" id="carInfo" placeholder=" ">
-          <label class="float-label" for="carInfo" data-i18n="auto_car">Марка, модель и госномер авто *</label>
+        <div class="sub-section-label" data-i18n="auto_sec">Данные автомобиля и ВУ</div>
+
+        <div class="two-col-row">
+          <div class="float-group">
+            <input type="text" class="float-input" id="carBrand" placeholder=" " autocomplete="off">
+            <label class="float-label" for="carBrand" data-i18n="auto_brand">Марка авто *</label>
+            <div class="ac-dropdown" id="carBrandList"></div>
+          </div>
+          <div class="float-group">
+            <input type="text" class="float-input" id="carModel" placeholder=" " autocomplete="off">
+            <label class="float-label" for="carModel" data-i18n="auto_model">Модель *</label>
+            <div class="ac-dropdown" id="carModelList"></div>
+          </div>
         </div>
+
+        <div class="two-col-row">
+          <div class="float-group">
+            <input type="text" class="float-input" id="carColor" placeholder=" " autocomplete="off">
+            <label class="float-label" for="carColor" data-i18n="auto_color">Цвет *</label>
+            <div class="ac-dropdown" id="carColorList"></div>
+          </div>
+          <div class="float-group">
+            <input type="tel" class="float-input" id="carYear" placeholder=" " maxlength="4" inputmode="numeric">
+            <label class="float-label" for="carYear" data-i18n="auto_year">Год выпуска *</label>
+          </div>
+        </div>
+
+        <div class="float-group">
+          <input type="text" class="float-input" id="carPlate" placeholder=" " style="text-transform:uppercase">
+          <label class="float-label" for="carPlate" data-i18n="auto_plate">Госномер *</label>
+        </div>
+
         <div class="float-group">
           <input type="text" class="float-input" id="driverLicenseNum" placeholder=" ">
           <label class="float-label" for="driverLicenseNum" data-i18n="auto_lic">Серия и номер ВУ *</label>
@@ -527,7 +575,7 @@ body.dark-theme{
         </div>
       </div>
 
-      <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg" style="margin-top:16px">✈️ Написать диспетчеру в Telegram</a>
+      <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg" style="margin-top:16px" data-i18n="succ_tg">✈️ Написать диспетчеру в Telegram</a>
     </div>
   </div>
 
@@ -538,7 +586,7 @@ body.dark-theme{
   </footer>
 </div>
 
-<!-- Bottom Sheet для выбора страны / города -->
+<!-- Bottom Sheet для выбора страны / города / языка -->
 <div class="sheet-overlay" id="pickerSheet" onclick="if(event.target===this)closePickerSheet()">
   <div class="sheet-panel">
     <div class="sheet-grab"></div>
@@ -557,7 +605,7 @@ body.dark-theme{
     <h3 class="modal-title" data-i18n="modal_title">Поддержка You can go</h3>
     <p class="modal-desc" data-i18n="modal_desc">Выберите удобный способ связи с диспетчером:</p>
     <a href="https://t.me/parkohab_youcango" target="_blank" rel="noopener" class="support-link-btn btn-tg">✈️ Telegram: @parkohab_youcango</a>
-    <a href="tel:+79090039453" class="support-link-btn btn-phone">📞 Позвонить в парк: +7 (909) 003-94-53</a>
+    <a href="tel:+79090039453" class="support-link-btn btn-phone" data-i18n="modal_call">📞 Позвонить в парк: +7 (909) 003-94-53</a>
     <button class="btn-close-modal" type="button" onclick="closeSupportModal()" data-i18n="modal_close">Закрыть</button>
   </div>
 </div>
@@ -590,11 +638,581 @@ body.dark-theme{
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbyqc61ORyGiRYNtSDCsIukohjdbTWOpr1kfProuJ3x3FguEr8QUY_a3OY-99bxcyyTQyA/exec';
 
-var currentLang = 'ru';
-var currentStep = 1;
-var totalSteps = 7;
-var activeSheetType = null;
-var autoAdvanceTimer = null;
+var LANGUAGES = [
+  { code: 'ru', short: 'RU', native: 'Русский', sub: 'Russian' },
+  { code: 'tg', short: 'TG', native: 'Тоҷикӣ', sub: 'Tajik' },
+  { code: 'uz', short: 'UZ', native: 'Oʻzbekcha', sub: 'Uzbek' },
+  { code: 'en', short: 'EN', native: 'English', sub: 'English' },
+  { code: 'ar', short: 'AR', native: 'العربية', sub: 'Arabic (RTL)' },
+  { code: 'fr', short: 'FR', native: 'Français', sub: 'French' }
+];
+
+var I18N = {
+  ru: {
+    brand_sub: 'Курьерский парк',
+    support: 'Связь',
+    step_word: 'Шаг',
+    of_word: 'из',
+    btn_next: 'Далее',
+    btn_submit: 'Завершить регистрацию',
+    sending_text: 'Отправляем анкету и документы в парк...',
+    bento_tag: 'Партнёр Яндекс Доставки',
+    bento_title: 'You can go — курьерский парк Яндекс Доставки',
+    bento_sub: 'Быстрый старт без бюрократии. Выходите на линию в любое удобное время.',
+    bento_t1_b: 'Свободный выход',
+    bento_t1_s: 'В любое удобное для вас время',
+    bento_t2_b: 'Бонус +500₽',
+    bento_t2_s: 'За каждого приведённого друга',
+    s1_title: 'Регистрация',
+    s1_desc: 'Введите ваши контакты для регистрации водителя/курьера.',
+    s1_phone: 'Номер телефона *',
+    s1_email: 'Электронная почта *',
+    s1_referral: 'Кто пригласил? (ФИО друга для бонуса 500₽)',
+    s1_consent_all: 'Принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Политику обработки ПДн</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Согласие на обработку ПДн</a> и <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Соглашение о ПЭП</a>, а также подтверждаю владение русским языком в объёме, достаточном для работы.',
+    s2_title: 'Ваше гражданство',
+    s2_desc: 'От страны зависят список документов и формат оформления.',
+    s2_k: 'Страна гражданства',
+    s2_placeholder: 'Выбрать страну...',
+    s3_title: 'Вариант оформления',
+    s3_desc: 'Выберите подходящий формат сотрудничества с парком.',
+    reg_smz: 'ПСМЗ (Парковая самозанятость)',
+    reg_smz_sub: 'Для граждан РФ и ЕАЭС через «Мой налог»',
+    reg_rvp: 'РВП / ВНЖ',
+    reg_rvp_sub: 'Разрешение на временное проживание или вид на жительство',
+    reg_visa: 'ВИЗА (Очное обучение)',
+    reg_visa_sub: 'Студенческая виза и справка об очном обучении',
+    s4_title: 'Где вы работаете',
+    s4_desc: 'Выберите город, в котором планируете доставлять заказы.',
+    office_tag: 'Офис',
+    s4_k: 'Регион работы',
+    s4_placeholder: 'Выбрать город из списка...',
+    custom_city: 'Название вашего города *',
+    off_title: 'Выберите удобное время для посещения офиса',
+    off_sub: 'Необязательно — можно записаться сразу или согласовать время с диспетчером позже.',
+    off_date: 'Дата визита',
+    off_time: 'Удобное время (12:00 – 20:00)',
+    s5_title: 'Кем вы работаете',
+    s5_desc: 'Выберите основной способ доставки заказов.',
+    s5_auto: 'Автокурьер',
+    s5_auto_sub: 'Потребуются данные авто и ВУ',
+    s5_foot: 'Пеший курьер',
+    s5_bike: 'Велокурьер',
+    s5_moto: 'Мотокурьер',
+    auto_sec: 'Данные автомобиля и ВУ',
+    auto_brand: 'Марка авто *',
+    auto_model: 'Модель *',
+    auto_color: 'Цвет *',
+    auto_year: 'Год выпуска *',
+    auto_plate: 'Госномер *',
+    auto_lic: 'Серия и номер ВУ *',
+    s6_title: 'Ваши данные',
+    s6_desc: 'Сверим с прикрепленными документами.',
+    s6_pnum: 'Номер паспорта / ID *',
+    s6_lname: 'Фамилия *',
+    s6_fname: 'Имя *',
+    s6_mname: 'Отчество (при наличии)',
+    s6_card: 'Номер банковской карты (16 цифр) *',
+    s7_title: 'Загрузите фото',
+    s7_desc: 'Загрузите фото обязательных документов для проверки парком.',
+    photo_tip: 'Нажмите на превью, чтобы открыть фото крупно.',
+    photo_guide: '? Пример фото',
+    guide_title: 'Как сделать чёткое фото',
+    g1: '📐 <b>Все углы в кадре:</b> страница не должна быть обрезана по краям.',
+    g2: '💡 <b>Без бликов и вспышки:</b> снимайте при хорошем освещении, чтобы текст легко читался.',
+    g3: '🖐️ <b>Без пальцев в кадре:</b> не закрывайте фото, печати и серию/номер документа.',
+    succ_title: 'Анкета отправлена!',
+    succ_desc: 'Ваши документы поступили в диспетчерскую службу <strong>You can go</strong>. Мы проверим данные и свяжемся с вами в течение 10–15 минут для подключения к Яндекс Доставке.',
+    pass_name: 'Кандидат',
+    pass_city: 'Регион',
+    pass_role: 'Формат',
+    pass_docs: 'Загружено фото',
+    pass_check_t: 'Что подготовить:',
+    pass_check_b: '• Оригиналы загруженных документов (паспорт, регистрация/виза/ВНЖ при наличии)<br>• Телефон с доступом к мессенджеру и «Мой налог» (для РФ и ЕАЭС)<br>• Для автокурьеров — СТС и водительское удостоверение',
+    succ_tg: '✈️ Написать диспетчеру в Telegram',
+    modal_title: 'Поддержка You can go',
+    modal_desc: 'Выберите удобный способ связи с диспетчером:',
+    modal_call: '📞 Позвонить в парк: +7 (909) 003-94-53',
+    modal_close: 'Закрыть'
+  },
+  tg: {
+    brand_sub: 'Парки хаткашонӣ',
+    support: 'Алоқа',
+    step_word: 'Қадами',
+    of_word: 'аз',
+    btn_next: 'Пеш',
+    btn_submit: 'Анҷом додани сабт',
+    sending_text: 'Ариза ва ҳуҷҷатҳо ба парк фиристода мешаванд...',
+    bento_tag: 'Шарики Яндекс Доставка',
+    bento_title: 'You can go — парки курерии Яндекс Доставка',
+    bento_sub: 'Оғози зуд бе расмиёти зиёдатӣ. Дар вақти бароятон қулай ба кор бароед.',
+    bento_t1_b: 'Ҷадвали озод',
+    bento_t1_s: 'Дар ҳар вақти қулай барои шумо',
+    bento_t2_b: 'Бонус +500₽',
+    bento_t2_s: 'Барои ҳар як дӯсти даъватшуда',
+    s1_title: 'Бақайдгирӣ',
+    s1_desc: 'Маълумоти тамосро барои сабти курер ворид кунед.',
+    s1_phone: 'Рақами телефон *',
+    s1_email: 'Почтаи электронӣ *',
+    s1_referral: 'Ки даъват кард? (Ному насаби дӯст барои бонус 500₽)',
+    s1_consent_all: 'Ман <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Сиёсати коркарди маълумоти шахсӣ</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Розигӣ ба коркарди маълумот</a> ва <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Созишномаи ПЭП</a>-ро қабул мекунам ва донистани забони русиро дар сатҳи кофӣ тасдиқ мекунам.',
+    s2_title: 'Шаҳрвандии шумо',
+    s2_desc: 'Аз давлат рӯйхати ҳуҷҷатҳо ва тарзи бақайдгирӣ вобаста аст.',
+    s2_k: 'Давлати шаҳрвандӣ',
+    s2_placeholder: 'Давлатро интихоб кунед...',
+    s3_title: 'Намуди бақайдгирӣ',
+    s3_desc: 'Шакли мувофиқи ҳамкориро бо парк интихоб кунед.',
+    reg_smz: 'Худмашғулияти паркӣ (ПСМЗ)',
+    reg_smz_sub: 'Барои шаҳрвандони ФР ва ЕАЭС тавассути «Мой налог»',
+    reg_rvp: 'РВП / ВНЖ',
+    reg_rvp_sub: 'Иҷозати зисти муваққатӣ ё шаҳодатномаи иқомат',
+    reg_visa: 'ВИЗА (Таҳсили рӯзона)',
+    reg_visa_sub: 'Раводиди донишҷӯӣ ва маълумотномаи таҳсил',
+    s4_title: 'Дар куҷо кор мекунед',
+    s4_desc: 'Шаҳреро интихоб кунед, ки фармоиш мерасонед.',
+    office_tag: 'Офис',
+    s4_k: 'Минтақаи кор',
+    s4_placeholder: 'Шаҳрро аз рӯйхат интихоб кунед...',
+    custom_city: 'Номи шаҳри шумо *',
+    off_title: 'Вақти қулайро барои омадан ба офис интихоб кунед',
+    off_sub: 'Ҳатмӣ нест — метавонед ҳозир сабт шавед ё вақтро бо диспетчер ҳамоҳанг кунед.',
+    off_date: 'Санаи ташриф',
+    off_time: 'Вақти қулай (12:00 – 20:00)',
+    s5_title: 'Чӣ гуна кор мекунед',
+    s5_desc: 'Усули асосии расонидани фармоишро интихоб кунед.',
+    s5_auto: 'Автокурер',
+    s5_auto_sub: 'Маълумоти мошин ва шаҳодатномаи ронандагӣ лозим аст',
+    s5_foot: 'Курери пиёда',
+    s5_bike: 'Велокурер',
+    s5_moto: 'Мотокурер',
+    auto_sec: 'Маълумоти мошин ва шаҳодатномаи ронандагӣ',
+    auto_brand: 'Тамғаи мошин *',
+    auto_model: 'Модел *',
+    auto_color: 'Ранг *',
+    auto_year: 'Соли барориш *',
+    auto_plate: 'Рақами давлатӣ *',
+    auto_lic: 'Силсила ва рақами шаҳодатномаи ронандагӣ *',
+    s6_title: 'Маълумоти шумо',
+    s6_desc: 'Бо ҳуҷҷатҳои замимашуда муқоиса мекунем.',
+    s6_pnum: 'Рақами шиноснома / ID *',
+    s6_lname: 'Насаб *',
+    s6_fname: 'Ном *',
+    s6_mname: 'Номи падар (агар бошад)',
+    s6_card: 'Рақами корти бонкӣ (16 рақам) *',
+    s7_title: 'Аксҳоро бор кунед',
+    s7_desc: 'Аксҳои ҳуҷҷатҳои ҳатмиро барои санҷиш бор кунед.',
+    photo_tip: 'Барои дидани акс калон рӯи он пахш кунед.',
+    photo_guide: '? Намунаи акс',
+    guide_title: 'Чӣ тавр акси равшан гирем',
+    g1: '📐 <b>Ҳама гӯшаҳо дар кадр:</b> саҳифа набояд бурида шавад.',
+    g2: '💡 <b>Бе тобиши чароғ:</b> дар равшании хуб акс гиред, то матн хонда шавад.',
+    g3: '🖐️ <b>Бе ангушт дар кадр:</b> акс, мӯҳр ва рақамро напӯшонед.',
+    succ_title: 'Ариза фиристода шуд!',
+    succ_desc: 'Ҳуҷҷатҳои шумо ба диспетчерҳои <strong>You can go</strong> расиданд. Мо маълумотро месанҷем ва дар давоми 10–15 дақиқа тамос мегирем.',
+    pass_name: 'Номзад',
+    pass_city: 'Минтақа',
+    pass_role: 'Намуд',
+    pass_docs: 'Аксҳои боршуда',
+    pass_check_t: 'Чӣ омода бояд кард:',
+    pass_check_b: '• Асли ҳуҷҷатҳои боршуда (шиноснома, қайд/виза/ВНЖ агар бошад)<br>• Телефон бо дастрасӣ ба паёмрасон ва «Мой налог»<br>• Барои автокурерҳо — СТС ва шаҳодатномаи ронандагӣ',
+    succ_tg: '✈️ Навиштан ба диспетчер дар Telegram',
+    modal_title: 'Дастгирии You can go',
+    modal_desc: 'Роҳи қулайи тамос бо диспетчерро интихоб кунед:',
+    modal_call: '📞 Занг задан ба парк: +7 (909) 003-94-53',
+    modal_close: 'Пӯшидан'
+  },
+  uz: {
+    brand_sub: 'Kuryerlik parki',
+    support: 'Aloqa',
+    step_word: 'Qadam',
+    of_word: 'dan',
+    btn_next: 'Keyingi',
+    btn_submit: 'Roʻyxatdan oʻtishni yakunlash',
+    sending_text: 'Ariza va hujjatlar parkka yuborilmoqda...',
+    bento_tag: 'Yandex Dostavka hamkori',
+    bento_title: 'You can go — Yandex Dostavka kuryerlik parki',
+    bento_sub: 'Ortib ketadigan rasmiyatchiliklarsiz tez start. Qulay vaqtda ishga chiqing.',
+    bento_t1_b: 'Erkin grafik',
+    bento_t1_s: 'Sizga qulay istalgan vaqtda',
+    bento_t2_b: 'Bonus +500₽',
+    bento_t2_s: 'Har bir taklif qilingan doʻst uchun',
+    s1_title: 'Roʻyxatdan oʻtish',
+    s1_desc: 'Kuryer/haydovchini roʻyxatdan oʻtkazish uchun kontaktlarni kiriting.',
+    s1_phone: 'Telefon raqami *',
+    s1_email: 'Elektron pochta *',
+    s1_referral: 'Kim taklif qildi? (500₽ bonus uchun doʻstning F.I.Sh.)',
+    s1_consent_all: '<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Shaxsiy maʼlumotlarni qayta ishlash siyosati</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Rozilik</a> va <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">PEP kelishuvi</a>ni qabul qilaman hamda ishlash uchun yetarli darajada rus tilini bilishimni tasdiqlayman.',
+    s2_title: 'Fuqaroligingiz',
+    s2_desc: 'Davlatga qarab hujjatlar roʻyxati va rasmiylashtirish turi belgilanadi.',
+    s2_k: 'Fuqarolik davlati',
+    s2_placeholder: 'Davlatni tanlang...',
+    s3_title: 'Rasmiylashtirish turi',
+    s3_desc: 'Park bilan ishlashning mos formatini tanlang.',
+    reg_smz: 'Park oʻzini oʻzi band qilish (PSMZ)',
+    reg_smz_sub: 'RF va YeOII fuqarolari uchun «Moy nalog» orqali',
+    reg_rvp: 'RVP / VNJ',
+    reg_rvp_sub: 'Vaqtinchalik yashash ruxsatnomasi yoki yashash guvohnomasi',
+    reg_visa: 'VIZA (Kunduzgi oʻqish)',
+    reg_visa_sub: 'Talabalik vizasi va kunduzgi oʻqish maʼlumotnomasi',
+    s4_title: 'Qayerda ishlaysiz',
+    s4_desc: 'Buyurtmalarni yetkazib beradigan shaharni tanlang.',
+    office_tag: 'Ofis',
+    s4_k: 'Ish hududi',
+    s4_placeholder: 'Roʻyxatdan shaharni tanlang...',
+    custom_city: 'Shahringiz nomi *',
+    off_title: 'Ofisga tashrif buyurish uchun qulay vaqtni tanlang',
+    off_sub: 'Majburiy emas — hoziroq yozilishingiz yoki keyinroq dispetcher bilan kelishishingiz mumkin.',
+    off_date: 'Tashrif sanasi',
+    off_time: 'Qulay vaqt (12:00 – 20:00)',
+    s5_title: 'Kim boʻlib ishlaysiz',
+    s5_desc: 'Buyurtmalarni yetkazishning asosiy usulini tanlang.',
+    s5_auto: 'Avtokuryer',
+    s5_auto_sub: 'Avto va haydovchilik guvohnomasi maʼlumotlari kerak',
+    s5_foot: 'Piyoda kuryer',
+    s5_bike: 'Velokuryer',
+    s5_moto: 'Motokuryer',
+    auto_sec: 'Avtomobil va haydovchilik guvohnomasi maʼlumotlari',
+    auto_brand: 'Avto markasi *',
+    auto_model: 'Modeli *',
+    auto_color: 'Rangi *',
+    auto_year: 'Ishlab chiqarilgan yili *',
+    auto_plate: 'Davlat raqami *',
+    auto_lic: 'Haydovchilik guvohnomasi seriyasi va raqami *',
+    s6_title: 'Maʼlumotlaringiz',
+    s6_desc: 'Ilova qilingan hujjatlar bilan solishtiramiz.',
+    s6_pnum: 'Pasport / ID raqami *',
+    s6_lname: 'Familiya *',
+    s6_fname: 'Ism *',
+    s6_mname: 'Otasining ismi (mavjud boʻlsa)',
+    s6_card: 'Bank kartasi raqami (16 raqam) *',
+    s7_title: 'Rasmlarni yuklang',
+    s7_desc: 'Park tekshiruvi uchun majburiy hujjatlar rasmlarini yuklang.',
+    photo_tip: 'Rasmni kattalashtirib koʻrish uchun ustiga bosing.',
+    photo_guide: '? Rasm namunasi',
+    guide_title: 'Tiniq rasm qanday olinadi',
+    g1: '📐 <b>Barcha burchaklar kadrda:</b> sahifa chetlari kesilmasligi kerak.',
+    g2: '💡 <b>Yaltirashsiz:</b> matn aniq koʻrinishi uchun yaxshi yorugʻlikda suratga oling.',
+    g3: '🖐️ <b>Barmoqlarsiz:</b> rasm, muhr va raqamlarni toʻsib qoʻymang.',
+    succ_title: 'Ariza yuborildi!',
+    succ_desc: 'Hujjatlaringiz <strong>You can go</strong> dispetcherlik xizmatiga kelib tushdi. Maʼlumotlarni tekshirib, 10–15 daqiqa ichida bogʻlanamiz.',
+    pass_name: 'Nomzod',
+    pass_city: 'Hudud',
+    pass_role: 'Format',
+    pass_docs: 'Yuklangan rasmlar',
+    pass_check_t: 'Nimalarni tayyorlash kerak:',
+    pass_check_b: '• Yuklangan hujjatlarning asl nusxalari (pasport, registratsiya/viza/VNJ)<br>• Messenjer va «Moy nalog» ilovasiga kirish imkoni bor telefon<br>• Avtokuryerlar uchun — STS va haydovchilik guvohnomasi',
+    succ_tg: '✈️ Telegramda dispetcherga yozish',
+    modal_title: 'You can go yordam markazi',
+    modal_desc: 'Dispetcher bilan bogʻlanishning qulay usulini tanlang:',
+    modal_call: '📞 Parkka qoʻngʻiroq qilish: +7 (909) 003-94-53',
+    modal_close: 'Yopish'
+  },
+  en: {
+    brand_sub: 'Courier Fleet',
+    support: 'Support',
+    step_word: 'Step',
+    of_word: 'of',
+    btn_next: 'Next',
+    btn_submit: 'Submit Application',
+    sending_text: 'Sending your application and documents...',
+    bento_tag: 'Yandex Delivery Partner',
+    bento_title: 'You can go — Yandex Delivery courier fleet',
+    bento_sub: 'Fast onboarding with no red tape. Deliver whenever it suits you.',
+    bento_t1_b: 'Flexible schedule',
+    bento_t1_s: 'Work whenever convenient for you',
+    bento_t2_b: '+500₽ bonus',
+    bento_t2_s: 'For every friend you refer',
+    s1_title: 'Registration',
+    s1_desc: 'Enter your contact details to register as a courier or driver.',
+    s1_phone: 'Phone number *',
+    s1_email: 'Email address *',
+    s1_referral: 'Referral (friend full name for 500₽ bonus)',
+    s1_consent_all: 'I accept the <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Privacy Policy</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Personal Data Consent</a>, and <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Electronic Signature Agreement</a>, and confirm sufficient Russian language proficiency for work.',
+    s2_title: 'Your citizenship',
+    s2_desc: 'Required documents and onboarding format depend on your country.',
+    s2_k: 'Country of citizenship',
+    s2_placeholder: 'Select country...',
+    s3_title: 'Onboarding type',
+    s3_desc: 'Choose how you plan to partner with the fleet.',
+    reg_smz: 'Self-employed via fleet (PSMZ)',
+    reg_smz_sub: 'For RF & EAEU citizens via Moy Nalog',
+    reg_rvp: 'RVP / Residence Permit (VNJ)',
+    reg_rvp_sub: 'Temporary residence permit or permanent residence permit',
+    reg_visa: 'VISA (Full-time student)',
+    reg_visa_sub: 'Student visa and full-time enrollment certificate',
+    s4_title: 'Where you work',
+    s4_desc: 'Select the city where you plan to deliver orders.',
+    office_tag: 'Office',
+    s4_k: 'Work region',
+    s4_placeholder: 'Select city from list...',
+    custom_city: 'Your city name *',
+    off_title: 'Choose a convenient time for an office visit',
+    off_sub: 'Optional — book now or coordinate a time with dispatch later.',
+    off_date: 'Visit date',
+    off_time: 'Preferred time (12:00 – 20:00)',
+    s5_title: 'Delivery method',
+    s5_desc: 'Choose your primary way of delivering orders.',
+    s5_auto: 'Car courier',
+    s5_auto_sub: 'Vehicle details and driver license required',
+    s5_foot: 'Walking courier',
+    s5_bike: 'Bicycle courier',
+    s5_moto: 'Moped / scooter courier',
+    auto_sec: 'Vehicle and driver license details',
+    auto_brand: 'Make *',
+    auto_model: 'Model *',
+    auto_color: 'Color *',
+    auto_year: 'Year *',
+    auto_plate: 'License plate *',
+    auto_lic: 'Driver license series & number *',
+    s6_title: 'Your details',
+    s6_desc: 'We will match these with your uploaded documents.',
+    s6_pnum: 'Passport / ID number *',
+    s6_lname: 'Last name *',
+    s6_fname: 'First name *',
+    s6_mname: 'Middle name (if any)',
+    s6_card: 'Bank card number (16 digits) *',
+    s7_title: 'Upload photos',
+    s7_desc: 'Upload clear photos of required documents for verification.',
+    photo_tip: 'Tap a thumbnail to view the photo full size.',
+    photo_guide: '? Photo guide',
+    guide_title: 'How to take a clear photo',
+    g1: '📐 <b>All corners visible:</b> make sure no edges are cropped.',
+    g2: '💡 <b>No glare or flash:</b> shoot in good light so text is easy to read.',
+    g3: '🖐️ <b>No fingers in frame:</b> keep photos, stamps, and numbers uncovered.',
+    succ_title: 'Application sent!',
+    succ_desc: 'Your documents have been received by <strong>You can go</strong> dispatch. We will verify your details and contact you within 10–15 minutes.',
+    pass_name: 'Candidate',
+    pass_city: 'Region',
+    pass_role: 'Format',
+    pass_docs: 'Photos uploaded',
+    pass_check_t: 'What to prepare:',
+    pass_check_b: '• Originals of uploaded documents (passport, registration/visa/permit if any)<br>• Phone with messenger access and Moy Nalog (for RF & EAEU)<br>• For car couriers — vehicle registration (STS) and driver license',
+    succ_tg: '✈️ Message dispatch on Telegram',
+    modal_title: 'You can go Support',
+    modal_desc: 'Choose how to contact dispatch:',
+    modal_call: '📞 Call fleet: +7 (909) 003-94-53',
+    modal_close: 'Close'
+  },
+  ar: {
+    brand_sub: 'أسطول التوصيل',
+    support: 'الدعم',
+    step_word: 'الخطوة',
+    of_word: 'من',
+    btn_next: 'التالي',
+    btn_submit: 'إرسال الطلب',
+    sending_text: 'جاري إرسال الطلب والمستندات...',
+    bento_tag: 'شريك ياندكس للتوصيل',
+    bento_title: 'You can go — أسطول توصيل ياندكس',
+    bento_sub: 'بدء سريع دون تعقيدات. ابدأ العمل في الوقت الذي يناسبك.',
+    bento_t1_b: 'جدول مرن',
+    bento_t1_s: 'اعمل في أي وقت يناسبك',
+    bento_t2_b: 'مكافأة +500₽',
+    bento_t2_s: 'لكل صديق تدعوه للانضمام',
+    s1_title: 'التسجيل',
+    s1_desc: 'أدخل بيانات التواصل لتسجيل السائق أو المندوب.',
+    s1_phone: 'رقم الهاتف *',
+    s1_email: 'البريد الإلكتروني *',
+    s1_referral: 'من دعاك؟ (الاسم الكامل للصديق لمكافأة 500₽)',
+    s1_consent_all: 'أوافق على <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">سياسة معالجة البيانات الشخصية</a>، <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">الموافقة على معالجة البيانات</a>، و<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">اتفاقية التوقيع الإلكتروني</a>، وأؤكد إلمامي باللغة الروسية بالقدر الكافي للعمل.',
+    s2_title: 'الجنسية',
+    s2_desc: 'تعتمد المستندات المطلوبة ونوع التسجيل على بلدك.',
+    s2_k: 'دولة الجنسية',
+    s2_placeholder: 'اختر الدولة...',
+    s3_title: 'نوع التسجيل',
+    s3_desc: 'اختر صيغة التعاون المناسبة مع الأسطول.',
+    reg_smz: 'عمل حر عبر الأسطول (PSMZ)',
+    reg_smz_sub: 'لمواطني روسيا والاتحاد الاقتصادي الأوراسي عبر تطبيق الضرائب',
+    reg_rvp: 'إقامة مؤقتة / دائمة (RVP / VNJ)',
+    reg_rvp_sub: 'تصريح إقامة مؤقتة أو تصريح إقامة دائمة',
+    reg_visa: 'تأشيرة (دراسة بدوام كامل)',
+    reg_visa_sub: 'تأشيرة طالب وشهادة دراسة نظامية',
+    s4_title: 'مكان العمل',
+    s4_desc: 'اختر المدينة التي تخطط للتوصيل فيها.',
+    office_tag: 'مكتب',
+    s4_k: 'منطقة العمل',
+    s4_placeholder: 'اختر المدينة من القائمة...',
+    custom_city: 'اسم مدينتك *',
+    off_title: 'اختر وقتاً مناسباً لزيارة المكتب',
+    off_sub: 'اختياري — يمكنك الحجز الآن أو التنسيق مع المنسق لاحقاً.',
+    off_date: 'تاريخ الزيارة',
+    off_time: 'الوقت المناسب (12:00 – 20:00)',
+    s5_title: 'طريقة التوصيل',
+    s5_desc: 'اختر وسيلة التوصيل الأساسية.',
+    s5_auto: 'مندوب بسيارة',
+    s5_auto_sub: 'مطلوب بيانات السيارة ورخصة القيادة',
+    s5_foot: 'مندوب راجل',
+    s5_bike: 'مندوب بدراجة هوائية',
+    s5_moto: 'مندوب بدراجة نارية',
+    auto_sec: 'بيانات السيارة ورخصة القيادة',
+    auto_brand: 'الماركة *',
+    auto_model: 'الموديل *',
+    auto_color: 'اللون *',
+    auto_year: 'سنة الصنع *',
+    auto_plate: 'رقم اللوحة *',
+    auto_lic: 'سلسلة ورقم رخصة القيادة *',
+    s6_title: 'بياناتك',
+    s6_desc: 'سنطابقها مع المستندات المرفقة.',
+    s6_pnum: 'رقم جواز السفر / الهوية *',
+    s6_lname: 'اسم العائلة *',
+    s6_fname: 'الاسم الأول *',
+    s6_mname: 'الاسم الأوسط (إن وجد)',
+    s6_card: 'رقم البطاقة البنكية (16 رقماً) *',
+    s7_title: 'ارفع الصور',
+    s7_desc: 'ارفع صوراً واضحة للمستندات المطلوبة للتحقق.',
+    photo_tip: 'اضغط على الصورة المصغرة لعرضها بالحجم الكامل.',
+    photo_guide: '? دليل الصور',
+    guide_title: 'كيفية التقاط صورة واضحة',
+    g1: '📐 <b>جميع الزوايا ظاهرة:</b> تأكد من عدم اقتصاص الحواف.',
+    g2: '💡 <b>بدون انعكاس أو فلاش:</b> صوّر في إضاءة جيدة لقراءة النص بوضوح.',
+    g3: '🖐️ <b>بدون أصابع في الإطار:</b> لا تغطِّ الصور أو الأختام أو الأرقام.',
+    succ_title: 'تم إرسال الطلب!',
+    succ_desc: 'وصلت مستنداتك إلى مكتب تنسيق <strong>You can go</strong>. سنتحقق من البيانات ونتواصل معك خلال 10–15 دقيقة.',
+    pass_name: 'المتقدم',
+    pass_city: 'المنطقة',
+    pass_role: 'الصيغة',
+    pass_docs: 'الصور المرفوعة',
+    pass_check_t: 'ما يجب تجهيزه:',
+    pass_check_b: '• أصول المستندات المرفوعة (الجواز، التسجيل/التأشيرة/الإقامة إن وجدت)<br>• هاتف متصل بالتطبيقات والمنصات المطلوبة<br>• لمندوبي السيارات — رخصة المركبة ورخصة القيادة',
+    succ_tg: '✈️ مراسلة المنسق على Telegram',
+    modal_title: 'دعم You can go',
+    modal_desc: 'اختر طريقة التواصل المناسبة مع المنسق:',
+    modal_call: '📞 الاتصال بالأسطول: +7 (909) 003-94-53',
+    modal_close: 'إغلاق'
+  },
+  fr: {
+    brand_sub: 'Flotte de livraison',
+    support: 'Contact',
+    step_word: 'Étape',
+    of_word: 'sur',
+    btn_next: 'Suivant',
+    btn_submit: 'Envoyer la candidature',
+    sending_text: 'Envoi de votre candidature et des documents...',
+    bento_tag: 'Partenaire Yandex Delivery',
+    bento_title: 'You can go — flotte livreurs Yandex Delivery',
+    bento_sub: 'Démarrage rapide sans paperasse. Livrez selon vos disponibilités.',
+    bento_t1_b: 'Horaires libres',
+    bento_t1_s: 'Travaillez quand cela vous convient',
+    bento_t2_b: 'Bonus +500₽',
+    bento_t2_s: 'Pour chaque ami parrainé',
+    s1_title: 'Inscription',
+    s1_desc: 'Saisissez vos coordonnées pour vous inscrire comme livreur ou chauffeur.',
+    s1_phone: 'Numéro de téléphone *',
+    s1_email: 'Adresse e-mail *',
+    s1_referral: 'Parrain (nom complet de l’ami pour le bonus 500₽)',
+    s1_consent_all: 'J’accepte la <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Politique de confidentialité</a>, le <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Consentement aux données personnelles</a> et l’<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Accord de signature électronique</a>, et je confirme maîtriser suffisamment le russe pour travailler.',
+    s2_title: 'Votre citoyenneté',
+    s2_desc: 'Les documents requis et le format d’inscription dépendent de votre pays.',
+    s2_k: 'Pays de citoyenneté',
+    s2_placeholder: 'Choisir un pays...',
+    s3_title: 'Type d’inscription',
+    s3_desc: 'Choisissez le format de collaboration qui vous convient.',
+    reg_smz: 'Auto-entrepreneur via flotte (PSMZ)',
+    reg_smz_sub: 'Pour citoyens de Russie et de l’UEE via Mon Impôt',
+    reg_rvp: 'RVP / Titre de séjour (VNJ)',
+    reg_rvp_sub: 'Titre de séjour temporaire ou permanent',
+    reg_visa: 'VISA (Études à temps plein)',
+    reg_visa_sub: 'Visa étudiant et attestation de scolarité à temps plein',
+    s4_title: 'Lieu de livraison',
+    s4_desc: 'Choisissez la ville où vous souhaitez livrer.',
+    office_tag: 'Agence',
+    s4_k: 'Zone de travail',
+    s4_placeholder: 'Choisir une ville dans la liste...',
+    custom_city: 'Nom de votre ville *',
+    off_title: 'Choisissez un créneau pour venir à l’agence',
+    off_sub: 'Facultatif — réservez maintenant ou convenez d’un horaire plus tard.',
+    off_date: 'Date de visite',
+    off_time: 'Horaire souhaité (12:00 – 20:00)',
+    s5_title: 'Mode de livraison',
+    s5_desc: 'Choisissez votre moyen principal de livraison.',
+    s5_auto: 'Livreur en voiture',
+    s5_auto_sub: 'Informations véhicule et permis requis',
+    s5_foot: 'Livreur à pied',
+    s5_bike: 'Livreur à vélo',
+    s5_moto: 'Livreur en scooter / moto',
+    auto_sec: 'Informations véhicule et permis de conduire',
+    auto_brand: 'Marque *',
+    auto_model: 'Modèle *',
+    auto_color: 'Couleur *',
+    auto_year: 'Année *',
+    auto_plate: 'Immatriculation *',
+    auto_lic: 'Série et numéro du permis *',
+    s6_title: 'Vos informations',
+    s6_desc: 'Nous les vérifierons avec vos documents joints.',
+    s6_pnum: 'Numéro de passeport / pièce d’identité *',
+    s6_lname: 'Nom *',
+    s6_fname: 'Prénom *',
+    s6_mname: 'Deuxième prénom / patronyme (si applicable)',
+    s6_card: 'Numéro de carte bancaire (16 chiffres) *',
+    s7_title: 'Téléverser les photos',
+    s7_desc: 'Ajoutez des photos lisibles des documents obligatoires.',
+    photo_tip: 'Touchez une miniature pour agrandir la photo.',
+    photo_guide: '? Guide photo',
+    guide_title: 'Comment prendre une photo nette',
+    g1: '📐 <b>Tous les coins visibles :</b> aucun bord ne doit être coupé.',
+    g2: '💡 <b>Sans reflets ni flash :</b> photographiez dans un endroit bien éclairé.',
+    g3: '🖐️ <b>Sans doigts dans le cadre :</b> ne cachez ni photos, ni tampons, ni numéros.',
+    succ_title: 'Candidature envoyée !',
+    succ_desc: 'Vos documents sont arrivés chez <strong>You can go</strong>. Nous vérifierons vos informations et vous contacterons sous 10 à 15 minutes.',
+    pass_name: 'Candidat',
+    pass_city: 'Région',
+    pass_role: 'Format',
+    pass_docs: 'Photos envoyées',
+    pass_check_t: 'À préparer :',
+    pass_check_b: '• Originaux des documents envoyés (passeport, enregistrement/visa/titre de séjour)<br>• Téléphone avec messagerie et application fiscale (Russie / UEE)<br>• Pour livreurs en voiture — carte grise et permis de conduire',
+    succ_tg: '✈️ Contacter sur Telegram',
+    modal_title: 'Support You can go',
+    modal_desc: 'Choisissez un moyen de contact :',
+    modal_call: '📞 Appeler : +7 (909) 003-94-53',
+    modal_close: 'Fermer'
+  }
+};
+
+function t(key) {
+  var dict = I18N[currentLang] || I18N.ru;
+  if (dict[key] !== undefined) return dict[key];
+  return I18N.ru[key] !== undefined ? I18N.ru[key] : key;
+}
+
+function applyTranslations() {
+  var isRtl = currentLang === 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  document.body.dir = isRtl ? 'rtl' : 'ltr';
+
+  var langMeta = LANGUAGES.find(function (l) { return l.code === currentLang; }) || LANGUAGES[0];
+  document.getElementById('langToggle').textContent = langMeta.short + ' ▾';
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var key = el.getAttribute('data-i18n');
+    var val = t(key);
+    if (val.indexOf('<') !== -1) el.innerHTML = val;
+    else el.textContent = val;
+  });
+
+  handleContactTypeChange();
+  updateCitizenshipUI();
+  if (formData.city) {
+    document.getElementById('cityDisplay').textContent = formData.city === 'Другой город' ? t('custom_city').replace(' *', '') : formData.city;
+  }
+}
+
+function openLanguageSheet() {
+  activeSheetType = 'language';
+  var search = document.getElementById('sheetSearch');
+  search.value = '';
+  search.placeholder = 'Поиск языка / Search...';
+  document.getElementById('sheetTitle').textContent = 'Язык / Language';
+  renderSheetOptions();
+  document.getElementById('pickerSheet').style.display = 'flex';
+  setTimeout(function () { try { search.focus(); } catch (e) {} }, 60);
+}
+
+function setLanguage(code) {
+  currentLang = I18N[code] ? code : 'ru';
+  try { localStorage.setItem('ycg_lang', currentLang); } catch (e) {}
+  applyTranslations();
+  updateUI();
+  closePickerSheet();
+}
 
 var EAES = ['Россия', 'Беларусь', 'Казахстан', 'Кыргызстан', 'Армения'];
 var RVP = ['Азербайджан', 'Таджикистан', 'Узбекистан', 'Молдавия', 'Абхазия', 'Южная Осетия'];
@@ -622,13 +1240,48 @@ var CITY_LIST = [
   'Казань', 'Челябинск', 'Тюмень', 'Пермь', 'Уфа', 'Другой город'
 ];
 
+var CAR_MODELS_BY_BRAND = {
+  'Lada': ['Granta', 'Vesta', 'Largus', 'Priora', 'Kalina', '2114', 'Niva'],
+  'Kia': ['Rio', 'Ceed', 'Cerato', 'K5', 'Soul', 'Optima', 'Spectra', 'Picanto'],
+  'Hyundai': ['Solaris', 'Elantra', 'Sonata', 'Getz', 'Accent', 'Creta', 'i30'],
+  'Renault': ['Logan', 'Sandero', 'Duster', 'Kangoo', 'Megane', 'Fluence', 'Arkana'],
+  'Volkswagen': ['Polo', 'Jetta', 'Passat', 'Golf', 'Tiguan', 'Caddy'],
+  'Skoda': ['Rapid', 'Octavia', 'Fabia', 'Superb', 'Karoq'],
+  'Toyota': ['Corolla', 'Camry', 'Yaris', 'Vitz', 'Prius', 'RAV4'],
+  'Nissan': ['Almera', 'Note', 'Tiida', 'Qashqai', 'Juke', 'March'],
+  'Chevrolet': ['Lacetti', 'Aveo', 'Cobalt', 'Cruze', 'Spark', 'Lanos'],
+  'Ford': ['Focus', 'Fiesta', 'Fusion', 'Mondeo', 'Transit'],
+  'Chery': ['Arrizo 8', 'Tiggo 4 Pro', 'Tiggo 7 Pro', 'Bonus', 'Amulet'],
+  'Geely': ['Emgrand', 'Coolray', 'Atlas', 'Preface'],
+  'Haval': ['Jolion', 'M6', 'F7'],
+  'Changan': ['Alsvin', 'Eado Plus', 'CS35 Plus'],
+  'Belgee': ['X50', 'S50'],
+  'Daewoo': ['Matiz', 'Nexia', 'Gentra'],
+  'Ravon': ['R2', 'R3', 'R4'],
+  'Opel': ['Astra', 'Corsa', 'Zafira'],
+  'Peugeot': ['Partner', '308', '408'],
+  'Citroen': ['Berlingo', 'C4', 'C3'],
+  'Mazda': ['3', '6', 'Demio'],
+  'Mitsubishi': ['Lancer', 'Colt', 'Outlander'],
+  'Honda': ['Fit', 'Civic', 'Accord']
+};
+
+var POPULAR_BRANDS = Object.keys(CAR_MODELS_BY_BRAND);
+var POPULAR_COLORS = ['Белый', 'Чёрный', 'Серый', 'Серебристый', 'Синий', 'Красный', 'Зелёный', 'Коричневый', 'Бежевый', 'Жёлтый'];
+
+var currentStep = 1;
+var totalSteps = 7;
+var activeSheetType = null;
+var autoAdvanceTimer = null;
 var thumbs = {};
 
 var formData = {
   phone: '', email: '', extraContact: '', referral: '',
   citizenship: '', regOption: '',
   city: '', customCity: '', office: '', officeDate: '', officeTime: '',
-  specialization: '', carInfo: '', driverLicenseNum: '',
+  specialization: '',
+  carBrand: '', carModel: '', carColor: '', carYear: '', carPlate: '',
+  carInfo: '', driverLicenseNum: '',
   passportNumber: '', fio: '', cardNumber: '', files: []
 };
 
@@ -702,7 +1355,7 @@ function updateCitizenshipUI() {
   var hintS = document.getElementById('citizenshipHintText');
 
   if (!formData.citizenship) {
-    disp.textContent = currentLang === 'ru' ? 'Выбрать страну...' : 'Choose country...';
+    disp.textContent = t('s2_placeholder');
     hintBox.style.display = 'none';
     return;
   }
@@ -710,15 +1363,15 @@ function updateCitizenshipUI() {
   disp.textContent = formData.citizenship;
   hintBox.style.display = 'block';
   if (EAES.indexOf(formData.citizenship) !== -1) {
-    hintT.textContent = currentLang === 'ru' ? '⚡ Онлайн-оформление (ПСМЗ)' : '⚡ Online onboarding (SMZ)';
+    hintT.textContent = currentLang === 'ru' ? '⚡ Онлайн-оформление (ПСМЗ)' : '⚡ Online / PSMZ';
     hintS.textContent = currentLang === 'ru'
       ? 'Для граждан РФ и ЕАЭС визит в офис не требуется — подключение проходит дистанционно.'
-      : 'No office visit required for RF & EAEU citizens — onboarding is 100% online.';
+      : 'No office visit required for RF & EAEU citizens — remote onboarding available.';
   } else {
-    hintT.textContent = currentLang === 'ru' ? '🏢 Доступна запись в офис' : '🏢 Office visit booking available';
+    hintT.textContent = currentLang === 'ru' ? '🏢 Доступна запись в офис' : '🏢 Office visit available';
     hintS.textContent = currentLang === 'ru'
       ? 'В Екатеринбурге, Краснодаре и Москве на шаге выбора города можно выбрать удобное время визита в офис.'
-      : 'In Yekaterinburg, Krasnodar and Moscow you can book an office visit on the city step.';
+      : 'In Yekaterinburg, Krasnodar and Moscow you can select an office visit slot on the city step.';
   }
 }
 
@@ -770,7 +1423,7 @@ function updateOfficeSummary() {
   var badge = document.getElementById('officeSummaryBadge');
   if (formData.office && dateVal && formData.officeTime) {
     badge.style.display = 'block';
-    badge.innerHTML = '✓ Запись в офис: <b>' + formData.office + '</b><br>' + formatDateRu(dateVal) + ' в <b>' + formData.officeTime + '</b>';
+    badge.innerHTML = '✓ ' + formData.office + ' — ' + formatDateRu(dateVal) + ' (' + formData.officeTime + ')';
   } else {
     badge.style.display = 'none';
     badge.innerHTML = '';
@@ -779,7 +1432,7 @@ function updateOfficeSummary() {
 
 function pickCity(city) {
   formData.city = city;
-  document.getElementById('cityDisplay').textContent = city === 'Другой город' ? 'Города нет в списке' : city;
+  document.getElementById('cityDisplay').textContent = city === 'Другой город' ? t('custom_city').replace(' *', '') : city;
 
   document.querySelectorAll('#officeCitiesGrid .city-chip').forEach(function (chip) {
     chip.classList.toggle('selected', chip.getAttribute('data-city') === city);
@@ -813,9 +1466,10 @@ function openPickerSheet(type) {
   activeSheetType = type;
   var search = document.getElementById('sheetSearch');
   search.value = '';
+  search.placeholder = 'Поиск...';
   document.getElementById('sheetTitle').textContent = type === 'citizenship'
-    ? (currentLang === 'ru' ? 'Выберите гражданство' : 'Select citizenship')
-    : (currentLang === 'ru' ? 'Выберите регион работы' : 'Select working region');
+    ? t('s2_k')
+    : t('s4_k');
   renderSheetOptions();
   document.getElementById('pickerSheet').style.display = 'flex';
   setTimeout(function () { try { search.focus(); } catch (e) {} }, 60);
@@ -829,6 +1483,20 @@ function renderSheetOptions() {
   var q = document.getElementById('sheetSearch').value.trim().toLowerCase();
   var list = document.getElementById('sheetList');
   list.innerHTML = '';
+
+  if (activeSheetType === 'language') {
+    LANGUAGES.forEach(function (lang) {
+      var hay = (lang.native + ' ' + lang.sub + ' ' + lang.code).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sheet-option' + (currentLang === lang.code ? ' active' : '');
+      btn.innerHTML = '<span>' + lang.native + ' <small style="color:var(--text-muted);font-weight:500">(' + lang.sub + ')</small></span>' + (currentLang === lang.code ? '<span>✓</span>' : '');
+      btn.onclick = function () { setLanguage(lang.code); };
+      list.appendChild(btn);
+    });
+    return;
+  }
 
   if (activeSheetType === 'citizenship') {
     CITIZENSHIP_GROUPS.forEach(function (grp) {
@@ -857,12 +1525,12 @@ function renderSheetOptions() {
     });
   } else if (activeSheetType === 'city') {
     CITY_LIST.forEach(function (c) {
-      var label = c === 'Другой город' ? 'Города нет в списке' : c;
-      if (q && label.toLowerCase().indexOf(q) === -1) return;
+      var label = c === 'Другой город' ? t('custom_city').replace(' *', '') : c;
+      if (q && label.toLowerCase().indexOf(q) === -1 && c.toLowerCase().indexOf(q) === -1) return;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sheet-option' + (formData.city === c ? ' active' : '');
-      var badge = (isNonResidentRequiringOffice() && OFFICE_BY_CITY[c]) ? ' • есть офис' : '';
+      var badge = (isNonResidentRequiringOffice() && OFFICE_BY_CITY[c]) ? ' • ' + t('office_tag') : '';
       btn.innerHTML = '<span>' + label + '<small style="color:var(--text-muted);font-weight:500">' + badge + '</small></span>' + (formData.city === c ? '<span>✓</span>' : '');
       btn.onclick = function () {
         pickCity(c);
@@ -872,6 +1540,72 @@ function renderSheetOptions() {
     });
   }
 }
+
+/* ---------- Автоподсказки для авто (Шаг 5) ---------- */
+function closeAllDropdowns() {
+  document.querySelectorAll('.ac-dropdown').forEach(function (d) { d.classList.remove('open'); });
+}
+
+function setupAutocomplete(inputId, listId, getItems, onSelect) {
+  var input = document.getElementById(inputId);
+  var list = document.getElementById(listId);
+  if (!input || !list) return;
+
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    var items = getItems().filter(function (item) {
+      return !q || item.toLowerCase().indexOf(q) !== -1;
+    });
+    list.innerHTML = '';
+    if (!items.length) {
+      list.classList.remove('open');
+      return;
+    }
+    items.forEach(function (item) {
+      var div = document.createElement('div');
+      div.className = 'ac-item';
+      div.textContent = item;
+      div.onmousedown = function (e) {
+        e.preventDefault();
+        input.value = item;
+        input.classList.remove('input-error');
+        list.classList.remove('open');
+        if (onSelect) onSelect(item);
+      };
+      list.appendChild(div);
+    });
+    list.classList.add('open');
+  }
+
+  input.addEventListener('focus', render);
+  input.addEventListener('input', render);
+  input.addEventListener('blur', function () {
+    setTimeout(function () { list.classList.remove('open'); }, 150);
+  });
+}
+
+function initCarAutocompletes() {
+  setupAutocomplete('carBrand', 'carBrandList', function () {
+    return POPULAR_BRANDS;
+  }, function () {
+    var modelEl = document.getElementById('carModel');
+    if (modelEl) modelEl.focus();
+  });
+
+  setupAutocomplete('carModel', 'carModelList', function () {
+    var typed = document.getElementById('carBrand').value.trim().toLowerCase();
+    var matchedKey = POPULAR_BRANDS.find(function (b) { return b.toLowerCase() === typed; });
+    return matchedKey ? CAR_MODELS_BY_BRAND[matchedKey] : [];
+  });
+
+  setupAutocomplete('carColor', 'carColorList', function () {
+    return POPULAR_COLORS;
+  });
+}
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.float-group')) closeAllDropdowns();
+});
 
 /* ---------- Специализация (Шаг 5) ---------- */
 function selectSpec(val, autoAdvance) {
@@ -889,6 +1623,17 @@ function selectSpec(val, autoAdvance) {
     }, 220);
   }
 }
+
+['carBrand', 'carModel', 'carColor', 'carYear', 'carPlate', 'driverLicenseNum'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.addEventListener('input', function () {
+      if (id === 'carYear') this.value = this.value.replace(/\D/g, '').substring(0, 4);
+      if (id === 'carPlate') this.value = this.value.toUpperCase();
+      this.classList.remove('input-error');
+    });
+  }
+});
 
 /* ---------- Маски ввода ---------- */
 var phoneInput = document.getElementById('inputPhone');
@@ -924,9 +1669,9 @@ document.getElementById('inputEmail').addEventListener('input', function () { th
 function handleContactTypeChange() {
   var type = document.getElementById('contactType').value;
   var lbl = document.getElementById('extraContactLabel');
-  if (type === 'Telegram') lbl.textContent = 'Ник в Telegram (@username) *';
-  else if (type === 'ВКонтакте') lbl.textContent = 'Ссылка или ник ВКонтакте *';
-  else lbl.textContent = 'Контакт в MAX *';
+  if (type === 'Telegram') lbl.textContent = 'Telegram (@username) *';
+  else if (type === 'ВКонтакте') lbl.textContent = 'VK *';
+  else lbl.textContent = 'MAX *';
   document.getElementById('inputExtraContact').classList.remove('input-error');
 }
 
@@ -1004,10 +1749,10 @@ function renderDocumentSlots() {
       '<div class="doc-main"><img class="doc-thumb" alt="Фото: ' + doc.title + '">' +
       '<div><div class="doc-name">' + doc.title + '</div>' +
       '<div class="doc-sub">' + doc.sub + '</div>' +
-      '<div class="uploaded-badge">✓ Загружено</div></div></div>' +
+      '<div class="uploaded-badge">✓</div></div></div>' +
       '<div class="doc-actions">' +
-        '<label class="btn-file-upload">📷 Снять<input type="file" accept="image/*" capture="environment"></label>' +
-        '<label class="btn-file-upload btn-secondary">Галерея<input type="file" accept="image/*"></label>' +
+        '<label class="btn-file-upload">📷<input type="file" accept="image/*" capture="environment"></label>' +
+        '<label class="btn-file-upload btn-secondary">🖼<input type="file" accept="image/*"></label>' +
       '</div>';
     if (thumbs[doc.id]) {
       div.className += ' has-thumb';
@@ -1116,7 +1861,11 @@ function restoreStateFromStorage() {
       updateOfficeSummary();
     }
     if (formData.specialization) selectSpec(formData.specialization, false);
-    if (formData.carInfo) document.getElementById('carInfo').value = formData.carInfo;
+    if (formData.carBrand) document.getElementById('carBrand').value = formData.carBrand;
+    if (formData.carModel) document.getElementById('carModel').value = formData.carModel;
+    if (formData.carColor) document.getElementById('carColor').value = formData.carColor;
+    if (formData.carYear) document.getElementById('carYear').value = formData.carYear;
+    if (formData.carPlate) document.getElementById('carPlate').value = formData.carPlate;
     if (formData.driverLicenseNum) document.getElementById('driverLicenseNum').value = formData.driverLicenseNum;
     if (formData.passportNumber) document.getElementById('passportNum').value = formData.passportNumber;
     if (formData.fio) {
@@ -1130,12 +1879,13 @@ function restoreStateFromStorage() {
 
 function updateUI() {
   clearError();
+  closeAllDropdowns();
   document.querySelectorAll('.step-section').forEach(function (s) { s.classList.remove('active'); });
   var cur = document.querySelector('.step-section[data-step="' + currentStep + '"]');
   if (cur) cur.classList.add('active');
 
   var pct = Math.round((currentStep / totalSteps) * 100);
-  document.getElementById('stepCounter').textContent = (currentLang === 'ru' ? 'Шаг ' : 'Step ') + currentStep + (currentLang === 'ru' ? ' из ' : ' of ') + totalSteps;
+  document.getElementById('stepCounter').textContent = t('step_word') + ' ' + currentStep + ' ' + t('of_word') + ' ' + totalSteps;
   document.getElementById('stepPercent').textContent = pct + '%';
 
   var segs = document.querySelectorAll('#segmentsBar .seg');
@@ -1145,9 +1895,7 @@ function updateUI() {
   });
 
   document.getElementById('btnBack').style.display = currentStep > 1 ? 'flex' : 'none';
-  document.getElementById('btnNext').textContent = currentStep === totalSteps
-    ? (currentLang === 'ru' ? 'Завершить регистрацию' : 'Submit Application')
-    : (currentLang === 'ru' ? 'Далее' : 'Next');
+  document.getElementById('btnNext').textContent = currentStep === totalSteps ? t('btn_submit') : t('btn_next');
 
   if (currentStep === 7) renderDocumentSlots();
   saveStateToStorage();
@@ -1219,12 +1967,34 @@ function nextStep() {
   else if (currentStep === 5) {
     if (!formData.specialization) return fail(null, 'Выберите, кем вы работаете.');
     if (formData.specialization === 'Автокурьер') {
-      var carEl = document.getElementById('carInfo'), licEl = document.getElementById('driverLicenseNum');
-      if (!carEl.value.trim()) return fail(carEl, 'Укажите марку, модель и госномер авто.');
+      var brandEl = document.getElementById('carBrand');
+      var modelEl = document.getElementById('carModel');
+      var colorEl = document.getElementById('carColor');
+      var yearEl = document.getElementById('carYear');
+      var plateEl = document.getElementById('carPlate');
+      var licEl = document.getElementById('driverLicenseNum');
+
+      if (!brandEl.value.trim()) return fail(brandEl, 'Укажите марку автомобиля.');
+      if (!modelEl.value.trim()) return fail(modelEl, 'Укажите модель автомобиля.');
+      if (!colorEl.value.trim()) return fail(colorEl, 'Укажите цвет автомобиля.');
+      var yearNum = parseInt(yearEl.value.trim(), 10);
+      if (!yearNum || yearNum < 1980 || yearNum > 2027) return fail(yearEl, 'Укажите корректный год выпуска (4 цифры).');
+      if (!plateEl.value.trim() || plateEl.value.trim().length < 6) return fail(plateEl, 'Укажите корректный госномер автомобиля.');
       if (!licEl.value.trim()) return fail(licEl, 'Укажите серию и номер ВУ.');
-      formData.carInfo = carEl.value.trim();
+
+      formData.carBrand = brandEl.value.trim();
+      formData.carModel = modelEl.value.trim();
+      formData.carColor = colorEl.value.trim();
+      formData.carYear = String(yearNum);
+      formData.carPlate = plateEl.value.trim().toUpperCase();
+      formData.carInfo = formData.carBrand + ' ' + formData.carModel + ', ' + formData.carColor + ', ' + formData.carYear + ' г., ' + formData.carPlate;
       formData.driverLicenseNum = licEl.value.trim();
     } else {
+      formData.carBrand = '';
+      formData.carModel = '';
+      formData.carColor = '';
+      formData.carYear = '';
+      formData.carPlate = '';
       formData.carInfo = '';
       formData.driverLicenseNum = '';
     }
@@ -1275,12 +2045,12 @@ function showSuccess() {
   document.getElementById('passFio').textContent = formData.fio || '—';
   document.getElementById('passCity').textContent = finalCity || '—';
   document.getElementById('passRole').textContent = formData.specialization || formData.regOption || '—';
-  document.getElementById('passDocsCount').textContent = formData.files.length + ' шт.';
+  document.getElementById('passDocsCount').textContent = formData.files.length;
 
   var visitBox = document.getElementById('passVisitBox');
   if (formData.office && formData.officeDate && formData.officeTime) {
     visitBox.style.display = 'block';
-    visitBox.innerHTML = '🏢 <b>Запись в офис подтверждена</b><br>' + formData.office + '<br>🗓 <b>' + formatDateRu(formData.officeDate) + '</b> в <b>' + formData.officeTime + '</b>';
+    visitBox.innerHTML = '🏢 <b>' + formData.office + '</b><br>' + formatDateRu(formData.officeDate) + ' • <b>' + formData.officeTime + '</b>';
   } else {
     visitBox.style.display = 'none';
   }
@@ -1300,10 +2070,11 @@ function submitForm() {
 
   var btn = document.getElementById('btnNext');
   btn.disabled = true;
-  btn.textContent = 'Отправка...';
+  btn.textContent = '...';
   document.getElementById('sendingOverlay').style.display = 'block';
 
   var payload = Object.assign({}, formData, {
+    lang: currentLang,
     city: formData.city === 'Другой город' ? formData.customCity : formData.city,
     officeDate: formatDateRu(formData.officeDate)
   });
@@ -1326,25 +2097,21 @@ function submitForm() {
       clearTimeout(timer);
       document.getElementById('sendingOverlay').style.display = 'none';
       btn.disabled = false;
-      btn.textContent = currentLang === 'ru' ? 'Завершить регистрацию' : 'Submit Application';
+      btn.textContent = currentStep === totalSteps ? t('btn_submit') : t('btn_next');
       showError('Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.');
     });
-}
-
-function toggleLanguage() {
-  currentLang = currentLang === 'ru' ? 'en' : 'ru';
-  document.getElementById('langToggle').textContent = currentLang === 'ru' ? 'RU ▾' : 'EN ▾';
-  updateCitizenshipUI();
-  updateUI();
 }
 
 window.addEventListener('DOMContentLoaded', function () {
   try {
     var savedTheme = localStorage.getItem('ycg_theme');
     if (savedTheme) applyTheme(savedTheme);
+    var savedLang = localStorage.getItem('ycg_lang');
+    if (savedLang && I18N[savedLang]) currentLang = savedLang;
   } catch (e) {}
+  initCarAutocompletes();
   restoreStateFromStorage();
-  handleContactTypeChange();
+  applyTranslations();
   updateUI();
 });
 </script>
