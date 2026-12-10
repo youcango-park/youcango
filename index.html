@@ -633,7 +633,7 @@ html[dir="rtl"] .pass-v{text-align:left}
 </div>
 
 <script>
-var currentLang = 'ru'; // ВОТ ЭТА СТРОКА БЫЛА ПОТЕРЯНА
+var currentLang = 'ru';
 
 var API_URL = 'https://script.google.com/macros/s/AKfycbyqc61ORyGiRYNtSDCsIukohjdbTWOpr1kfProuJ3x3FguEr8QUY_a3OY-99bxcyyTQyA/exec';
 
@@ -731,7 +731,11 @@ var I18N = {
     modal_title: 'Поддержка You can go',
     modal_desc: 'Выберите удобный способ связи с диспетчером:',
     modal_call: '📞 Позвонить в парк: +7 (909) 003-94-53',
-    modal_close: 'Закрыть'
+    modal_close: 'Закрыть',
+    doc_patent: 'Патент на работу',
+    doc_patent_sub: 'Обязательно при работе по патенту',
+    doc_checks: 'Чеки патента',
+    doc_checks_sub: 'За текущий период'
   },
   tg: {
     brand_sub: 'Парки хаткашонӣ',
@@ -817,7 +821,11 @@ var I18N = {
     modal_title: 'Дастгирии You can go',
     modal_desc: 'Роҳи қулайи тамос бо диспетчерро интихоб кунед:',
     modal_call: '📞 Занг задан ба парк: +7 (909) 003-94-53',
-    modal_close: 'Пӯшидан'
+    modal_close: 'Пӯшидан',
+    doc_patent: 'Патенти корӣ',
+    doc_patent_sub: 'Ҳатмӣ ҳангоми кор бо патент',
+    doc_checks: 'Чекҳои патент',
+    doc_checks_sub: 'Барои давраи ҷорӣ'
   },
   uz: {
     brand_sub: 'Kuryerlik parki',
@@ -903,7 +911,11 @@ var I18N = {
     modal_title: 'You can go yordam markazi',
     modal_desc: 'Dispetcher bilan bogʻlanishning qulay usulini tanlang:',
     modal_call: '📞 Parkka qoʻngʻiroq qilish: +7 (909) 003-94-53',
-    modal_close: 'Yopish'
+    modal_close: 'Yopish',
+    doc_patent: 'Ishlash uchun patent',
+    doc_patent_sub: 'Patent bilan ishlaganda majburiy',
+    doc_checks: 'Patent cheklari',
+    doc_checks_sub: 'Joriy davr uchun'
   },
   en: {
     brand_sub: 'Courier Fleet',
@@ -989,7 +1001,11 @@ var I18N = {
     modal_title: 'You can go Support',
     modal_desc: 'Choose how to contact dispatch:',
     modal_call: '📞 Call fleet: +7 (909) 003-94-53',
-    modal_close: 'Close'
+    modal_close: 'Close',
+    doc_patent: 'Work Patent',
+    doc_patent_sub: 'Required if working on a patent',
+    doc_checks: 'Patent receipts',
+    doc_checks_sub: 'For the current period'
   },
   ar: {
     brand_sub: 'أسطول التوصيل',
@@ -1075,7 +1091,11 @@ var I18N = {
     modal_title: 'دعم You can go',
     modal_desc: 'اختر طريقة التواصل المناسبة مع المنسق:',
     modal_call: '📞 الاتصال بالأسطول: +7 (909) 003-94-53',
-    modal_close: 'إغلاق'
+    modal_close: 'إغلاق',
+    doc_patent: 'تصريح العمل (براءة)',
+    doc_patent_sub: 'مطلوب إذا كنت تعمل بتصريح',
+    doc_checks: 'إيصالات الدفع',
+    doc_checks_sub: 'للفترة الحالية'
   },
   fr: {
     brand_sub: 'Flotte de livraison',
@@ -1161,7 +1181,11 @@ var I18N = {
     modal_title: 'Support You can go',
     modal_desc: 'Choisissez un moyen de contact :',
     modal_call: '📞 Appeler : +7 (909) 003-94-53',
-    modal_close: 'Fermer'
+    modal_close: 'Fermer',
+    doc_patent: 'Brevet de travail (Patent)',
+    doc_patent_sub: 'Requis si vous travaillez avec',
+    doc_checks: 'Reçus de paiement',
+    doc_checks_sub: 'Pour la période en cours'
   }
 };
 
@@ -1684,6 +1708,7 @@ function handleContactTypeChange() {
 function getRequiredDocsList() {
   var country = formData.citizenship;
   var isAuto = formData.specialization === 'Автокурьер';
+  var isMoscow = (formData.city === 'Москва и МО');
   var docs = [];
   function d(id, title, sub, required) { docs.push({ id: id, title: title, sub: sub, required: required }); }
   var REQ = currentLang === 'ru' ? 'Обязательно' : (currentLang === 'en' ? 'Required' : 'Обязательно'); 
@@ -1708,6 +1733,13 @@ function getRequiredDocsList() {
     d('reg_card_2', 'Карта регистрации (Стр. 2)', OPT2, false);
     d('inn_doc', 'ИНН', REQ, true);
     d('snils_doc', 'СНИЛС', REQ, true);
+    
+    // Добавление патента ТОЛЬКО для Москвы и МО
+    if (isMoscow) {
+      d('patent_doc', t('doc_patent'), t('doc_patent_sub'), false);
+      d('patent_checks', t('doc_checks'), t('doc_checks_sub'), false);
+    }
+    
     d('study_cert', 'Справка с места учебы', 'Если учитесь', false);
     d('bank', 'Реквизиты карты', 'Для выплат', false);
   } else {
@@ -1722,6 +1754,13 @@ function getRequiredDocsList() {
     d('reg_live_2', 'Регистрация по месту жительства (Стр. 2)', OPT2, false);
     d('inn_doc', 'ИНН', REQ, true);
     d('snils_doc', 'СНИЛС', REQ, true);
+    
+    // Добавление патента ТОЛЬКО для Москвы и МО
+    if (isMoscow) {
+      d('patent_doc', t('doc_patent'), t('doc_patent_sub'), false);
+      d('patent_checks', t('doc_checks'), t('doc_checks_sub'), false);
+    }
+    
     d('bank', 'Реквизиты карты', 'Для выплат', false);
   }
 
