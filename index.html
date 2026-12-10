@@ -22,7 +22,6 @@
   --ok:#12A150;
   --ok-bg:#ECFDF3;
   --bg:#0E1015;
-  --bg-bolt-alpha:0.075;
   --shadow-card:0 8px 24px rgba(15,23,42,.05);
   --shadow-app:0 24px 64px rgba(0,0,0,.45)
 }
@@ -37,8 +36,6 @@ body.dark-theme{
   --card-alt:#1E2330;
   --error-bg:rgba(229,72,77,.15);
   --ok-bg:rgba(18,161,80,.15);
-  --bg:#08090D;
-  --bg-bolt-alpha:0.085;
   --shadow-card:0 10px 28px rgba(0,0,0,.32);
   --shadow-app:0 28px 70px rgba(0,0,0,.7)
 }
@@ -357,7 +354,7 @@ html[dir="rtl"] .pass-v{text-align:left}
       </label>
     </div>
 
-    <!-- ШАГ 2: Гражданство (определяет онлайн vs офис) -->
+    <!-- ШАГ 2: Гражданство -->
     <div class="step-section" data-step="2">
       <h1 class="step-title" data-i18n="s2_title">Ваше гражданство</h1>
       <p class="step-desc" data-i18n="s2_desc">От страны зависят список документов и формат оформления.</p>
@@ -376,7 +373,7 @@ html[dir="rtl"] .pass-v{text-align:left}
       </div>
     </div>
 
-    <!-- ШАГ 3: Вариант оформления (автопереход) -->
+    <!-- ШАГ 3: Вариант оформления -->
     <div class="step-section" data-step="3">
       <h1 class="step-title" data-i18n="s3_title">Вариант оформления</h1>
       <p class="step-desc" data-i18n="s3_desc">Выберите подходящий формат сотрудничества с парком.</p>
@@ -406,7 +403,7 @@ html[dir="rtl"] .pass-v{text-align:left}
       </div>
     </div>
 
-    <!-- ШАГ 4: Регион работы и запись в офис (только для РВП/ВНЖ и ВИЗА) -->
+    <!-- ШАГ 4: Регион работы -->
     <div class="step-section" data-step="4">
       <h1 class="step-title" data-i18n="s4_title">Где вы работаете</h1>
       <p class="step-desc" data-i18n="s4_desc">Выберите город, в котором планируете доставлять заказы.</p>
@@ -436,7 +433,7 @@ html[dir="rtl"] .pass-v{text-align:left}
         <label class="float-label" for="inputCustomCity" data-i18n="custom_city">Название вашего города *</label>
       </div>
 
-      <!-- БЛОК ОФИСА (только для РВП/ВНЖ и ВИЗА в городах с офисом) -->
+      <!-- БЛОК ОФИСА -->
       <div class="office-card" id="officeBookingBlock" style="display:none">
         <div class="office-head" data-i18n="off_title">Выберите удобное время для посещения офиса</div>
         <div class="office-sub" data-i18n="off_sub">Необязательно — можно записаться сразу или согласовать время с диспетчером позже.</div>
@@ -453,7 +450,7 @@ html[dir="rtl"] .pass-v{text-align:left}
       </div>
     </div>
 
-    <!-- ШАГ 5: Специализация (автопереход для не-авто) -->
+    <!-- ШАГ 5: Специализация -->
     <div class="step-section" data-step="5">
       <h1 class="step-title" data-i18n="s5_title">Кем вы работаете</h1>
       <p class="step-desc" data-i18n="s5_desc">Выберите основной способ доставки заказов.</p>
@@ -636,6 +633,8 @@ html[dir="rtl"] .pass-v{text-align:left}
 </div>
 
 <script>
+var currentLang = 'ru'; // ВОТ ЭТА СТРОКА БЫЛА ПОТЕРЯНА
+
 var API_URL = 'https://script.google.com/macros/s/AKfycbyqc61ORyGiRYNtSDCsIukohjdbTWOpr1kfProuJ3x3FguEr8QUY_a3OY-99bxcyyTQyA/exec';
 
 var LANGUAGES = [
@@ -1466,10 +1465,16 @@ function openPickerSheet(type) {
   activeSheetType = type;
   var search = document.getElementById('sheetSearch');
   search.value = '';
-  search.placeholder = 'Поиск...';
-  document.getElementById('sheetTitle').textContent = type === 'citizenship'
-    ? t('s2_k')
-    : t('s4_k');
+  search.placeholder = 'Поиск... / Search...';
+  
+  if (type === 'language') {
+    document.getElementById('sheetTitle').textContent = 'Язык / Language';
+  } else if (type === 'citizenship') {
+    document.getElementById('sheetTitle').textContent = t('s2_k');
+  } else {
+    document.getElementById('sheetTitle').textContent = t('s4_k');
+  }
+  
   renderSheetOptions();
   document.getElementById('pickerSheet').style.display = 'flex';
   setTimeout(function () { try { search.focus(); } catch (e) {} }, 60);
@@ -1681,7 +1686,9 @@ function getRequiredDocsList() {
   var isAuto = formData.specialization === 'Автокурьер';
   var docs = [];
   function d(id, title, sub, required) { docs.push({ id: id, title: title, sub: sub, required: required }); }
-  var REQ = 'Обязательно', OPT2 = 'При наличии второй страницы', OPT = 'При наличии';
+  var REQ = currentLang === 'ru' ? 'Обязательно' : (currentLang === 'en' ? 'Required' : 'Обязательно'); 
+  var OPT2 = currentLang === 'ru' ? 'При наличии второй страницы' : (currentLang === 'en' ? 'If second page exists' : 'При наличии второй страницы');
+  var OPT = currentLang === 'ru' ? 'При наличии' : (currentLang === 'en' ? 'If available' : 'При наличии');
 
   if (EAES.indexOf(country) !== -1) {
     d('p_main', 'Паспорт (главная страница)', REQ, true);
