@@ -211,7 +211,7 @@ html[dir="rtl"] .pass-v{text-align:left}
           <div>
             <div class="bento-hero-tag" data-i18n="bento_tag">Партнёр Яндекс Доставки</div>
             <div class="bento-hero-title" data-i18n="bento_title">You can go — курьерский парк Яндекс Доставки</div>
-            <div class="bento-hero-sub" data-i18n="bento_sub">Быстрый старт без бюрократии. Выходите на линию в любое удобное время.</div>
+            <div class="bento-hero-sub" data-i18n="bento_sub">Быстрый старт без бюрократии. Оформляем договоры ГПХ/ГПД.</div>
           </div>
           <div style="font-size:1.8rem">⚡️</div>
         </div>
@@ -220,7 +220,7 @@ html[dir="rtl"] .pass-v{text-align:left}
       </div>
 
       <h1 class="step-title" data-i18n="s1_title">Регистрация</h1>
-      <p class="step-desc" data-i18n="s1_desc">Введите ваши контакты для регистрации водителя/курьера.</p>
+      <p class="step-desc" data-i18n="s1_desc">Введите ваши контакты для регистрации курьера.</p>
 
       <div class="float-group">
         <input type="tel" class="float-input" id="inputPhone" placeholder=" " autocomplete="tel">
@@ -312,7 +312,7 @@ html[dir="rtl"] .pass-v{text-align:left}
         <div class="office-addr" id="officeAddrText">📍 —</div>
         <label class="slots-label" for="inputOfficeDate" data-i18n="off_date">Дата визита</label>
         <input type="date" class="date-input" id="inputOfficeDate" onchange="updateOfficeSummary()">
-        <span class="slots-label" data-i18n="off_time">Удобное время (12:00 – 20:00)</span>
+        <span class="slots-label" id="officeTimeLabel">Удобное время (12:00 – 20:00)</span>
         <div class="slots-grid" id="timeSlotsGrid"></div>
         <div class="office-badge" id="officeSummaryBadge"></div>
       </div>
@@ -536,9 +536,9 @@ var I18N = {
   ru: {
     brand_sub:'Курьерский парк', support:'Связь', step_word:'Шаг', of_word:'из', btn_next:'Далее', btn_submit:'Завершить регистрацию',
     sending_text:'Отправляем анкету и документы в парк...', bento_tag:'Партнёр Яндекс Доставки',
-    bento_title:'You can go — курьерский парк Яндекс Доставки', bento_sub:'Быстрый старт без бюрократии. Выходите на линию в любое удобное время.',
+    bento_title:'You can go — курьерский парк Яндекс Доставки', bento_sub:'Быстрый старт без бюрократии. Оформляем договоры ГПХ/ГПД.',
     bento_t1_b:'Свободный выход', bento_t1_s:'В любое удобное для вас время', bento_t2_b:'Бонус +500₽', bento_t2_s:'За каждого приведённого друга',
-    s1_title:'Регистрация', s1_desc:'Введите ваши контакты для регистрации водителя/курьера.', s1_phone:'Номер телефона *', s1_email:'Электронная почта *',
+    s1_title:'Регистрация', s1_desc:'Введите ваши контакты для регистрации курьера.', s1_phone:'Номер телефона *', s1_email:'Электронная почта *',
     s1_referral:'Кто пригласил? (ФИО друга для бонуса 500₽)',
     s1_consent_all:'Принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Политику обработки ПДн</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Согласие на обработку ПДн</a> и <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Соглашение о ПЭП</a>, а также подтверждаю владение русским языком в объёме, достаточном для работы.',
     s2_title:'Ваше гражданство', s2_desc:'От страны зависят список документов и формат оформления.', s2_k:'Страна гражданства', s2_placeholder:'Выбрать страну...',
@@ -549,7 +549,7 @@ var I18N = {
     s4_title:'Где вы работаете', s4_desc:'Выберите город, в котором планируете доставлять заказы.', office_tag:'Офис', s4_k:'Регион работы',
     s4_placeholder:'Выбрать город из списка...', custom_city:'Название вашего города *',
     off_title:'Выберите удобное время для посещения офиса', off_sub:'Необязательно — можно записаться сразу или согласовать время с диспетчером позже.',
-    off_date:'Дата визита', off_time:'Удобное время (12:00 – 20:00)',
+    off_date:'Дата визита', off_time:'Удобное время ({range})',
     s5_title:'Кем вы работаете', s5_desc:'Выберите основной способ доставки заказов.', s5_auto:'Автокурьер', s5_auto_sub:'Потребуются данные авто и ВУ',
     s5_foot:'Пеший курьер', s5_bike:'Велокурьер', s5_moto:'Мотокурьер',
     auto_sec:'Данные автомобиля и ВУ', auto_brand:'Марка авто *', auto_model:'Модель *', auto_color:'Цвет *', auto_year:'Год выпуска *', auto_plate:'Госномер *', auto_lic:'Серия и номер ВУ *',
@@ -570,7 +570,7 @@ var I18N = {
   tg: {
     brand_sub:'Парки хаткашонӣ', support:'Алоқа', step_word:'Қадами', of_word:'аз', btn_next:'Пеш', btn_submit:'Анҷом додани сабт',
     sending_text:'Ариза ва ҳуҷҷатҳо ба парк фиристода мешаванд...', bento_tag:'Шарики Яндекс Доставка',
-    bento_title:'You can go — парки курерии Яндекс Доставка', bento_sub:'Оғози зуд бе расмиёти зиёдатӣ. Дар вақти бароятон қулай ба кор бароед.',
+    bento_title:'You can go — парки курерии Яндекс Доставка', bento_sub:'Оғози зуд бе расмиёти зиёдатӣ. Шартномаҳои ГПХ/ГПД ба расмият медарорем.',
     bento_t1_b:'Ҷадвали озод', bento_t1_s:'Дар ҳар вақти қулай барои шумо', bento_t2_b:'Бонус +500₽', bento_t2_s:'Барои ҳар як дӯсти даъватшуда',
     s1_title:'Бақайдгирӣ', s1_desc:'Маълумоти тамосро барои сабти курер ворид кунед.', s1_phone:'Рақами телефон *', s1_email:'Почтаи электронӣ *',
     s1_referral:'Ки даъват кард? (Ному насаби дӯст барои бонус 500₽)',
@@ -583,7 +583,7 @@ var I18N = {
     s4_title:'Дар куҷо кор мекунед', s4_desc:'Шаҳреро интихоб кунед, ки фармоиш мерасонед.', office_tag:'Офис', s4_k:'Минтақаи кор',
     s4_placeholder:'Шаҳрро аз рӯйхат интихоб кунед...', custom_city:'Номи шаҳри шумо *',
     off_title:'Вақти қулайро барои омадан ба офис интихоб кунед', off_sub:'Ҳатмӣ нест — метавонед ҳозир сабт шавед ё вақтро бо диспетчер ҳамоҳанг кунед.',
-    off_date:'Санаи ташриф', off_time:'Вақти қулай (12:00 – 20:00)',
+    off_date:'Санаи ташриф', off_time:'Вақти қулай ({range})',
     s5_title:'Чӣ гуна кор мекунед', s5_desc:'Усули асосии расонидани фармоишро интихоб кунед.', s5_auto:'Автокурер', s5_auto_sub:'Маълумоти мошин ва шаҳодатномаи ронандагӣ лозим аст',
     s5_foot:'Курери пиёда', s5_bike:'Велокурер', s5_moto:'Мотокурер',
     auto_sec:'Маълумоти мошин ва шаҳодатномаи ронандагӣ', auto_brand:'Тамғаи мошин *', auto_model:'Модел *', auto_color:'Ранг *', auto_year:'Соли барориш *', auto_plate:'Рақами давлатӣ *', auto_lic:'Силсила ва рақами шаҳодатномаи ронандагӣ *',
@@ -604,9 +604,9 @@ var I18N = {
   uz: {
     brand_sub:'Kuryerlik parki', support:'Aloqa', step_word:'Qadam', of_word:'dan', btn_next:'Keyingi', btn_submit:'Roʻyxatdan oʻtishni yakunlash',
     sending_text:'Ariza va hujjatlar parkka yuborilmoqda...', bento_tag:'Yandex Dostavka hamkori',
-    bento_title:'You can go — Yandex Dostavka kuryerlik parki', bento_sub:'Ortib ketadigan rasmiyatchiliklarsiz tez start. Qulay vaqtda ishga chiqing.',
+    bento_title:'You can go — Yandex Dostavka kuryerlik parki', bento_sub:'Ortiqcha rasmiyatchiliklarsiz tez start. GPH/GPD shartnomalarini rasmiylashtiramiz.',
     bento_t1_b:'Erkin grafik', bento_t1_s:'Sizga qulay istalgan vaqtda', bento_t2_b:'Bonus +500₽', bento_t2_s:'Har bir taklif qilingan doʻst uchun',
-    s1_title:'Roʻyxatdan oʻtish', s1_desc:'Kuryer/haydovchini roʻyxatdan oʻtkazish uchun kontaktlarni kiriting.', s1_phone:'Telefon raqami *', s1_email:'Elektron pochta *',
+    s1_title:'Roʻyxatdan oʻtish', s1_desc:'Kuryerni roʻyxatdan oʻtkazish uchun kontaktlarni kiriting.', s1_phone:'Telefon raqami *', s1_email:'Elektron pochta *',
     s1_referral:'Kim taklif qildi? (500₽ bonus uchun doʻstning F.I.Sh.)',
     s1_consent_all:'<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Shaxsiy maʼlumotlarni qayta ishlash siyosati</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Rozilik</a> va <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">PEP kelishuvi</a>ni qabul qilaman hamda ishlash uchun yetarli darajada rus tilini bilishimni tasdiqlayman.',
     s2_title:'Fuqaroligingiz', s2_desc:'Davlatga qarab hujjatlar roʻyxati va rasmiylashtirish turi belgilanadi.', s2_k:'Fuqarolik davlati', s2_placeholder:'Davlatni tanlang...',
@@ -617,7 +617,7 @@ var I18N = {
     s4_title:'Qayerda ishlaysiz', s4_desc:'Buyurtmalarni yetkazib beradigan shaharni tanlang.', office_tag:'Ofis', s4_k:'Ish hududi',
     s4_placeholder:'Roʻyxatdan shaharni tanlang...', custom_city:'Shahringiz nomi *',
     off_title:'Ofisga tashrif buyurish uchun qulay vaqtni tanlang', off_sub:'Majburiy emas — hoziroq yozilishingiz yoki keyinroq dispetcher bilan kelishishingiz mumkin.',
-    off_date:'Tashrif sanasi', off_time:'Qulay vaqt (12:00 – 20:00)',
+    off_date:'Tashrif sanasi', off_time:'Qulay vaqt ({range})',
     s5_title:'Kim boʻlib ishlaysiz', s5_desc:'Buyurtmalarni yetkazishning asosiy usulini tanlang.', s5_auto:'Avtokuryer', s5_auto_sub:'Avto va haydovchilik guvohnomasi maʼlumotlari kerak',
     s5_foot:'Piyoda kuryer', s5_bike:'Velokuryer', s5_moto:'Motokuryer',
     auto_sec:'Avtomobil va haydovchilik guvohnomasi maʼlumotlari', auto_brand:'Avto markasi *', auto_model:'Modeli *', auto_color:'Rangi *', auto_year:'Ishlab chiqarilgan yili *', auto_plate:'Davlat raqami *', auto_lic:'Haydovchilik guvohnomasi seriyasi va raqami *',
@@ -638,9 +638,9 @@ var I18N = {
   en: {
     brand_sub:'Courier Fleet', support:'Support', step_word:'Step', of_word:'of', btn_next:'Next', btn_submit:'Submit Application',
     sending_text:'Sending your application and documents...', bento_tag:'Yandex Delivery Partner',
-    bento_title:'You can go — Yandex Delivery courier fleet', bento_sub:'Fast onboarding with no red tape. Deliver whenever it suits you.',
+    bento_title:'You can go — Yandex Delivery courier fleet', bento_sub:'Fast onboarding with no red tape. Civil-law contracts (GPC/GPD).',
     bento_t1_b:'Flexible schedule', bento_t1_s:'Work whenever convenient for you', bento_t2_b:'+500₽ bonus', bento_t2_s:'For every friend you refer',
-    s1_title:'Registration', s1_desc:'Enter your contact details to register as a courier or driver.', s1_phone:'Phone number *', s1_email:'Email address *',
+    s1_title:'Registration', s1_desc:'Enter your contact details to register as a courier.', s1_phone:'Phone number *', s1_email:'Email address *',
     s1_referral:'Referral (friend full name for 500₽ bonus)',
     s1_consent_all:'I accept the <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Privacy Policy</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Personal Data Consent</a>, and <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Electronic Signature Agreement</a>, and confirm sufficient Russian language proficiency for work.',
     s2_title:'Your citizenship', s2_desc:'Required documents and onboarding format depend on your country.', s2_k:'Country of citizenship', s2_placeholder:'Select country...',
@@ -651,7 +651,7 @@ var I18N = {
     s4_title:'Where you work', s4_desc:'Select the city where you plan to deliver orders.', office_tag:'Office', s4_k:'Work region',
     s4_placeholder:'Select city from list...', custom_city:'Your city name *',
     off_title:'Choose a convenient time for an office visit', off_sub:'Optional — book now or coordinate a time with dispatch later.',
-    off_date:'Visit date', off_time:'Preferred time (12:00 – 20:00)',
+    off_date:'Visit date', off_time:'Preferred time ({range})',
     s5_title:'Delivery method', s5_desc:'Choose your primary way of delivering orders.', s5_auto:'Car courier', s5_auto_sub:'Vehicle details and driver license required',
     s5_foot:'Walking courier', s5_bike:'Bicycle courier', s5_moto:'Moped / scooter courier',
     auto_sec:'Vehicle and driver license details', auto_brand:'Make *', auto_model:'Model *', auto_color:'Color *', auto_year:'Year *', auto_plate:'License plate *', auto_lic:'Driver license series & number *',
@@ -672,9 +672,9 @@ var I18N = {
   ar: {
     brand_sub:'أسطول التوصيل', support:'الدعم', step_word:'الخطوة', of_word:'من', btn_next:'التالي', btn_submit:'إرسال الطلب',
     sending_text:'جاري إرسال الطلب والمستندات...', bento_tag:'شريك ياندكس للتوصيل',
-    bento_title:'You can go — أسطول توصيل ياندكس', bento_sub:'بدء سريع دون تعقيدات. ابدأ العمل في الوقت الذي يناسبك.',
+    bento_title:'You can go — أسطول توصيل ياندكس', bento_sub:'بدء سريع دون تعقيدات. نبرم عقود عمل مدنية (ГПХ/ГПД).',
     bento_t1_b:'جدول مرن', bento_t1_s:'اعمل في أي وقت يناسبك', bento_t2_b:'مكافأة +500₽', bento_t2_s:'لكل صديق تدعوه للانضمام',
-    s1_title:'التسجيل', s1_desc:'أدخل بيانات التواصل لتسجيل السائق أو المندوب.', s1_phone:'رقم الهاتف *', s1_email:'البريد الإلكتروني *',
+    s1_title:'التسجيل', s1_desc:'أدخل بيانات التواصل لتسجيل المندوب.', s1_phone:'رقم الهاتف *', s1_email:'البريد الإلكتروني *',
     s1_referral:'من دعاك؟ (الاسم الكامل للصديق لمكافأة 500₽)',
     s1_consent_all:'أوافق على <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">سياسة معالجة البيانات الشخصية</a>، <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">الموافقة على معالجة البيانات</a>، و<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">اتفاقية التوقيع الإلكتروني</a>، وأؤكد إلمامي باللغة الروسية بالقدر الكافي للعمل.',
     s2_title:'الجنسية', s2_desc:'تعتمد المستندات المطلوبة ونوع التسجيل على بلدك.', s2_k:'دولة الجنسية', s2_placeholder:'اختر الدولة...',
@@ -685,7 +685,7 @@ var I18N = {
     s4_title:'مكان العمل', s4_desc:'اختر المدينة التي تخطط للتوصيل فيها.', office_tag:'مكتب', s4_k:'منطقة العمل',
     s4_placeholder:'اختر المدينة من القائمة...', custom_city:'اسم مدينتك *',
     off_title:'اختر وقتاً مناسباً لزيارة المكتب', off_sub:'اختياري — يمكنك الحجز الآن أو التنسيق مع المنسق لاحقاً.',
-    off_date:'تاريخ الزيارة', off_time:'الوقت المناسب (12:00 – 20:00)',
+    off_date:'تاريخ الزيارة', off_time:'الوقت المناسب ({range})',
     s5_title:'طريقة التوصيل', s5_desc:'اختر وسيلة التوصيل الأساسية.', s5_auto:'مندوب بسيارة', s5_auto_sub:'مطلوب بيانات السيارة ورخصة القيادة',
     s5_foot:'مندوب راجل', s5_bike:'مندوب بدراجة هوائية', s5_moto:'مندوب بدراجة نارية',
     auto_sec:'بيانات السيارة ورخصة القيادة', auto_brand:'الماركة *', auto_model:'الموديل *', auto_color:'اللون *', auto_year:'سنة الصنع *', auto_plate:'رقم اللوحة *', auto_lic:'سلسلة ورقم رخصة القيادة *',
@@ -706,9 +706,9 @@ var I18N = {
   fr: {
     brand_sub:'Flotte de livraison', support:'Contact', step_word:'Étape', of_word:'sur', btn_next:'Suivant', btn_submit:'Envoyer la candidature',
     sending_text:'Envoi de votre candidature et des documents...', bento_tag:'Partenaire Yandex Delivery',
-    bento_title:'You can go — flotte livreurs Yandex Delivery', bento_sub:'Démarrage rapide sans paperasse. Livrez selon vos disponibilités.',
+    bento_title:'You can go — flotte livreurs Yandex Delivery', bento_sub:'Démarrage rapide sans paperasse. Contrats civils de prestation (ГПХ/ГПД).',
     bento_t1_b:'Horaires libres', bento_t1_s:'Travaillez quand cela vous convient', bento_t2_b:'Bonus +500₽', bento_t2_s:'Pour chaque ami parrainé',
-    s1_title:'Inscription', s1_desc:'Saisissez vos coordonnées pour vous inscrire comme livreur ou chauffeur.', s1_phone:'Numéro de téléphone *', s1_email:'Adresse e-mail *',
+    s1_title:'Inscription', s1_desc:'Saisissez vos coordonnées pour vous inscrire comme livreur.', s1_phone:'Numéro de téléphone *', s1_email:'Adresse e-mail *',
     s1_referral:'Parrain (nom complet de l’ami pour le bonus 500₽)',
     s1_consent_all:'J’accepte la <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Politique de confidentialité</a>, le <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Consentement aux données personnelles</a> et l’<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Accord de signature électronique</a>, et je confirme maîtriser suffisamment le russe pour travailler.',
     s2_title:'Votre citoyenneté', s2_desc:'Les documents requis et le format d’inscription dépendent de votre pays.', s2_k:'Pays de citoyenneté', s2_placeholder:'Choisir un pays...',
@@ -719,7 +719,7 @@ var I18N = {
     s4_title:'Lieu de livraison', s4_desc:'Choisissez la ville où vous souhaitez livrer.', office_tag:'Agence', s4_k:'Zone de travail',
     s4_placeholder:'Choisir une ville dans la liste...', custom_city:'Nom de votre ville *',
     off_title:'Choisissez un créneau pour venir à l’agence', off_sub:'Facultatif — réservez maintenant ou convenez d’un horaire plus tard.',
-    off_date:'Date de visite', off_time:'Horaire souhaité (12:00 – 20:00)',
+    off_date:'Date de visite', off_time:'Horaire souhaité ({range})',
     s5_title:'Mode de livraison', s5_desc:'Choisissez votre moyen principal de livraison.', s5_auto:'Livreur en voiture', s5_auto_sub:'Informations véhicule et permis requis',
     s5_foot:'Livreur à pied', s5_bike:'Livreur à vélo', s5_moto:'Livreur en scooter / moto',
     auto_sec:'Informations véhicule et permis de conduire', auto_brand:'Marque *', auto_model:'Modèle *', auto_color:'Couleur *', auto_year:'Année *', auto_plate:'Immatriculation *', auto_lic:'Série et numéro du permis *',
@@ -760,6 +760,7 @@ function applyTranslations() {
   });
   handleContactTypeChange();
   updateCitizenshipUI();
+  updateOfficeTimeLabel();
   if (formData.city) {
     document.getElementById('cityDisplay').textContent = formData.city === 'Другой город' ? t('custom_city').replace(' *', '') : formData.city;
   }
@@ -791,7 +792,18 @@ var OFFICE_BY_CITY = {
   'Краснодар': 'Краснодар, ул. Ставропольская 107/5',
   'Москва и МО': 'Москва, Огородный проезд 10'
 };
-var TIME_SLOTS = ['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00'];
+var TIME_SLOTS_DEFAULT = ['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30','20:00'];
+var TIME_SLOTS_MOSCOW = ['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+function getTimeSlotsForCity(city) {
+  return city === 'Москва и МО' ? TIME_SLOTS_MOSCOW : TIME_SLOTS_DEFAULT;
+}
+function getOfficeTimeRange(city) {
+  return city === 'Москва и МО' ? '10:00 – 18:00' : '12:00 – 20:00';
+}
+function updateOfficeTimeLabel() {
+  var lbl = document.getElementById('officeTimeLabel');
+  if (lbl) lbl.textContent = t('off_time').replace('{range}', getOfficeTimeRange(formData.city));
+}
 var CITIZENSHIP_GROUPS = [
   { group: 'Страны ЕАЭС', items: ['Беларусь', 'Казахстан', 'Кыргызстан', 'Армения'] },
   { group: 'РВП / ВНЖ / Патент (Москва и МО)', items: ['Азербайджан', 'Таджикистан', 'Узбекистан', 'Молдавия', 'Абхазия', 'Южная Осетия'] },
@@ -943,8 +955,12 @@ function formatDateRu(iso) {
 
 function renderTimeSlots() {
   var grid = document.getElementById('timeSlotsGrid');
+  var slots = getTimeSlotsForCity(formData.city);
+  if (formData.officeTime && slots.indexOf(formData.officeTime) === -1) {
+    formData.officeTime = '';
+  }
   grid.innerHTML = '';
-  TIME_SLOTS.forEach(function (slot) {
+  slots.forEach(function (slot) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'slot-btn' + (formData.officeTime === slot ? ' selected' : '');
@@ -984,6 +1000,7 @@ function pickCity(city) {
     formData.office = OFFICE_BY_CITY[city];
     document.getElementById('officeAddrText').textContent = '📍 ' + formData.office;
     document.getElementById('inputOfficeDate').min = getTodayISO();
+    updateOfficeTimeLabel();
     renderTimeSlots();
   } else {
     block.style.display = 'none';
