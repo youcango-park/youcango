@@ -65,7 +65,7 @@ html[dir="rtl"] .pass-v{text-align:left}
 .contact-row{display:flex;gap:8px;margin-bottom:14px}
 .contact-select{width:38%;min-width:118px;height:58px;padding:0 34px 0 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font-size:15px;font-weight:700;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .contact-row .float-group{flex:1;margin-bottom:0}
-.consent-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:6px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;box-shadow:var(--shadow-card)}
+.consent-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:8px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;box-shadow:var(--shadow-card)}
 .consent-card input{width:22px;height:22px;margin-top:2px;accent-color:var(--primary);flex-shrink:0}
 .consent-text{font-size:.82rem;line-height:1.45;color:var(--text-muted)}
 .doc-link{color:var(--primary);text-decoration:underline;font-weight:700}
@@ -102,15 +102,15 @@ html[dir="rtl"] .pass-v{text-align:left}
 .doc-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:13px;margin-bottom:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card)}
 .doc-item.doc-missing{border-color:var(--error)!important;background:var(--error-bg)!important}
 .doc-item.uploaded{border-color:var(--ok)!important;background:var(--ok-bg)!important}
-.doc-main{display:flex;align-items:center;gap:11px;flex:1 1 150px;min-width:0}
+.doc-main{display:flex;align-items:center;gap:11px;flex:1 1 180px;min-width:0}
 .doc-thumb{display:none;width:58px;height:58px;flex-shrink:0;object-fit:cover;border-radius:11px;border:1px solid var(--line);cursor:zoom-in}
 .doc-item.has-thumb .doc-thumb{display:block}
 .doc-name{font-weight:700;font-size:.9rem;color:var(--ink);line-height:1.25}
 .doc-sub{font-size:.76rem;color:var(--text-muted);margin-top:2px}
 .uploaded-badge{display:none;font-size:.76rem;font-weight:700;color:var(--ok);margin-top:2px}
 .doc-item.uploaded .uploaded-badge{display:block}
-.doc-actions{display:flex;gap:7px}
-.btn-file-upload{position:relative;overflow:hidden;min-height:38px;padding:9px 13px;border:none;border-radius:11px;background:var(--primary);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
+.doc-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn-file-upload{position:relative;overflow:hidden;min-height:38px;padding:8px 11px;border:none;border-radius:11px;background:var(--primary);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .btn-file-upload.btn-secondary{background:var(--card-alt);color:var(--ink);border:1.5px solid var(--line)}
 .btn-file-upload input[type=file]{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .sending-overlay{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px;margin-bottom:16px}
@@ -136,7 +136,7 @@ html[dir="rtl"] .pass-v{text-align:left}
 .btn-next:hover{background:var(--primary-dark)}
 .btn-next:active{transform:scale(.98)}
 .btn-next:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-.sheet-overlay{position:fixed;inset:0;background:rgba(10,12,18,.68);display:none;align-items:flex-end;justify-content:center;z-index:1000}
+.sheet-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,12,18,.68);display:none;align-items:flex-end;justify-content:center;z-index:1000}
 .sheet-panel{background:var(--card);border-top:1px solid var(--line);border-radius:26px 26px 0 0;width:100%;max-width:480px;max-height:80vh;display:flex;flex-direction:column;padding:16px 18px 22px;animation:sheetUp .22s ease}
 @keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
 .sheet-grab{width:40px;height:4px;border-radius:999px;background:var(--line);margin:0 auto 12px}
@@ -146,7 +146,7 @@ html[dir="rtl"] .pass-v{text-align:left}
 .sheet-group-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);padding:8px 4px 2px}
 .sheet-option{padding:12px 14px;border-radius:13px;background:var(--card-alt);border:1px solid transparent;color:var(--ink);font-size:.92rem;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .sheet-option.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
-.modal-overlay{position:fixed;inset:0;background:rgba(10,12,18,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:1050}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,12,18,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:1050}
 .modal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:380px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.38)}
 .modal-title{font-size:1.2rem;font-weight:800;color:var(--ink);margin-bottom:8px}
 .modal-desc{font-size:.88rem;color:var(--text-muted);line-height:1.4;margin-bottom:18px}
@@ -158,7 +158,7 @@ html[dir="rtl"] .pass-v{text-align:left}
 .doc-modal-title{font-size:1rem;font-weight:800;color:var(--ink)}
 .doc-modal-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card-alt);color:var(--ink);font-weight:700;cursor:pointer}
 .doc-modal-body{flex:1;overflow-y:auto;padding:14px 4px;font-size:.84rem;line-height:1.55;color:var(--text);white-space:pre-wrap}
-.lightbox{position:fixed;inset:0;background:rgba(10,12,18,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
+.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,12,18,.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
 .lightbox-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;color:#111318;font-size:1.2rem;font-weight:700;cursor:pointer}
 @media (min-width:520px){body{padding:24px 0;align-items:flex-start}.app-container{min-height:calc(100vh - 48px);border-radius:28px;box-shadow:var(--shadow-app)}.header{border-radius:28px 28px 0 0}.footer{border-radius:0 0 28px 28px}}
@@ -240,7 +240,7 @@ html[dir="rtl"] .pass-v{text-align:left}
         </select>
         <div class="float-group">
           <input type="text" class="float-input" id="inputExtraContact" placeholder=" ">
-          <label class="float-label" for="inputExtraContact" id="extraContactLabel">Контакт в MAX *</label>
+          <label class="float-label" for="inputExtraContact" id="extraContactLabel">MAX *</label>
         </div>
       </div>
 
@@ -250,9 +250,16 @@ html[dir="rtl"] .pass-v{text-align:left}
       </div>
 
       <label class="consent-card">
-        <input type="checkbox" id="consentAll">
-        <span class="consent-text" data-i18n="s1_consent_all">
-          Принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('policy')">Политику обработки ПДн</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('consent')">Согласие на обработку ПДн</a> и <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('edo')">Соглашение о ПЭП</a>, а также подтверждаю владение русским языком в объёме, достаточном для работы.
+        <input type="checkbox" id="consentPd">
+        <span class="consent-text" data-i18n="s1_consent_pd">
+          Даю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('consent')">Согласие на обработку персональных данных</a> в соответствии с ФЗ-152.
+        </span>
+      </label>
+
+      <label class="consent-card">
+        <input type="checkbox" id="consentTerms">
+        <span class="consent-text" data-i18n="s1_consent_terms">
+          Ознакомлен(а) с <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('policy')">Политикой обработки ПДн</a>, принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal('edo')">Соглашение о ПЭП</a> и подтверждаю владение русским языком в объёме, достаточном для работы.
         </span>
       </label>
     </div>
@@ -322,6 +329,14 @@ html[dir="rtl"] .pass-v{text-align:left}
     <div class="step-section" data-step="4">
       <h1 class="step-title" data-i18n="s3_title">Вариант оформления</h1>
       <p class="step-desc" data-i18n="s3_desc">Выберите подходящий формат сотрудничества с парком.</p>
+
+      <div class="choice-card" id="regCardEaes" data-reg="ЕАЭС" style="display:none" onclick="selectRegOption('ЕАЭС', true)">
+        <div>
+          <div class="choice-title">🌍 <span data-i18n="reg_eaes">Гражданин ЕАЭС</span></div>
+          <div class="choice-sub" data-i18n="reg_eaes_sub">Оформление по договору ГПХ/ГПД без патента и визы</div>
+        </div>
+        <div class="choice-radio"></div>
+      </div>
 
       <div class="choice-card" id="regCardPatent" data-reg="Патент" style="display:none" onclick="selectRegOption('Патент', true)">
         <div>
@@ -540,9 +555,14 @@ var I18N = {
     bento_t1_b:'Свободный выход', bento_t1_s:'В любое удобное для вас время', bento_t2_b:'Бонус +500₽', bento_t2_s:'За каждого приведённого друга',
     s1_title:'Регистрация', s1_desc:'Введите ваши контакты для регистрации курьера.', s1_phone:'Номер телефона *', s1_email:'Электронная почта *',
     s1_referral:'Кто пригласил? (ФИО друга для бонуса 500₽)',
-    s1_consent_all:'Принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Политику обработки ПДн</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Согласие на обработку ПДн</a> и <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Соглашение о ПЭП</a>, а также подтверждаю владение русским языком в объёме, достаточном для работы.',
+    s1_consent_pd:'Даю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Согласие на обработку персональных данных</a> в соответствии с ФЗ-152.',
+    s1_consent_terms:'Ознакомлен(а) с <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Политикой обработки ПДн</a>, принимаю <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Соглашение о ПЭП</a> и подтверждаю владение русским языком в объёме, достаточном для работы.',
     s2_title:'Ваше гражданство', s2_desc:'От страны зависят список документов и формат оформления.', s2_k:'Страна гражданства', s2_placeholder:'Выбрать страну...',
+    hint_eaes_t:'🌍 Гражданство ЕАЭС', hint_eaes_s:'Оформление по договору ГПХ/ГПД без патента и визы. Выберите город работы на следующем шаге.',
+    hint_rvp_t:'🏢 Доступна запись в офис', hint_rvp_s:'В Екатеринбурге, Краснодаре и Москве можно выбрать время визита в офис. Для Москвы и МО также доступно оформление по патенту.',
+    hint_visa_t:'🏢 Доступна запись в офис', hint_visa_s:'В Екатеринбурге, Краснодаре и Москве можно выбрать время визита в офис. Доступно оформление по РВП/ВНЖ или студенческой визе.',
     s3_title:'Вариант оформления', s3_desc:'Выберите подходящий формат сотрудничества с парком.',
+    reg_eaes:'Гражданин ЕАЭС', reg_eaes_sub:'Оформление по договору ГПХ/ГПД без патента и визы',
     reg_patent:'Патент (Москва и МО)', reg_patent_sub:'Действующий патент на работу в Москве или Московской области',
     reg_rvp:'РВП / ВНЖ', reg_rvp_sub:'Разрешение на временное проживание или вид на жительство',
     reg_visa:'ВИЗА (Очное обучение)', reg_visa_sub:'Студенческая виза и справка об очном обучении',
@@ -556,6 +576,7 @@ var I18N = {
     s6_title:'Ваши данные', s6_desc:'Сверим с прикрепленными документами.', s6_pnum:'Номер паспорта / ID *', s6_lname:'Фамилия *', s6_fname:'Имя *',
     s6_mname:'Отчество (при наличии)', s6_card:'Номер банковской карты (16 цифр) *',
     s7_title:'Загрузите фото', s7_desc:'Загрузите фото обязательных документов для проверки парком.', photo_tip:'Нажмите на превью, чтобы открыть фото крупно.', photo_guide:'? Пример фото',
+    btn_cam:'Снять', btn_gal:'Галерея',
     guide_title:'Как сделать чёткое фото',
     g1:'📐 <b>Все углы в кадре:</b> страница не должна быть обрезана по краям.',
     g2:'💡 <b>Без бликов и вспышки:</b> снимайте при хорошем освещении, чтобы текст легко читался.',
@@ -565,9 +586,26 @@ var I18N = {
     pass_check_b:'• Оригиналы загруженных документов (паспорт, нотариальный перевод, регистрация/патент/виза/ВНЖ)<br>• Телефон с доступом к мессенджеру<br>• Для автокурьеров — СТС и водительское удостоверение',
     succ_tg:'✈️ Написать диспетчеру в Telegram', modal_title:'Поддержка You can go', modal_desc:'Выберите удобный способ связи с диспетчером:',
     modal_call:'📞 Позвонить в парк: +7 (909) 003-94-53', modal_close:'Закрыть',
-    doc_patent_1:'Патент (Стр. 1)', doc_patent_1_sub:'Обязательно (лицевая сторона)',
-    doc_patent_2:'Патент (Стр. 2)', doc_patent_2_sub:'Обязательно (оборотная сторона)',
-    doc_checks:'Чеки оплаты патента', doc_checks_sub:'Обязательно за текущий период'
+    req:'Обязательно', opt:'При наличии', opt2:'При наличии второй страницы', opt_bank:'Для выплат', opt_study:'Если учитесь', req_auto:'Обязательно для авто', opt_foreign_vu:'Для иностранных прав',
+    doc_p_main:'Паспорт (главная)', doc_p_trans_1:'Нотариальный перевод паспорта (Стр. 1)', doc_p_trans_2:'Нотариальный перевод паспорта (Стр. 2)', doc_p_trans_3:'Нотариальный перевод паспорта (Стр. 3)',
+    doc_mig:'Миграционная карта', doc_patent_1:'Патент (Стр. 1)', doc_patent_1_sub:'Обязательно (лицевая сторона)', doc_patent_2:'Патент (Стр. 2)', doc_patent_2_sub:'Обязательно (оборотная сторона)',
+    doc_checks:'Чеки оплаты патента', doc_checks_sub:'Обязательно за текущий период',
+    doc_reg_stay_1:'Регистрация по месту пребывания (Стр. 1)', doc_reg_stay_2:'Регистрация по месту пребывания (Стр. 2)',
+    doc_reg_live_1:'Регистрация по месту жительства (Стр. 1)', doc_reg_live_2:'Регистрация по месту жительства (Стр. 2)',
+    doc_reg_card_1:'Карта регистрации (Стр. 1)', doc_reg_card_2:'Карта регистрации (Стр. 2)',
+    doc_inn:'ИНН', doc_snils:'СНИЛС', doc_bank:'Реквизиты карты', doc_visa:'Виза', doc_study_full:'Справка с учёбы (ОЧНАЯ)', doc_rvp:'Документ РВП или ВНЖ', doc_study:'Справка с места учёбы',
+    doc_vu_f:'ВУ (Лицевая сторона)', doc_vu_b:'ВУ (Оборотная сторона)', doc_vu_t1:'Нотариальный перевод ВУ (Стр. 1)', doc_vu_t2:'Нотариальный перевод ВУ (Стр. 2)',
+    doc_sts_f:'СТС (Лицевая сторона)', doc_sts_b:'СТС (Оборотная сторона)',
+    err_phone:'Введите корректный номер телефона (10 цифр после +7).', err_email:'Введите корректный адрес электронной почты.', err_contact:'Укажите контакт для связи в мессенджере.',
+    err_consent_pd:'Подтвердите согласие на обработку персональных данных.', err_consent_terms:'Подтвердите ознакомление с политикой, ПЭП и знание русского языка.',
+    err_citizenship:'Выберите страну гражданства.', err_city:'Выберите регион работы.', err_custom_city:'Укажите название вашего города.',
+    err_office_date:'Выберите дату визита в офис или снимите выбор времени.', err_office_past:'Нельзя выбрать прошедшую дату.', err_office_time:'Выберите удобное время визита в офис.',
+    err_reg:'Выберите вариант оформления.', err_patent_city:'Оформление по патенту доступно только для граждан безвизовых стран в Москве и МО.',
+    err_spec:'Выберите, кем вы работаете.', err_brand:'Укажите марку автомобиля.', err_model:'Укажите модель автомобиля.', err_color:'Укажите цвет автомобиля.',
+    err_year:'Укажите корректный год выпуска (4 цифры).', err_plate:'Укажите корректный госномер автомобиля.', err_lic:'Укажите серию и номер ВУ.',
+    err_pnum:'Укажите номер паспорта или ID.', err_lname:'Укажите фамилию.', err_fname:'Укажите имя.', err_card:'Введите полный номер банковской карты (16 цифр).',
+    err_docs_missing:'Загрузите все обязательные документы (выделены красным). Не хватает: {n}.',
+    err_file_read:'Не удалось прочитать файл.', err_img_open:'Не удалось открыть изображение.', err_send:'Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.'
   },
   tg: {
     brand_sub:'Парки хаткашонӣ', support:'Алоқа', step_word:'Қадами', of_word:'аз', btn_next:'Пеш', btn_submit:'Анҷом додани сабт',
@@ -576,9 +614,14 @@ var I18N = {
     bento_t1_b:'Ҷадвали озод', bento_t1_s:'Дар ҳар вақти қулай барои шумо', bento_t2_b:'Бонус +500₽', bento_t2_s:'Барои ҳар як дӯсти даъватшуда',
     s1_title:'Бақайдгирӣ', s1_desc:'Маълумоти тамосро барои сабти курер ворид кунед.', s1_phone:'Рақами телефон *', s1_email:'Почтаи электронӣ *',
     s1_referral:'Ки даъват кард? (Ному насаби дӯст барои бонус 500₽)',
-    s1_consent_all:'Ман <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Сиёсати коркарди маълумоти шахсӣ</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Розигӣ ба коркарди маълумот</a> ва <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Созишномаи ПЭП</a>-ро қабул мекунам ва донистани забони русиро дар сатҳи кофӣ тасдиқ мекунам.',
+    s1_consent_pd:'Ман <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Розигӣ ба коркарди маълумоти шахсӣ</a>-ро мутобиқи Қонуни ФР №152 медиҳам.',
+    s1_consent_terms:'Бо <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Сиёсати коркарди маълумот</a> шинос шудам, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Созишномаи ПЭП</a>-ро қабул мекунам ва донистани забони русиро дар сатҳи кофӣ тасдиқ мекунам.',
     s2_title:'Шаҳрвандии шумо', s2_desc:'Аз давлат рӯйхати ҳуҷҷатҳо ва тарзи бақайдгирӣ вобаста аст.', s2_k:'Давлати шаҳрвандӣ', s2_placeholder:'Давлатро интихоб кунед...',
+    hint_eaes_t:'🌍 Шаҳрвандии ЕАЭС', hint_eaes_s:'Бақайдгирӣ бо шартномаи ГПХ/ГПД бе патент ва виза. Дар қадами оянда шаҳрро интихоб кунед.',
+    hint_rvp_t:'🏢 Сабт ба офис дастрас аст', hint_rvp_s:'Дар Екатеринбург, Краснодар ва Москва метавонед вақти омадан ба офисро интихоб кунед. Барои Москва ва вилояти Москва патент низ дастрас аст.',
+    hint_visa_t:'🏢 Сабт ба офис дастрас аст', hint_visa_s:'Дар Екатеринбург, Краснодар ва Москва метавонед вақти омадан ба офисро интихоб кунед. Бақайдгирӣ бо РВП/ВНЖ ё визаи донишҷӯӣ дастрас аст.',
     s3_title:'Намуди бақайдгирӣ', s3_desc:'Шакли мувофиқи ҳамкориро бо парк интихоб кунед.',
+    reg_eaes:'Шаҳрванди ЕАЭС', reg_eaes_sub:'Бақайдгирӣ бо шартномаи ГПХ/ГПД бе патент ва виза',
     reg_patent:'Патент (Москва ва вилояти Москва)', reg_patent_sub:'Патенти амалкунанда барои кор дар Москва ё вилояти Москва',
     reg_rvp:'РВП / ВНЖ', reg_rvp_sub:'Иҷозати зисти муваққатӣ ё шаҳодатномаи иқомат',
     reg_visa:'ВИЗА (Таҳсили рӯзона)', reg_visa_sub:'Раводиди донишҷӯӣ ва маълумотномаи таҳсил',
@@ -592,6 +635,7 @@ var I18N = {
     s6_title:'Маълумоти шумо', s6_desc:'Бо ҳуҷҷатҳои замимашуда муқоиса мекунем.', s6_pnum:'Рақами шиноснома / ID *', s6_lname:'Насаб *', s6_fname:'Ном *',
     s6_mname:'Номи падар (агар бошад)', s6_card:'Рақами корти бонкӣ (16 рақам) *',
     s7_title:'Аксҳоро бор кунед', s7_desc:'Аксҳои ҳуҷҷатҳои ҳатмиро барои санҷиш бор кунед.', photo_tip:'Барои дидани акс калон рӯи он пахш кунед.', photo_guide:'? Намунаи акс',
+    btn_cam:'Акс гирифтан', btn_gal:'Галерея',
     guide_title:'Чӣ тавр акси равшан гирем',
     g1:'📐 <b>Ҳама гӯшаҳо дар кадр:</b> саҳифа набояд бурида шавад.',
     g2:'💡 <b>Бе тобиши чароғ:</b> дар равшании хуб акс гиред, то матн хонда шавад.',
@@ -601,9 +645,26 @@ var I18N = {
     pass_check_b:'• Асли ҳуҷҷатҳои боршуда (шиноснома, тарҷумаи нотариалӣ, қайд/патент/виза/ВНЖ)<br>• Телефон бо дастрасӣ ба паёмрасон<br>• Барои автокурерҳо — СТС ва шаҳодатномаи ронандагӣ',
     succ_tg:'✈️ Навиштан ба диспетчер дар Telegram', modal_title:'Дастгирии You can go', modal_desc:'Роҳи қулайи тамос бо диспетчерро интихоб кунед:',
     modal_call:'📞 Занг задан ба парк: +7 (909) 003-94-53', modal_close:'Пӯшидан',
-    doc_patent_1:'Патент (Саҳ. 1)', doc_patent_1_sub:'Ҳатмӣ (тарафи пеш)',
-    doc_patent_2:'Патент (Саҳ. 2)', doc_patent_2_sub:'Ҳатмӣ (тарафи қафо)',
-    doc_checks:'Чекҳои пардохти патент', doc_checks_sub:'Ҳатмӣ барои давраи ҷорӣ'
+    req:'Ҳатмӣ', opt:'Дар сурати мавҷуд будан', opt2:'Агар саҳифаи дуюм бошад', opt_bank:'Барои пардохт', opt_study:'Агар таҳсил кунед', req_auto:'Барои автокурер ҳатмӣ', opt_foreign_vu:'Барои ҳуқуқи хориҷӣ',
+    doc_p_main:'Шиноснома (саҳифаи асосӣ)', doc_p_trans_1:'Тарҷумаи нотариалии шиноснома (Саҳ. 1)', doc_p_trans_2:'Тарҷумаи нотариалии шиноснома (Саҳ. 2)', doc_p_trans_3:'Тарҷумаи нотариалии шиноснома (Саҳ. 3)',
+    doc_mig:'Корти муҳоҷират', doc_patent_1:'Патент (Саҳ. 1)', doc_patent_1_sub:'Ҳатмӣ (тарафи пеш)', doc_patent_2:'Патент (Саҳ. 2)', doc_patent_2_sub:'Ҳатмӣ (тарафи қафо)',
+    doc_checks:'Чекҳои пардохти патент', doc_checks_sub:'Ҳатмӣ барои давраи ҷорӣ',
+    doc_reg_stay_1:'Бақайдгирии ҷойи будубош (Саҳ. 1)', doc_reg_stay_2:'Бақайдгирии ҷойи будубош (Саҳ. 2)',
+    doc_reg_live_1:'Бақайдгирии ҷойи зист (Саҳ. 1)', doc_reg_live_2:'Бақайдгирии ҷойи зист (Саҳ. 2)',
+    doc_reg_card_1:'Корти бақайдгирӣ (Саҳ. 1)', doc_reg_card_2:'Корти бақайдгирӣ (Саҳ. 2)',
+    doc_inn:'ИНН', doc_snils:'СНИЛС', doc_bank:'Реквизитҳои корт', doc_visa:'Виза', doc_study_full:'Маълумотномаи таҳсил (РӮЗОНА)', doc_rvp:'Ҳуҷҷати РВП ё ВНЖ', doc_study:'Маълумотнома аз ҷойи таҳсил',
+    doc_vu_f:'Шаҳодатномаи ронандагӣ (пеш)', doc_vu_b:'Шаҳодатномаи ронандагӣ (қафо)', doc_vu_t1:'Тарҷумаи нотариалии ВУ (Саҳ. 1)', doc_vu_t2:'Тарҷумаи нотариалии ВУ (Саҳ. 2)',
+    doc_sts_f:'СТС (тарафи пеш)', doc_sts_b:'СТС (тарафи қафо)',
+    err_phone:'Рақами дурусти телефонро ворид кунед (10 рақам пас аз +7).', err_email:'Почтаи электронии дурустро ворид кунед.', err_contact:'Маълумоти тамос дар паёмрасонро ворид кунед.',
+    err_consent_pd:'Розигӣ ба коркарди маълумоти шахсиро тасдиқ кунед.', err_consent_terms:'Сиёсат, ПЭП ва донистани забони русиро тасдиқ кунед.',
+    err_citizenship:'Давлати шаҳрвандиро интихоб кунед.', err_city:'Минтақаи корро интихоб кунед.', err_custom_city:'Номи шаҳри худро ворид кунед.',
+    err_office_date:'Санаи ташрифро интихоб кунед ё интихоби вақтро бекор кунед.', err_office_past:'Санаи гузаштаро интихоб кардан мумкин нест.', err_office_time:'Вақти қулайи ташрифро интихоб кунед.',
+    err_reg:'Намуди бақайдгириро интихоб кунед.', err_patent_city:'Патент танҳо барои шаҳрвандони кишварҳои бевиза дар Москва ва МО дастрас аст.',
+    err_spec:'Усули расониданро интихоб кунед.', err_brand:'Тамғаи мошинро ворид кунед.', err_model:'Модели мошинро ворид кунед.', err_color:'Ранги мошинро ворид кунед.',
+    err_year:'Соли бароришро дуруст ворид кунед (4 рақам).', err_plate:'Рақами давлатии мошинро дуруст ворид кунед.', err_lic:'Силсила ва рақами шаҳодатномаи ронандагиро ворид кунед.',
+    err_pnum:'Рақами шиноснома ё ID-ро ворид кунед.', err_lname:'Насабро ворид кунед.', err_fname:'Номро ворид кунед.', err_card:'Рақами пурраи корти бонкиро ворид кунед (16 рақам).',
+    err_docs_missing:'Ҳамаи ҳуҷҷатҳои ҳатмиро бор кунед (бо ранги сурх ишора шудаанд). Намерасад: {n}.',
+    err_file_read:'Файл хонда нашуд.', err_img_open:'Акс кушода нашуд.', err_send:'Ариза фиристода нашуд. Интернетро санҷед ва дубора кӯшиш кунед.'
   },
   uz: {
     brand_sub:'Kuryerlik parki', support:'Aloqa', step_word:'Qadam', of_word:'dan', btn_next:'Keyingi', btn_submit:'Roʻyxatdan oʻtishni yakunlash',
@@ -612,9 +673,14 @@ var I18N = {
     bento_t1_b:'Erkin grafik', bento_t1_s:'Sizga qulay istalgan vaqtda', bento_t2_b:'Bonus +500₽', bento_t2_s:'Har bir taklif qilingan doʻst uchun',
     s1_title:'Roʻyxatdan oʻtish', s1_desc:'Kuryerni roʻyxatdan oʻtkazish uchun kontaktlarni kiriting.', s1_phone:'Telefon raqami *', s1_email:'Elektron pochta *',
     s1_referral:'Kim taklif qildi? (500₽ bonus uchun doʻstning F.I.Sh.)',
-    s1_consent_all:'<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Shaxsiy maʼlumotlarni qayta ishlash siyosati</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Rozilik</a> va <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">PEP kelishuvi</a>ni qabul qilaman hamda ishlash uchun yetarli darajada rus tilini bilishimni tasdiqlayman.',
+    s1_consent_pd:'FZ-152 ga muvofiq <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Shaxsiy maʼlumotlarni qayta ishlashga rozilik</a> beraman.',
+    s1_consent_terms:'<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Shaxsiy maʼlumotlar siyosati</a> bilan tanishdim, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">PEP kelishuvi</a>ni qabul qilaman va ishlash uchun yetarli darajada rus tilini bilishimni tasdiqlayman.',
     s2_title:'Fuqaroligingiz', s2_desc:'Davlatga qarab hujjatlar roʻyxati va rasmiylashtirish turi belgilanadi.', s2_k:'Fuqarolik davlati', s2_placeholder:'Davlatni tanlang...',
+    hint_eaes_t:'🌍 YEOI fuqaroligi', hint_eaes_s:'Patent va vizasiz GPH/GPD shartnomasi boʻyicha rasmiylashtirish. Keyingi qadamda shaharni tanlang.',
+    hint_rvp_t:'🏢 Ofisga yozilish mavjud', hint_rvp_s:'Yekaterinburg, Krasnodar va Moskvada ofisga tashrif vaqtini tanlash mumkin. Moskva va MV uchun patent ham mavjud.',
+    hint_visa_t:'🏢 Ofisga yozilish mavjud', hint_visa_s:'Yekaterinburg, Krasnodar va Moskvada ofisga tashrif vaqtini tanlash mumkin. RVP/VNJ yoki talabalik vizasi boʻyicha rasmiylashtirish mavjud.',
     s3_title:'Rasmiylashtirish turi', s3_desc:'Park bilan ishlashning mos formatini tanlang.',
+    reg_eaes:'YEOI fuqarosi', reg_eaes_sub:'Patent va vizasiz GPH/GPD shartnomasi boʻyicha rasmiylashtirish',
     reg_patent:'Patent (Moskva va Moskva viloyati)', reg_patent_sub:'Moskva yoki Moskva viloyatida ishlash uchun amal qiluvchi patent',
     reg_rvp:'RVP / VNJ', reg_rvp_sub:'Vaqtinchalik yashash ruxsatnomasi yoki yashash guvohnomasi',
     reg_visa:'VIZA (Kunduzgi oʻqish)', reg_visa_sub:'Talabalik vizasi va kunduzgi oʻqish maʼlumotnomasi',
@@ -628,6 +694,7 @@ var I18N = {
     s6_title:'Maʼlumotlaringiz', s6_desc:'Ilova qilingan hujjatlar bilan solishtiramiz.', s6_pnum:'Pasport / ID raqami *', s6_lname:'Familiya *', s6_fname:'Ism *',
     s6_mname:'Otasining ismi (mavjud boʻlsa)', s6_card:'Bank kartasi raqami (16 raqam) *',
     s7_title:'Rasmlarni yuklang', s7_desc:'Park tekshiruvi uchun majburiy hujjatlar rasmlarini yuklang.', photo_tip:'Rasmni kattalashtirib koʻrish uchun ustiga bosing.', photo_guide:'? Rasm namunasi',
+    btn_cam:'Suratga olish', btn_gal:'Galereya',
     guide_title:'Tiniq rasm qanday olinadi',
     g1:'📐 <b>Barcha burchaklar kadrda:</b> sahifa chetlari kesilmasligi kerak.',
     g2:'💡 <b>Yaltirashsiz:</b> matn aniq koʻrinishi uchun yaxshi yorugʻlikda suratga oling.',
@@ -637,9 +704,26 @@ var I18N = {
     pass_check_b:'• Yuklangan hujjatlarning asl nusxalari (pasport, notarial tarjima, registratsiya/patent/viza/VNJ)<br>• Messenjerga kirish imkoni bor telefon<br>• Avtokuryerlar uchun — STS va haydovchilik guvohnomasi',
     succ_tg:'✈️ Telegramda dispetcherga yozish', modal_title:'You can go yordam markazi', modal_desc:'Dispetcher bilan bogʻlanishning qulay usulini tanlang:',
     modal_call:'📞 Parkka qoʻngʻiroq qilish: +7 (909) 003-94-53', modal_close:'Yopish',
-    doc_patent_1:'Patent (1-bet)', doc_patent_1_sub:'Majburiy (old tomoni)',
-    doc_patent_2:'Patent (2-bet)', doc_patent_2_sub:'Majburiy (orqa tomoni)',
-    doc_checks:'Patent toʻlov cheklari', doc_checks_sub:'Joriy davr uchun majburiy'
+    req:'Majburiy', opt:'Mavjud boʻlsa', opt2:'Ikkinchi beti mavjud boʻlsa', opt_bank:'Toʻlovlar uchun', opt_study:'Agar oʻqisangiz', req_auto:'Avtokuryer uchun majburiy', opt_foreign_vu:'Xorijiy guvohnoma uchun',
+    doc_p_main:'Pasport (asosiy sahifa)', doc_p_trans_1:'Pasportning notarial tarjimasi (1-bet)', doc_p_trans_2:'Pasportning notarial tarjimasi (2-bet)', doc_p_trans_3:'Pasportning notarial tarjimasi (3-bet)',
+    doc_mig:'Migratsiya kartasi', doc_patent_1:'Patent (1-bet)', doc_patent_1_sub:'Majburiy (old tomoni)', doc_patent_2:'Patent (2-bet)', doc_patent_2_sub:'Majburiy (orqa tomoni)',
+    doc_checks:'Patent toʻlov cheklari', doc_checks_sub:'Joriy davr uchun majburiy',
+    doc_reg_stay_1:'Vaqtinchalik registratsiya (1-bet)', doc_reg_stay_2:'Vaqtinchalik registratsiya (2-bet)',
+    doc_reg_live_1:'Yashash joyi registratsiyasi (1-bet)', doc_reg_live_2:'Yashash joyi registratsiyasi (2-bet)',
+    doc_reg_card_1:'Registratsiya kartasi (1-bet)', doc_reg_card_2:'Registratsiya kartasi (2-bet)',
+    doc_inn:'INN', doc_snils:'SNILS', doc_bank:'Karta rekvizitlari', doc_visa:'Viza', doc_study_full:'Oʻqish joyidan maʼlumotnoma (KUNDUZGI)', doc_rvp:'RVP yoki VNJ hujjati', doc_study:'Oʻqish joyidan maʼlumotnoma',
+    doc_vu_f:'Haydovchilik guvohnomasi (old)', doc_vu_b:'Haydovchilik guvohnomasi (orqa)', doc_vu_t1:'Guvohnomaning notarial tarjimasi (1-bet)', doc_vu_t2:'Guvohnomaning notarial tarjimasi (2-bet)',
+    doc_sts_f:'STS (old tomoni)', doc_sts_b:'STS (orqa tomoni)',
+    err_phone:'Toʻgʻri telefon raqamini kiriting (+7 dan keyin 10 ta raqam).', err_email:'Toʻgʻri elektron pochta manzilini kiriting.', err_contact:'Messenjerdagi kontaktni kiriting.',
+    err_consent_pd:'Shaxsiy maʼlumotlarni qayta ishlashga rozilikni tasdiqlang.', err_consent_terms:'Siyosat, PEP va rus tilini bilishni tasdiqlang.',
+    err_citizenship:'Fuqarolik davlatini tanlang.', err_city:'Ish hududini tanlang.', err_custom_city:'Shahringiz nomini kiriting.',
+    err_office_date:'Tashrif sanasini tanlang yoki vaqt tanlovini bekor qiling.', err_office_past:'Oʻtgan sanani tanlab boʻlmaydi.', err_office_time:'Ofisga tashrif uchun qulay vaqtni tanlang.',
+    err_reg:'Rasmiylashtirish turini tanlang.', err_patent_city:'Patent faqat Moskva va MV dagi vizasiz davlatlar fuqarolari uchun mavjud.',
+    err_spec:'Yetkazib berish usulini tanlang.', err_brand:'Avtomobil markasini kiriting.', err_model:'Avtomobil modelini kiriting.', err_color:'Avtomobil rangini kiriting.',
+    err_year:'Ishlab chiqarilgan yilini toʻgʻri kiriting (4 raqam).', err_plate:'Davlat raqamini toʻgʻri kiriting.', err_lic:'Haydovchilik guvohnomasi seriyasi va raqamini kiriting.',
+    err_pnum:'Pasport yoki ID raqamini kiriting.', err_lname:'Familiyani kiriting.', err_fname:'Ismni kiriting.', err_card:'Bank kartasining toʻliq raqamini kiriting (16 raqam).',
+    err_docs_missing:'Barcha majburiy hujjatlarni yuklang (qizil rangda ajratilgan). Yetishmayapti: {n}.',
+    err_file_read:'Faylni oʻqib boʻlmadi.', err_img_open:'Rasmni ochib boʻlmadi.', err_send:'Arizani yuborib boʻlmadi. Internetni tekshiring va qayta urinib koʻring.'
   },
   en: {
     brand_sub:'Courier Fleet', support:'Support', step_word:'Step', of_word:'of', btn_next:'Next', btn_submit:'Submit Application',
@@ -648,9 +732,14 @@ var I18N = {
     bento_t1_b:'Flexible schedule', bento_t1_s:'Work whenever convenient for you', bento_t2_b:'+500₽ bonus', bento_t2_s:'For every friend you refer',
     s1_title:'Registration', s1_desc:'Enter your contact details to register as a courier.', s1_phone:'Phone number *', s1_email:'Email address *',
     s1_referral:'Referral (friend full name for 500₽ bonus)',
-    s1_consent_all:'I accept the <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Privacy Policy</a>, <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Personal Data Consent</a>, and <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Electronic Signature Agreement</a>, and confirm sufficient Russian language proficiency for work.',
+    s1_consent_pd:'I give my <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Personal Data Processing Consent</a> in accordance with Federal Law No. 152-FZ.',
+    s1_consent_terms:'I have read the <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Privacy Policy</a>, accept the <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Electronic Signature Agreement</a>, and confirm sufficient Russian language proficiency for work.',
     s2_title:'Your citizenship', s2_desc:'Required documents and onboarding format depend on your country.', s2_k:'Country of citizenship', s2_placeholder:'Select country...',
+    hint_eaes_t:'🌍 EAEU Citizenship', hint_eaes_s:'Onboarding under a civil-law contract (GPC/GPD) with no patent or visa required. Select your work city on the next step.',
+    hint_rvp_t:'🏢 Office visit available', hint_rvp_s:'In Yekaterinburg, Krasnodar and Moscow you can select an office visit slot. Work patent is also available for Moscow & MO.',
+    hint_visa_t:'🏢 Office visit available', hint_visa_s:'In Yekaterinburg, Krasnodar and Moscow you can select an office visit slot. Onboarding is available with RVP/VNJ or a student visa.',
     s3_title:'Onboarding type', s3_desc:'Choose how you plan to partner with the fleet.',
+    reg_eaes:'EAEU Citizen', reg_eaes_sub:'Civil-law contract (GPC/GPD) without patent or visa',
     reg_patent:'Work Patent (Moscow & MO)', reg_patent_sub:'Valid work patent for Moscow or Moscow Oblast',
     reg_rvp:'RVP / Residence Permit (VNJ)', reg_rvp_sub:'Temporary residence permit or permanent residence permit',
     reg_visa:'VISA (Full-time student)', reg_visa_sub:'Student visa and full-time enrollment certificate',
@@ -664,6 +753,7 @@ var I18N = {
     s6_title:'Your details', s6_desc:'We will match these with your uploaded documents.', s6_pnum:'Passport / ID number *', s6_lname:'Last name *', s6_fname:'First name *',
     s6_mname:'Middle name (if any)', s6_card:'Bank card number (16 digits) *',
     s7_title:'Upload photos', s7_desc:'Upload clear photos of required documents for verification.', photo_tip:'Tap a thumbnail to view the photo full size.', photo_guide:'? Photo guide',
+    btn_cam:'Camera', btn_gal:'Gallery',
     guide_title:'How to take a clear photo',
     g1:'📐 <b>All corners visible:</b> make sure no edges are cropped.',
     g2:'💡 <b>No glare or flash:</b> shoot in good light so text is easy to read.',
@@ -673,9 +763,26 @@ var I18N = {
     pass_check_b:'• Originals of uploaded documents (passport, notarized translation, registration/patent/visa/permit)<br>• Phone with messenger access<br>• For car couriers — vehicle registration (STS) and driver license',
     succ_tg:'✈️ Message dispatch on Telegram', modal_title:'You can go Support', modal_desc:'Choose how to contact dispatch:',
     modal_call:'📞 Call fleet: +7 (909) 003-94-53', modal_close:'Close',
-    doc_patent_1:'Work Patent (Page 1)', doc_patent_1_sub:'Required (front side)',
-    doc_patent_2:'Work Patent (Page 2)', doc_patent_2_sub:'Required (back side)',
-    doc_checks:'Patent payment receipts', doc_checks_sub:'Required for the current period'
+    req:'Required', opt:'If available', opt2:'If second page exists', opt_bank:'For payouts', opt_study:'If studying', req_auto:'Required for car couriers', opt_foreign_vu:'For foreign license',
+    doc_p_main:'Passport (main page)', doc_p_trans_1:'Notarized passport translation (Page 1)', doc_p_trans_2:'Notarized passport translation (Page 2)', doc_p_trans_3:'Notarized passport translation (Page 3)',
+    doc_mig:'Migration card', doc_patent_1:'Work Patent (Page 1)', doc_patent_1_sub:'Required (front side)', doc_patent_2:'Work Patent (Page 2)', doc_patent_2_sub:'Required (back side)',
+    doc_checks:'Patent payment receipts', doc_checks_sub:'Required for the current period',
+    doc_reg_stay_1:'Registration at place of stay (Page 1)', doc_reg_stay_2:'Registration at place of stay (Page 2)',
+    doc_reg_live_1:'Registration at place of residence (Page 1)', doc_reg_live_2:'Registration at place of residence (Page 2)',
+    doc_reg_card_1:'Registration card (Page 1)', doc_reg_card_2:'Registration card (Page 2)',
+    doc_inn:'INN (Tax ID)', doc_snils:'SNILS', doc_bank:'Bank card details', doc_visa:'Visa', doc_study_full:'Enrollment certificate (FULL-TIME)', doc_rvp:'RVP or Residence Permit (VNJ)', doc_study:'Enrollment certificate',
+    doc_vu_f:'Driver license (Front)', doc_vu_b:'Driver license (Back)', doc_vu_t1:'Notarized license translation (Page 1)', doc_vu_t2:'Notarized license translation (Page 2)',
+    doc_sts_f:'Vehicle registration STS (Front)', doc_sts_b:'Vehicle registration STS (Back)',
+    err_phone:'Enter a valid phone number (10 digits after +7).', err_email:'Enter a valid email address.', err_contact:'Enter your messenger contact.',
+    err_consent_pd:'Please confirm your personal data processing consent.', err_consent_terms:'Please accept the Privacy Policy, E-Signature Agreement, and confirm Russian language proficiency.',
+    err_citizenship:'Select your country of citizenship.', err_city:'Select your work region.', err_custom_city:'Enter your city name.',
+    err_office_date:'Select an office visit date or clear the time slot.', err_office_past:'You cannot select a past date.', err_office_time:'Select a preferred time for the office visit.',
+    err_reg:'Select an onboarding type.', err_patent_city:'Work patent is only available for visa-free countries in Moscow & MO.',
+    err_spec:'Select your delivery method.', err_brand:'Enter vehicle make.', err_model:'Enter vehicle model.', err_color:'Enter vehicle color.',
+    err_year:'Enter a valid production year (4 digits).', err_plate:'Enter a valid license plate.', err_lic:'Enter driver license series and number.',
+    err_pnum:'Enter passport or ID number.', err_lname:'Enter last name.', err_fname:'Enter first name.', err_card:'Enter full bank card number (16 digits).',
+    err_docs_missing:'Upload all required documents (highlighted in red). Missing: {n}.',
+    err_file_read:'Failed to read file.', err_img_open:'Failed to open image.', err_send:'Failed to send application. Check your internet connection and try again.'
   },
   ar: {
     brand_sub:'أسطول التوصيل', support:'الدعم', step_word:'الخطوة', of_word:'من', btn_next:'التالي', btn_submit:'إرسال الطلب',
@@ -684,9 +791,14 @@ var I18N = {
     bento_t1_b:'جدول مرن', bento_t1_s:'اعمل في أي وقت يناسبك', bento_t2_b:'مكافأة +500₽', bento_t2_s:'لكل صديق تدعوه للانضمام',
     s1_title:'التسجيل', s1_desc:'أدخل بيانات التواصل لتسجيل المندوب.', s1_phone:'رقم الهاتف *', s1_email:'البريد الإلكتروني *',
     s1_referral:'من دعاك؟ (الاسم الكامل للصديق لمكافأة 500₽)',
-    s1_consent_all:'أوافق على <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">سياسة معالجة البيانات الشخصية</a>، <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">الموافقة على معالجة البيانات</a>، و<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">اتفاقية التوقيع الإلكتروني</a>، وأؤكد إلمامي باللغة الروسية بالقدر الكافي للعمل.',
+    s1_consent_pd:'أمنح <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">الموافقة على معالجة البيانات الشخصية</a> وفقاً للقانون الاتحادي 152-FZ.',
+    s1_consent_terms:'اطلعت على <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">سياسة معالجة البيانات</a>، وأوافق على <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">اتفاقية التوقيع الإلكتروني</a>، وأؤكد إلمامي باللغة الروسية بالقدر الكافي للعمل.',
     s2_title:'الجنسية', s2_desc:'تعتمد المستندات المطلوبة ونوع التسجيل على بلدك.', s2_k:'دولة الجنسية', s2_placeholder:'اختر الدولة...',
+    hint_eaes_t:'🌍 جنسية الاتحاد الأوراسي', hint_eaes_s:'التعاقد بعقد عمل مدني (ГПХ/ГПД) بدون تصريح عمل أو تأشيرة. اختر مدينة العمل في الخطوة التالية.',
+    hint_rvp_t:'🏢 حجز زيارة المكتب متاح', hint_rvp_s:'في يكاترينبورغ وكراسنودار وموسكو يمكنك اختيار وقت لزيارة المكتب. كما يتوفر التسجيل بتصريح عمل في موسكو وضواحيها.',
+    hint_visa_t:'🏢 حجز زيارة المكتب متاح', hint_visa_s:'في يكاترينبورغ وكراسنودار وموسكو يمكنك اختيار وقت لزيارة المكتب. يتوفر التسجيل بإقامة مؤقتة/دائمة أو بتأشيرة طالب.',
     s3_title:'نوع التسجيل', s3_desc:'اختر صيغة التعاون المناسبة مع الأسطول.',
+    reg_eaes:'مواطن الاتحاد الأوراسي (EAEU)', reg_eaes_sub:'التسجيل بعقد مدني (ГПХ/ГПД) بدون تصريح عمل أو تأشيرة',
     reg_patent:'تصريح عمل (موسكو وضواحيها)', reg_patent_sub:'تصريح عمل ساري المفعول في موسكو أو منطقة موسكو',
     reg_rvp:'إقامة مؤقتة / دائمة (RVP / VNJ)', reg_rvp_sub:'تصريح إقامة مؤقتة أو تصريح إقامة دائمة',
     reg_visa:'تأشيرة (دراسة بدوام كامل)', reg_visa_sub:'تأشيرة طالب وشهادة دراسة نظامية',
@@ -700,6 +812,7 @@ var I18N = {
     s6_title:'بياناتك', s6_desc:'سنطابقها مع المستندات المرفقة.', s6_pnum:'رقم جواز السفر / الهوية *', s6_lname:'اسم العائلة *', s6_fname:'الاسم الأول *',
     s6_mname:'الاسم الأوسط (إن وجد)', s6_card:'رقم البطاقة البنكية (16 رقماً) *',
     s7_title:'ارفع الصور', s7_desc:'ارفع صوراً واضحة للمستندات المطلوبة للتحقق.', photo_tip:'اضغط على الصورة المصغرة لعرضها بالحجم الكامل.', photo_guide:'? دليل الصور',
+    btn_cam:'تصوير', btn_gal:'المعرض',
     guide_title:'كيفية التقاط صورة واضحة',
     g1:'📐 <b>جميع الزوايا ظاهرة:</b> تأكد من عدم اقتصاص الحواف.',
     g2:'💡 <b>بدون انعكاس أو فلاش:</b> صوّر في إضاءة جيدة لقراءة النص بوضوح.',
@@ -709,9 +822,26 @@ var I18N = {
     pass_check_b:'• أصول المستندات المرفوعة (الجواز، الترجمة الموثقة، التسجيل/التصريح/التأشيرة/الإقامة)<br>• هاتف متصل بالتطبيقات المطلوبة<br>• لمندوبي السيارات — رخصة المركبة ورخصة القيادة',
     succ_tg:'✈️ مراسلة المنسق على Telegram', modal_title:'دعم You can go', modal_desc:'اختر طريقة التواصل المناسبة مع المنسق:',
     modal_call:'📞 الاتصال بالأسطول: +7 (909) 003-94-53', modal_close:'إغلاق',
-    doc_patent_1:'تصريح العمل (صفحة 1)', doc_patent_1_sub:'مطلوب (الوجه الأمامي)',
-    doc_patent_2:'تصريح العمل (صفحة 2)', doc_patent_2_sub:'مطلوب (الوجه الخلفي)',
-    doc_checks:'إيصالات دفع التصريح', doc_checks_sub:'مطلوب للفترة الحالية'
+    req:'مطلوب', opt:'إن وجد', opt2:'في حال وجود صفحة ثانية', opt_bank:'للمدفوعات', opt_study:'إذا كنت طالباً', req_auto:'مطلوب لمندوب السيارة', opt_foreign_vu:'للرخص الأجنبية',
+    doc_p_main:'جواز السفر (الصفحة الرئيسية)', doc_p_trans_1:'ترجمة موثقة لجواز السفر (صفحة 1)', doc_p_trans_2:'ترجمة موثقة لجواز السفر (صفحة 2)', doc_p_trans_3:'ترجمة موثقة لجواز السفر (صفحة 3)',
+    doc_mig:'بطاقة الهجرة', doc_patent_1:'تصريح العمل (صفحة 1)', doc_patent_1_sub:'مطلوب (الوجه الأمامي)', doc_patent_2:'تصريح العمل (صفحة 2)', doc_patent_2_sub:'مطلوب (الوجه الخلفي)',
+    doc_checks:'إيصالات دفع التصريح', doc_checks_sub:'مطلوب للفترة الحالية',
+    doc_reg_stay_1:'التسجيل في مكان الإقامة المؤقتة (صفحة 1)', doc_reg_stay_2:'التسجيل في مكان الإقامة المؤقتة (صفحة 2)',
+    doc_reg_live_1:'التسجيل في مكان السكن (صفحة 1)', doc_reg_live_2:'التسجيل في مكان السكن (صفحة 2)',
+    doc_reg_card_1:'بطاقة التسجيل (صفحة 1)', doc_reg_card_2:'بطاقة التسجيل (صفحة 2)',
+    doc_inn:'الرقم الضريبي (INN)', doc_snils:'رقم التأمين (SNILS)', doc_bank:'بيانات البطاقة البنكية', doc_visa:'التأشيرة', doc_study_full:'شهادة دراسة (دوام كامل)', doc_rvp:'وثيقة الإقامة المؤقتة أو الدائمة', doc_study:'شهادة من مكان الدراسة',
+    doc_vu_f:'رخصة القيادة (الوجه الأمامي)', doc_vu_b:'رخصة القيادة (الوجه الخلفي)', doc_vu_t1:'ترجمة موثقة لرخصة القيادة (صفحة 1)', doc_vu_t2:'ترجمة موثقة لرخصة القيادة (صفحة 2)',
+    doc_sts_f:'رخصة المركبة STS (الوجه الأمامي)', doc_sts_b:'رخصة المركبة STS (الوجه الخلفي)',
+    err_phone:'أدخل رقم هاتف صحيح (10 أرقام بعد +7).', err_email:'أدخل بريداً إلكترونياً صحيحاً.', err_contact:'أدخل وسيلة التواصل في التطبيق.',
+    err_consent_pd:'يرجى تأكيد الموافقة على معالجة البيانات الشخصية.', err_consent_terms:'يرجى الموافقة على السياسة والتوقيع الإلكتروني وإجادة اللغة الروسية.',
+    err_citizenship:'اختر دولة الجنسية.', err_city:'اختر منطقة العمل.', err_custom_city:'أدخل اسم مدينتك.',
+    err_office_date:'اختر تاريخ زيارة المكتب أو قم بإلغاء اختيار الوقت.', err_office_past:'لا يمكن اختيار تاريخ سابق.', err_office_time:'اختر وقتاً مناسباً لزيارة المكتب.',
+    err_reg:'اختر نوع التسجيل.', err_patent_city:'تصريح العمل متاح فقط لمواطني الدول المعفاة من التأشيرة في موسكو وضواحيها.',
+    err_spec:'اختر طريقة التوصيل.', err_brand:'أدخل ماركة السيارة.', err_model:'أدخل موديل السيارة.', err_color:'أدخل لون السيارة.',
+    err_year:'أدخل سنة الصنع بشكل صحيح (4 أرقام).', err_plate:'أدخل رقم لوحة السيارة بشكل صحيح.', err_lic:'أدخل سلسلة ورقم رخصة القيادة.',
+    err_pnum:'أدخل رقم جواز السفر أو الهوية.', err_lname:'أدخل اسم العائلة.', err_fname:'أدخل الاسم الأول.', err_card:'أدخل رقم البطاقة البنكية كاملاً (16 رقماً).',
+    err_docs_missing:'ارفع جميع المستندات المطلوبة (المميزة بالأحمر). المتبقي: {n}.',
+    err_file_read:'تعذر قراءة الملف.', err_img_open:'تعذر فتح الصورة.', err_send:'تعذر إرسال الطلب. تحقق من الإنترنت وحاول مرة أخرى.'
   },
   fr: {
     brand_sub:'Flotte de livraison', support:'Contact', step_word:'Étape', of_word:'sur', btn_next:'Suivant', btn_submit:'Envoyer la candidature',
@@ -720,9 +850,14 @@ var I18N = {
     bento_t1_b:'Horaires libres', bento_t1_s:'Travaillez quand cela vous convient', bento_t2_b:'Bonus +500₽', bento_t2_s:'Pour chaque ami parrainé',
     s1_title:'Inscription', s1_desc:'Saisissez vos coordonnées pour vous inscrire comme livreur.', s1_phone:'Numéro de téléphone *', s1_email:'Adresse e-mail *',
     s1_referral:'Parrain (nom complet de l’ami pour le bonus 500₽)',
-    s1_consent_all:'J’accepte la <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Politique de confidentialité</a>, le <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Consentement aux données personnelles</a> et l’<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Accord de signature électronique</a>, et je confirme maîtriser suffisamment le russe pour travailler.',
+    s1_consent_pd:'Je donne mon <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'consent\')">Consentement au traitement des données personnelles</a> conformément à la loi 152-FZ.',
+    s1_consent_terms:'J’ai pris connaissance de la <a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'policy\')">Politique de confidentialité</a>, j’accepte l’<a href="#" class="doc-link" onclick="event.preventDefault();event.stopPropagation();openDocModal(\'edo\')">Accord de signature électronique</a> et je confirme maîtriser suffisamment le russe pour travailler.',
     s2_title:'Votre citoyenneté', s2_desc:'Les documents requis et le format d’inscription dépendent de votre pays.', s2_k:'Pays de citoyenneté', s2_placeholder:'Choisir un pays...',
+    hint_eaes_t:'🌍 Citoyenneté UEE (EAEU)', hint_eaes_s:'Contrat civil (ГПХ/ГПД) sans patente ni visa. Choisissez votre ville à l’étape suivante.',
+    hint_rvp_t:'🏢 Rendez-vous en agence disponible', hint_rvp_s:'À Ekaterinbourg, Krasnodar et Moscou, vous pouvez réserver un créneau. La patente est aussi disponible à Moscou et sa région.',
+    hint_visa_t:'🏢 Rendez-vous en agence disponible', hint_visa_s:'À Ekaterinbourg, Krasnodar et Moscou, vous pouvez réserver un créneau. Inscription disponible avec RVP/VNJ ou visa étudiant.',
     s3_title:'Type d’inscription', s3_desc:'Choisissez le format de collaboration qui vous convient.',
+    reg_eaes:'Citoyen UEE (EAEU)', reg_eaes_sub:'Contrat civil (ГПХ/ГПД) sans patente ni visa',
     reg_patent:'Patente de travail (Moscou et région)', reg_patent_sub:'Patente valide pour travailler à Moscou ou dans l’oblast de Moscou',
     reg_rvp:'RVP / Titre de séjour (VNJ)', reg_rvp_sub:'Titre de séjour temporaire ou permanent',
     reg_visa:'VISA (Études à temps plein)', reg_visa_sub:'Visa étudiant et attestation de scolarité à temps plein',
@@ -736,6 +871,7 @@ var I18N = {
     s6_title:'Vos informations', s6_desc:'Nous les vérifierons avec vos documents joints.', s6_pnum:'Numéro de passeport / pièce d’identité *', s6_lname:'Nom *', s6_fname:'Prénom *',
     s6_mname:'Deuxième prénom / patronyme (si applicable)', s6_card:'Numéro de carte bancaire (16 chiffres) *',
     s7_title:'Téléverser les photos', s7_desc:'Ajoutez des photos lisibles des documents obligatoires.', photo_tip:'Touchez une miniature pour agrandir la photo.', photo_guide:'? Guide photo',
+    btn_cam:'Caméra', btn_gal:'Galerie',
     guide_title:'Comment prendre une photo nette',
     g1:'📐 <b>Tous les coins visibles :</b> aucun bord ne doit être coupé.',
     g2:'💡 <b>Sans reflets ni flash :</b> photographiez dans un endroit bien éclairé.',
@@ -745,9 +881,26 @@ var I18N = {
     pass_check_b:'• Originaux des documents envoyés (passeport, traduction notariée, enregistrement/patente/visa/titre de séjour)<br>• Téléphone avec messagerie<br>• Pour livreurs en voiture — carte grise et permis de conduire',
     succ_tg:'✈️ Contacter sur Telegram', modal_title:'Support You can go', modal_desc:'Choisissez un moyen de contact :',
     modal_call:'📞 Appeler : +7 (909) 003-94-53', modal_close:'Fermer',
-    doc_patent_1:'Patente de travail (Page 1)', doc_patent_1_sub:'Requis (recto)',
-    doc_patent_2:'Patente de travail (Page 2)', doc_patent_2_sub:'Requis (verso)',
-    doc_checks:'Reçus de paiement de la patente', doc_checks_sub:'Requis pour la période en cours'
+    req:'Requis', opt:'Si disponible', opt2:'Si une deuxième page existe', opt_bank:'Pour les paiements', opt_study:'Si vous étudiez', req_auto:'Requis pour voiture', opt_foreign_vu:'Pour permis étranger',
+    doc_p_main:'Passeport (page principale)', doc_p_trans_1:'Traduction notariée du passeport (Page 1)', doc_p_trans_2:'Traduction notariée du passeport (Page 2)', doc_p_trans_3:'Traduction notariée du passeport (Page 3)',
+    doc_mig:'Carte de migration', doc_patent_1:'Patente de travail (Page 1)', doc_patent_1_sub:'Requis (recto)', doc_patent_2:'Patente de travail (Page 2)', doc_patent_2_sub:'Requis (verso)',
+    doc_checks:'Reçus de paiement de la patente', doc_checks_sub:'Requis pour la période en cours',
+    doc_reg_stay_1:'Enregistrement de séjour (Page 1)', doc_reg_stay_2:'Enregistrement de séjour (Page 2)',
+    doc_reg_live_1:'Enregistrement de résidence (Page 1)', doc_reg_live_2:'Enregistrement de résidence (Page 2)',
+    doc_reg_card_1:'Carte d’enregistrement (Page 1)', doc_reg_card_2:'Carte d’enregistrement (Page 2)',
+    doc_inn:'INN (Numéro fiscal)', doc_snils:'SNILS', doc_bank:'Coordonnées bancaires', doc_visa:'Visa', doc_study_full:'Attestation de scolarité (TEMPS PLEIN)', doc_rvp:'Document RVP ou VNJ', doc_study:'Attestation de scolarité',
+    doc_vu_f:'Permis de conduire (Recto)', doc_vu_b:'Permis de conduire (Verso)', doc_vu_t1:'Traduction notariée du permis (Page 1)', doc_vu_t2:'Traduction notariée du permis (Page 2)',
+    doc_sts_f:'Carte grise STS (Recto)', doc_sts_b:'Carte grise STS (Verso)',
+    err_phone:'Saisissez un numéro de téléphone valide (10 chiffres après +7).', err_email:'Saisissez une adresse e-mail valide.', err_contact:'Indiquez votre contact de messagerie.',
+    err_consent_pd:'Veuillez confirmer votre consentement au traitement des données personnelles.', err_consent_terms:'Veuillez accepter la politique, la signature électronique et confirmer la maîtrise du russe.',
+    err_citizenship:'Choisissez votre pays de citoyenneté.', err_city:'Choisissez votre zone de travail.', err_custom_city:'Indiquez le nom de votre ville.',
+    err_office_date:'Choisissez une date de visite ou annulez le créneau horaire.', err_office_past:'Impossible de choisir une date passée.', err_office_time:'Choisissez un horaire pour la visite.',
+    err_reg:'Choisissez un type d’inscription.', err_patent_city:'La patente est réservée aux pays sans visa à Moscou et sa région.',
+    err_spec:'Choisissez votre mode de livraison.', err_brand:'Indiquez la marque du véhicule.', err_model:'Indiquez le modèle du véhicule.', err_color:'Indiquez la couleur du véhicule.',
+    err_year:'Indiquez une année valide (4 chiffres).', err_plate:'Indiquez une plaque d’immatriculation valide.', err_lic:'Indiquez la série et le numéro du permis.',
+    err_pnum:'Indiquez le numéro de passeport ou de pièce d’identité.', err_lname:'Indiquez votre nom.', err_fname:'Indiquez votre prénom.', err_card:'Saisissez le numéro complet de la carte bancaire (16 chiffres).',
+    err_docs_missing:'Téléversez tous les documents requis (surlignés en rouge). Manquants : {n}.',
+    err_file_read:'Impossible de lire le fichier.', err_img_open:'Impossible d’ouvrir l’image.', err_send:'Échec de l’envoi. Vérifiez votre connexion Internet et réessayez.'
   }
 };
 
@@ -912,21 +1065,26 @@ function isNonResidentRequiringOffice() {
   return Boolean(formData.citizenship) && EAES.indexOf(formData.citizenship) === -1;
 }
 function isPatentAllowed() {
-  return isNonResidentRequiringOffice() && formData.city === 'Москва и МО';
+  return RVP.indexOf(formData.citizenship) !== -1 && formData.city === 'Москва и МО';
 }
 function regOptionFor(country) {
-  if (EAES.indexOf(country) !== -1) return '';
+  if (EAES.indexOf(country) !== -1) return 'ЕАЭС';
   if (RVP.indexOf(country) !== -1) return 'РВП / ВНЖ';
   return 'ВИЗА (Очное обучение)';
 }
 function updatePatentCardVisibility() {
-  var patentCard = document.getElementById('regCardPatent');
-  if (!patentCard) return;
-  if (isPatentAllowed()) {
-    patentCard.style.display = 'flex';
-  } else {
-    patentCard.style.display = 'none';
-    if (formData.regOption === 'Патент') selectRegOption(regOptionFor(formData.citizenship), false);
+  var isEaes = EAES.indexOf(formData.citizenship) !== -1;
+  document.querySelectorAll('.choice-card[data-reg]').forEach(function (c) {
+    var reg = c.getAttribute('data-reg');
+    var show = isEaes
+      ? reg === 'ЕАЭС'
+      : reg !== 'ЕАЭС' && (reg !== 'Патент' || isPatentAllowed());
+    c.style.display = show ? 'flex' : 'none';
+  });
+  if (isEaes) {
+    selectRegOption('ЕАЭС', false);
+  } else if (formData.regOption === 'ЕАЭС' || (formData.regOption === 'Патент' && !isPatentAllowed())) {
+    selectRegOption(regOptionFor(formData.citizenship), false);
   }
 }
 
@@ -943,15 +1101,14 @@ function updateCitizenshipUI() {
   disp.textContent = formData.citizenship;
   hintBox.style.display = 'block';
   if (EAES.indexOf(formData.citizenship) !== -1) {
-    hintT.textContent = currentLang === 'ru' ? '🌍 Гражданство ЕАЭС' : '🌍 EAEU Citizenship';
-    hintS.textContent = currentLang === 'ru'
-      ? 'На следующих шагах выберите город работы и подходящий миграционный статус.'
-      : 'Select your work city and onboarding status on the next steps.';
+    hintT.textContent = t('hint_eaes_t');
+    hintS.textContent = t('hint_eaes_s');
+  } else if (RVP.indexOf(formData.citizenship) !== -1) {
+    hintT.textContent = t('hint_rvp_t');
+    hintS.textContent = t('hint_rvp_s');
   } else {
-    hintT.textContent = currentLang === 'ru' ? '🏢 Доступна запись в офис' : '🏢 Office visit available';
-    hintS.textContent = currentLang === 'ru'
-      ? 'В Екатеринбурге, Краснодаре и Москве можно выбрать время визита в офис. Для Москвы и МО также доступно оформление по патенту.'
-      : 'In Yekaterinburg, Krasnodar and Moscow you can select an office visit slot. Work patent is also available for Moscow & MO.';
+    hintT.textContent = t('hint_visa_t');
+    hintS.textContent = t('hint_visa_s');
   }
 }
 
@@ -1223,59 +1380,75 @@ function getRequiredDocsList() {
   var country = formData.citizenship;
   var isAuto = formData.specialization === 'Автокурьер';
   var docs = [];
-  function d(id, title, sub, required) { docs.push({ id: id, title: title, sub: sub, required: required }); }
-  var REQ = currentLang === 'ru' ? 'Обязательно' : (currentLang === 'en' ? 'Required' : 'Обязательно');
-  var OPT2 = currentLang === 'ru' ? 'При наличии второй страницы' : (currentLang === 'en' ? 'If second page exists' : 'При наличии второй страницы');
-  var OPT = currentLang === 'ru' ? 'При наличии' : (currentLang === 'en' ? 'If available' : 'При наличии');
+  function d(id, key, subKey, required) {
+    docs.push({
+      id: id,
+      title: t(key),
+      driveTitle: I18N.ru[key] || key,
+      sub: t(subKey),
+      required: required
+    });
+  }
 
-  if (formData.regOption === 'Патент') {
-    d('p_main', 'Паспорт (главная)', REQ, true);
-    d('p_trans_1', 'Нотариальный перевод паспорта (Стр. 1)', REQ, true);
-    d('p_trans_2', 'Нотариальный перевод паспорта (Стр. 2)', OPT, false);
-    d('p_trans_3', 'Нотариальный перевод паспорта (Стр. 3)', OPT, false);
-    d('mig_card', 'Миграционная карта', REQ, true);
-    d('patent_doc_1', t('doc_patent_1'), t('doc_patent_1_sub'), true);
-    d('patent_doc_2', t('doc_patent_2'), t('doc_patent_2_sub'), true);
-    d('patent_checks', t('doc_checks'), t('doc_checks_sub'), true);
-    d('reg_card_1', 'Регистрация по месту пребывания (Стр. 1)', REQ, true);
-    d('reg_card_2', 'Регистрация по месту пребывания (Стр. 2)', OPT2, false);
-    d('inn_doc', 'ИНН', REQ, true);
-    d('snils_doc', 'СНИЛС', REQ, true);
-    d('bank', 'Реквизиты карты', 'Для выплат', false);
+  if (formData.regOption === 'ЕАЭС') {
+    d('p_main', 'doc_p_main', 'req', true);
+    d('p_trans_1', 'doc_p_trans_1', 'req', true);
+    d('p_trans_2', 'doc_p_trans_2', 'opt', false);
+    d('p_trans_3', 'doc_p_trans_3', 'opt', false);
+    d('mig_card', 'doc_mig', 'opt', false);
+    d('reg_card_1', 'doc_reg_stay_1', 'req', true);
+    d('reg_card_2', 'doc_reg_stay_2', 'opt2', false);
+    d('inn_doc', 'doc_inn', 'req', true);
+    d('snils_doc', 'doc_snils', 'req', true);
+    d('bank', 'doc_bank', 'opt_bank', false);
+  } else if (formData.regOption === 'Патент') {
+    d('p_main', 'doc_p_main', 'req', true);
+    d('p_trans_1', 'doc_p_trans_1', 'req', true);
+    d('p_trans_2', 'doc_p_trans_2', 'opt', false);
+    d('p_trans_3', 'doc_p_trans_3', 'opt', false);
+    d('mig_card', 'doc_mig', 'req', true);
+    d('patent_doc_1', 'doc_patent_1', 'doc_patent_1_sub', true);
+    d('patent_doc_2', 'doc_patent_2', 'doc_patent_2_sub', true);
+    d('patent_checks', 'doc_checks', 'doc_checks_sub', true);
+    d('reg_card_1', 'doc_reg_stay_1', 'req', true);
+    d('reg_card_2', 'doc_reg_stay_2', 'opt2', false);
+    d('inn_doc', 'doc_inn', 'req', true);
+    d('snils_doc', 'doc_snils', 'req', true);
+    d('bank', 'doc_bank', 'opt_bank', false);
   } else if (formData.regOption === 'ВИЗА (Очное обучение)' || (RVP.indexOf(country) === -1 && EAES.indexOf(country) === -1 && formData.regOption !== 'РВП / ВНЖ')) {
-    d('p_main', 'Паспорт (главная)', REQ, true);
-    d('p_trans_1', 'Нотариальный перевод паспорта (Стр. 1)', REQ, true);
-    d('p_trans_2', 'Нотариальный перевод паспорта (Стр. 2)', OPT, false);
-    d('p_trans_3', 'Нотариальный перевод паспорта (Стр. 3)', OPT, false);
-    d('mig_card', 'Миграционная карта', REQ, true);
-    d('visa_doc', 'Виза', REQ, true);
-    d('study_cert_full', 'Справка с учебы (ОЧНАЯ)', REQ, true);
-    d('reg_live_1', 'Регистрация по месту жительства (Стр. 1)', REQ, true);
-    d('reg_live_2', 'Регистрация по месту жительства (Стр. 2)', OPT2, false);
-    d('inn_doc', 'ИНН', REQ, true);
-    d('snils_doc', 'СНИЛС', REQ, true);
-    d('bank', 'Реквизиты карты', 'Для выплат', false);
+    d('p_main', 'doc_p_main', 'req', true);
+    d('p_trans_1', 'doc_p_trans_1', 'req', true);
+    d('p_trans_2', 'doc_p_trans_2', 'opt', false);
+    d('p_trans_3', 'doc_p_trans_3', 'opt', false);
+    d('mig_card', 'doc_mig', 'req', true);
+    d('visa_doc', 'doc_visa', 'req', true);
+    d('study_cert_full', 'doc_study_full', 'req', true);
+    d('reg_live_1', 'doc_reg_live_1', 'req', true);
+    d('reg_live_2', 'doc_reg_live_2', 'opt2', false);
+    d('inn_doc', 'doc_inn', 'req', true);
+    d('snils_doc', 'doc_snils', 'req', true);
+    d('bank', 'doc_bank', 'opt_bank', false);
   } else {
-    d('p_main', 'Паспорт (главная)', REQ, true);
-    d('p_trans_1', 'Нотариальный перевод паспорта (Стр. 1)', REQ, true);
-    d('p_trans_2', 'Нотариальный перевод паспорта (Стр. 2)', OPT, false);
-    d('p_trans_3', 'Нотариальный перевод паспорта (Стр. 3)', OPT, false);
-    d('rvp_vnzh', 'Документ РВП или ВНЖ', REQ, true);
-    d('reg_card_1', 'Карта регистрации (Стр. 1)', REQ, true);
-    d('reg_card_2', 'Карта регистрации (Стр. 2)', OPT2, false);
-    d('inn_doc', 'ИНН', REQ, true);
-    d('snils_doc', 'СНИЛС', REQ, true);
-    d('study_cert', 'Справка с места учебы', 'Если учитесь', false);
-    d('bank', 'Реквизиты карты', 'Для выплат', false);
+    d('p_main', 'doc_p_main', 'req', true);
+    d('p_trans_1', 'doc_p_trans_1', 'req', true);
+    d('p_trans_2', 'doc_p_trans_2', 'opt', false);
+    d('p_trans_3', 'doc_p_trans_3', 'opt', false);
+    d('rvp_vnzh', 'doc_rvp', 'req', true);
+    d('reg_card_1', 'doc_reg_card_1', 'req', true);
+    d('reg_card_2', 'doc_reg_card_2', 'opt2', false);
+    d('inn_doc', 'doc_inn', 'req', true);
+    d('snils_doc', 'doc_snils', 'req', true);
+    d('study_cert', 'doc_study', 'opt_study', false);
+    d('bank', 'doc_bank', 'opt_bank', false);
   }
 
   if (isAuto) {
-    d('vu_front', 'ВУ (Лицевая сторона)', 'Обязательно для авто', true);
-    d('vu_back', 'ВУ (Оборотная сторона)', 'Обязательно для авто', true);
-    d('vu_trans_1', 'Нотариальный перевод ВУ (Стр. 1)', 'Для иностранных прав', false);
-    d('vu_trans_2', 'Нотариальный перевод ВУ (Стр. 2)', 'Для иностранных прав', false);
-    d('sts_front', 'СТС (Лицевая сторона)', 'Обязательно для авто', true);
-    d('sts_back', 'СТС (Оборотная сторона)', 'Обязательно для авто', true);
+    d('vu_front', 'doc_vu_f', 'req_auto', true);
+    d('vu_back', 'doc_vu_b', 'req_auto', true);
+    d('vu_trans_1', 'doc_vu_t1', 'opt_foreign_vu', false);
+    d('vu_trans_2', 'doc_vu_t2', 'opt_foreign_vu', false);
+    d('sts_front', 'doc_sts_f', 'req_auto', true);
+    d('sts_back', 'doc_sts_b', 'req_auto', true);
   }
   return docs;
 }
@@ -1290,20 +1463,22 @@ function hasFile(slotId) {
 function renderDocumentSlots() {
   var list = document.getElementById('dynamicDocsList');
   list.innerHTML = '';
+  var camLabel = t('btn_cam');
+  var galLabel = t('btn_gal');
   getRequiredDocsList().forEach(function (doc) {
     var div = document.createElement('div');
     div.className = 'doc-item' + (hasFile(doc.id) ? ' uploaded' : '');
     div.id = 'box_' + doc.id;
     div.setAttribute('data-slot', doc.id);
-    div.setAttribute('data-title', doc.title);
+    div.setAttribute('data-title', doc.driveTitle);
     div.innerHTML =
       '<div class="doc-main"><img class="doc-thumb" alt="Фото: ' + doc.title + '">' +
       '<div><div class="doc-name">' + doc.title + '</div>' +
       '<div class="doc-sub">' + doc.sub + '</div>' +
       '<div class="uploaded-badge">✓</div></div></div>' +
       '<div class="doc-actions">' +
-        '<label class="btn-file-upload">📷<input type="file" accept="image/*" capture="environment"></label>' +
-        '<label class="btn-file-upload btn-secondary">🖼<input type="file" accept="image/*"></label>' +
+        '<label class="btn-file-upload">📷 ' + camLabel + '<input type="file" accept="image/*" capture="environment"></label>' +
+        '<label class="btn-file-upload btn-secondary">🖼 ' + galLabel + '<input type="file" accept="image/*"></label>' +
       '</div>';
     if (thumbs[doc.id]) {
       div.className += ' has-thumb';
@@ -1344,10 +1519,10 @@ document.getElementById('dynamicDocsList').addEventListener('change', function (
   var title = item.getAttribute('data-title');
 
   var reader = new FileReader();
-  reader.onerror = function () { showError('Не удалось прочитать файл.'); };
+  reader.onerror = function () { showError(t('err_file_read')); };
   reader.onload = function (ev) {
     var img = new Image();
-    img.onerror = function () { showError('Не удалось открыть изображение.'); };
+    img.onerror = function () { showError(t('err_img_open')); };
     img.onload = function () {
       var MAX_W = 1200, w = img.width, h = img.height;
       if (w > MAX_W) { h = Math.round(h * MAX_W / w); w = MAX_W; }
@@ -1467,17 +1642,18 @@ function nextStep() {
   if (currentStep === 1) {
     var digits = phoneInput.value.replace(/\D/g, '');
     var sub = digits.length >= 10 ? digits.slice(-10) : '';
-    if (sub.length !== 10 || /^(\d)\1{9}$/.test(sub)) return fail(phoneInput, 'Введите корректный номер телефона (10 цифр после +7).');
+    if (sub.length !== 10 || /^(\d)\1{9}$/.test(sub)) return fail(phoneInput, t('err_phone'));
 
     var emailEl = document.getElementById('inputEmail');
     var emailVal = emailEl.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) return fail(emailEl, 'Введите корректный адрес электронной почты.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) return fail(emailEl, t('err_email'));
 
     var contactEl = document.getElementById('inputExtraContact');
     var contactVal = contactEl.value.trim();
-    if (!contactVal) return fail(contactEl, 'Укажите контакт для связи в мессенджере.');
+    if (!contactVal) return fail(contactEl, t('err_contact'));
 
-    if (!document.getElementById('consentAll').checked) return fail(null, 'Подтвердите согласие с документами и условиями платформы.');
+    if (!document.getElementById('consentPd').checked) return fail(null, t('err_consent_pd'));
+    if (!document.getElementById('consentTerms').checked) return fail(null, t('err_consent_terms'));
 
     formData.phone = '7 (' + sub.substring(0, 3) + ') ' + sub.substring(3, 6) + '-' + sub.substring(6, 8) + '-' + sub.substring(8, 10);
     formData.email = emailVal;
@@ -1485,13 +1661,13 @@ function nextStep() {
     formData.referral = document.getElementById('inputReferral').value.trim();
   }
   else if (currentStep === 2) {
-    if (!formData.citizenship) return fail(null, 'Выберите страну гражданства.');
+    if (!formData.citizenship) return fail(null, t('err_citizenship'));
   }
   else if (currentStep === 3) {
-    if (!formData.city) return fail(null, 'Выберите регион работы.');
+    if (!formData.city) return fail(null, t('err_city'));
     if (formData.city === 'Другой город') {
       var cEl = document.getElementById('inputCustomCity');
-      if (!cEl.value.trim()) return fail(cEl, 'Укажите название вашего города.');
+      if (!cEl.value.trim()) return fail(cEl, t('err_custom_city'));
       formData.customCity = cEl.value.trim();
     } else {
       formData.customCity = '';
@@ -1500,9 +1676,9 @@ function nextStep() {
     if (isNonResidentRequiringOffice() && OFFICE_BY_CITY[formData.city]) {
       var dateVal = document.getElementById('inputOfficeDate').value;
       if (dateVal || formData.officeTime) {
-        if (!dateVal) return fail(document.getElementById('inputOfficeDate'), 'Выберите дату визита в офис или снимите выбор времени.');
-        if (dateVal < getTodayISO()) return fail(document.getElementById('inputOfficeDate'), 'Нельзя выбрать прошедшую дату.');
-        if (!formData.officeTime) return fail(null, 'Выберите удобное время визита в офис.');
+        if (!dateVal) return fail(document.getElementById('inputOfficeDate'), t('err_office_date'));
+        if (dateVal < getTodayISO()) return fail(document.getElementById('inputOfficeDate'), t('err_office_past'));
+        if (!formData.officeTime) return fail(null, t('err_office_time'));
         formData.officeDate = dateVal;
       } else {
         formData.office = ''; formData.officeDate = ''; formData.officeTime = '';
@@ -1513,13 +1689,13 @@ function nextStep() {
     updatePatentCardVisibility();
   }
   else if (currentStep === 4) {
-    if (!formData.regOption) return fail(null, 'Выберите вариант оформления.');
+    if (!formData.regOption) return fail(null, t('err_reg'));
     if (formData.regOption === 'Патент' && !isPatentAllowed()) {
-      return fail(null, 'Оформление по патенту доступно только для Москвы и Московской области.');
+      return fail(null, t('err_patent_city'));
     }
   }
   else if (currentStep === 5) {
-    if (!formData.specialization) return fail(null, 'Выберите, кем вы работаете.');
+    if (!formData.specialization) return fail(null, t('err_spec'));
     if (formData.specialization === 'Автокурьер') {
       var brandEl = document.getElementById('carBrand');
       var modelEl = document.getElementById('carModel');
@@ -1528,13 +1704,13 @@ function nextStep() {
       var plateEl = document.getElementById('carPlate');
       var licEl = document.getElementById('driverLicenseNum');
 
-      if (!brandEl.value.trim()) return fail(brandEl, 'Укажите марку автомобиля.');
-      if (!modelEl.value.trim()) return fail(modelEl, 'Укажите модель автомобиля.');
-      if (!colorEl.value.trim()) return fail(colorEl, 'Укажите цвет автомобиля.');
+      if (!brandEl.value.trim()) return fail(brandEl, t('err_brand'));
+      if (!modelEl.value.trim()) return fail(modelEl, t('err_model'));
+      if (!colorEl.value.trim()) return fail(colorEl, t('err_color'));
       var yearNum = parseInt(yearEl.value.trim(), 10);
-      if (!yearNum || yearNum < 1980 || yearNum > 2027) return fail(yearEl, 'Укажите корректный год выпуска (4 цифры).');
-      if (!plateEl.value.trim() || plateEl.value.trim().length < 6) return fail(plateEl, 'Укажите корректный госномер автомобиля.');
-      if (!licEl.value.trim()) return fail(licEl, 'Укажите серию и номер ВУ.');
+      if (!yearNum || yearNum < 1980 || yearNum > 2027) return fail(yearEl, t('err_year'));
+      if (!plateEl.value.trim() || plateEl.value.trim().length < 6) return fail(plateEl, t('err_plate'));
+      if (!licEl.value.trim()) return fail(licEl, t('err_lic'));
 
       formData.carBrand = brandEl.value.trim();
       formData.carModel = modelEl.value.trim();
@@ -1550,11 +1726,11 @@ function nextStep() {
   }
   else if (currentStep === 6) {
     var pEl = document.getElementById('passportNum'), lEl = document.getElementById('lastName'), fEl = document.getElementById('firstName');
-    if (!pEl.value.trim()) return fail(pEl, 'Укажите номер паспорта или ID.');
-    if (!lEl.value.trim()) return fail(lEl, 'Укажите фамилию.');
-    if (!fEl.value.trim()) return fail(fEl, 'Укажите имя.');
+    if (!pEl.value.trim()) return fail(pEl, t('err_pnum'));
+    if (!lEl.value.trim()) return fail(lEl, t('err_lname'));
+    if (!fEl.value.trim()) return fail(fEl, t('err_fname'));
     var rawCard = cardInput.value.replace(/\D/g, '');
-    if (rawCard.length !== 16) return fail(cardInput, 'Введите полный номер банковской карты (16 цифр).');
+    if (rawCard.length !== 16) return fail(cardInput, t('err_card'));
 
     formData.cardNumber = rawCard.match(/.{1,4}/g).join(' ');
     formData.passportNumber = pEl.value.trim();
@@ -1568,7 +1744,7 @@ function nextStep() {
       if (hasFile(doc.id)) { if (box) box.classList.remove('doc-missing'); }
       else { missing++; if (box) box.classList.add('doc-missing'); }
     });
-    if (missing > 0) return showError('Загрузите все обязательные документы (выделены красным). Не хватает: ' + missing + '.');
+    if (missing > 0) return showError(t('err_docs_missing').replace('{n}', missing));
     submitForm();
     return;
   }
@@ -1609,9 +1785,13 @@ function showSuccess() {
 }
 
 function submitForm() {
-  if (!document.getElementById('consentAll').checked) {
+  if (!document.getElementById('consentPd').checked) {
     currentStep = 1; updateUI();
-    return showError('Подтвердите согласие с документами.');
+    return showError(t('err_consent_pd'));
+  }
+  if (!document.getElementById('consentTerms').checked) {
+    currentStep = 1; updateUI();
+    return showError(t('err_consent_terms'));
   }
 
   var validIds = getRequiredDocsList().map(function (d) { return d.id; });
@@ -1647,7 +1827,7 @@ function submitForm() {
       document.getElementById('sendingOverlay').style.display = 'none';
       btn.disabled = false;
       btn.textContent = currentStep === totalSteps ? t('btn_submit') : t('btn_next');
-      showError('Не удалось отправить анкету. Проверьте интернет и попробуйте ещё раз.');
+      showError(t('err_send'));
     });
 }
 
